@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitapRotası | Kitap Öner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="ust-bilgi">
+    <nav class="navigasyon" aria-label="Ana menü">
+      <a href="index.html" class="logo">KitapRotası</a>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <ul id="ana-menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="oner.html" class="aktif" aria-current="page">Kitap Öner</a></li>
+      </ul>
+      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-bolumu">
+      <h1>Yeni Kitap Öner</h1>
+      <p>Kataloğa eklenmesini istediğiniz kitapları aşağıdaki formu kullanarak paylaşabilirsiniz.</p>
+
+      <form id="oneri-formu" novalidate>
+        <div class="form-grubu">
+          <label for="kitap-adi">Kitap Adı</label>
+          <input type="text" id="kitap-adi" name="kitapAdi" required minlength="2" placeholder="Örn. Beyaz Geceler">
+          <span class="hata-metni" aria-live="polite"></span>
+        </div>
+
+        <div class="form-grubu">
+          <label for="yazar-adi">Yazar Adı</label>
+          <input type="text" id="yazar-adi" name="yazarAdi" required minlength="2" placeholder="Örn. Fyodor Dostoyevski">
+          <span class="hata-metni" aria-live="polite"></span>
+        </div>
+
+        <div class="form-grubu">
+          <label for="oneri-kategori">Kategori</label>
+          <select id="oneri-kategori" name="kategori" required>
+            <option value="">Kategori seçiniz...</option>
+            <option value="Dünya Klasikleri">Dünya Klasikleri</option>
+            <option value="Türk Edebiyatı">Türk Edebiyatı</option>
+            <option value="Bilim Kurgu &amp; Fantastik">Bilim Kurgu &amp; Fantastik</option>
+            <option value="Tarih &amp; Biyografi">Tarih &amp; Biyografi</option>
+            <option value="Felsefe &amp; Psikoloji">Felsefe &amp; Psikoloji</option>
+            <option value="Bilim &amp; Teknoloji">Bilim &amp; Teknoloji</option>
+            <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+          </select>
+          <span class="hata-metni" aria-live="polite"></span>
+        </div>
+
+        <div class="form-grubu">
+          <label for="kullanici-eposta">E-posta Adresi</label>
+          <input type="email" id="kullanici-eposta" name="eposta" required placeholder="ornek@eposta.com">
+          <span class="hata-metni" aria-live="polite"></span>
+        </div>
+
+        <div class="form-grubu">
+          <label for="oneri-notu">Öneri Notu</label>
+          <textarea id="oneri-notu" name="not" rows="4" required minlength="10" maxlength="300" placeholder="Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)..."></textarea>
+          <span class="hata-metni" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn btn-birincil">Öneriyi Gönder</button>
+        <div id="form-bildirim" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="oneriler-bolumu">
+      <h2>Topluluktan Gelen Öneriler</h2>
+      <p id="oneri-durum"></p>
+      <div id="oneri-listesi" class="oneri-izgarasi"></div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+  </footer>
+</body>
+</html>

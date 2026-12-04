@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitapRotası | Kitap Kataloğu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="ust-bilgi">
+    <nav class="navigasyon" aria-label="Ana menü">
+      <a href="index.html" class="logo">KitapRotası</a>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <ul id="ana-menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="katalog.html" class="aktif" aria-current="page">Katalog</a></li>
+        <li><a href="oner.html">Kitap Öner</a></li>
+      </ul>
+      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sayfa-baslik">
+      <h1>Kitap Kataloğu</h1>
+      <p>Kategorilere göre filtreleyin, kitap veya yazar arayın ve beğendiğiniz eserleri favorilerinize ekleyin.</p>
+    </section>
+
+    <section class="filtre-paneli" aria-label="Arama ve Filtreleme">
+      <div class="arama-grubu">
+        <label for="arama-kutusu">Kitap veya Yazar Ara</label>
+        <input type="search" id="arama-kutusu" placeholder="Kitap adı veya yazar yazın...">
+      </div>
+
+      <div id="kategori-filtreleri" role="group" aria-label="Kategori filtreleri">
+        <button type="button" class="kategori-btn aktif" data-kategori="Tümü" aria-pressed="true">Tümü</button>
+        <button type="button" class="kategori-btn" data-kategori="Dünya Klasikleri" aria-pressed="false">Dünya Klasikleri</button>
+        <button type="button" class="kategori-btn" data-kategori="Türk Edebiyatı" aria-pressed="false">Türk Edebiyatı</button>
+        <button type="button" class="kategori-btn" data-kategori="Bilim Kurgu &amp; Fantastik" aria-pressed="false">Bilim Kurgu &amp; Fantastik</button>
+        <button type="button" class="kategori-btn" data-kategori="Tarih &amp; Biyografi" aria-pressed="false">Tarih &amp; Biyografi</button>
+        <button type="button" class="kategori-btn" data-kategori="Felsefe &amp; Psikoloji" aria-pressed="false">Felsefe &amp; Psikoloji</button>
+        <button type="button" class="kategori-btn" data-kategori="Bilim &amp; Teknoloji" aria-pressed="false">Bilim &amp; Teknoloji</button>
+        <button type="button" class="kategori-btn" data-kategori="Kişisel Gelişim" aria-pressed="false">Kişisel Gelişim</button>
+      </div>
+
+      <div class="ek-kontroller">
+        <button type="button" id="favori-filtre-btn" aria-pressed="false">Favorilerim</button>
+        <div class="sirala-grubu">
+          <label for="sirala-secici">Sırala:</label>
+          <select id="sirala-secici">
+            <option value="varsayilan">Varsayılan</option>
+            <option value="baslik-artan">Başlığa Göre (A-Z)</option>
+            <option value="puan-azalan">Puana Göre (Azalan)</option>
+            <option value="yil-azalan">Yıla Göre (Azalan)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <p id="katalog-durum" role="status"></p>
+
+    <section id="kitap-listesi" class="kitap-izgarasi" aria-live="polite"></section>
+
+    <div id="detay-modal" class="modal gizli" role="dialog" aria-modal="true" aria-labelledby="modal-baslik">
+      <div class="modal-icerik">
+        <button type="button" id="modal-kapat" aria-label="Pencereyi kapat">✕</button>
+        <div id="modal-kapak-alani"></div>
+        <div class="modal-bilgi">
+          <h2 id="modal-baslik"></h2>
+          <p id="modal-yazar"></p>
+          <p id="modal-meta"></p>
+          <p id="modal-ozet"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+  </footer>
+</body>
+</html>

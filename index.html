@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitapRotası | Ana Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="ust-bilgi">
+    <nav class="navigasyon" aria-label="Ana menü">
+      <a href="index.html" class="logo">KitapRotası</a>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <ul id="ana-menu">
+        <li><a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="oner.html">Kitap Öner</a></li>
+      </ul>
+      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Kişisel Okuma Rotanızı Keşfedin</h1>
+      <p>Dünya klasiklerinden modern bilime, özenle seçilmiş eserleri inceleyin, favori okuma listenizi oluşturun ve topluluğa yeni kitaplar önerin.</p>
+      <a href="katalog.html" class="btn btn-birincil">Kataloğu Keşfet</a>
+    </section>
+
+    <section class="istatistikler" aria-label="Kütüphane İstatistikleri">
+      <article class="istatistik-karti">
+        <span id="toplam-kitap-sayisi" class="istatistik-sayi">21</span>
+        <p class="istatistik-etiket">Toplam Kitap</p>
+      </article>
+      <article class="istatistik-karti">
+        <span class="istatistik-sayi">7</span>
+        <p class="istatistik-etiket">Farklı Kategori</p>
+      </article>
+      <article class="istatistik-karti">
+        <span id="favori-kitap-sayisi" class="istatistik-sayi">0</span>
+        <p class="istatistik-etiket">Favori Kitaplarım</p>
+      </article>
+    </section>
+
+    <section class="one-cikanlar">
+      <h2>Haftanın Seçkisi</h2>
+      <p id="anasayfa-durum" role="status"></p>
+      <div id="one-cikan-listesi" class="kitap-izgarasi"></div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+  </footer>
+</body>
+</html>
