@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1,
+    "baslik": "Suç ve Ceza",
+    "yazar": "Fyodor Dostoyevski",
+    "kategori": "Dünya Klasikleri",
+    "yil": 1866,
+    "sayfa": 687,
+    "puan": 4.9,
+    "kapak": "https://covers.openlibrary.org/b/id/9411873-M.jpg",
+    "ozet": "Yoksulluk içinde yaşayan hukuk öğrencisi Raskolnikov, üstün bireylerin ahlaki sınırları aşabileceğine inanarak işlediği cinayetin ardından derin bir vicdan muhasebesine sürüklenir. Suçluluk duygusuyla örülen psikolojik gerilim, insan ruhunun en karanlık ve en kırılgan köşelerini gözler önüne serer. Kefaret ve merhamet arayışını etkileyici bir anlatımla işleyen roman, edebiyat tarihinin en güçlü karakter çözümlemelerinden birini sunar."
+  },
+  {
+    "id": 2,
+    "baslik": "1984",
+    "yazar": "George Orwell",
+    "kategori": "Dünya Klasikleri",
+    "yil": 1949,
+    "sayfa": 328,
+    "puan": 4.9,
+    "kapak": "https://covers.openlibrary.org/b/id/9267242-M.jpg",
+    "ozet": "Sürekli gözetim altında tutulan totaliter Okyanusya toplumunda Winston Smith, geçmişi ve gerçeği yeniden yazan rejime karşı kendi zihninde sessiz bir direniş başlatır. Dilin daraltıldığı, düşüncenin suç sayıldığı bu karanlık düzende bireysel özgürlük arayışı ağır bedeller doğurur. Orwell, otoriterleşmenin ve propaganda mekanizmalarının toplumsal hafızayı nasıl şekillendirdiğini sarsıcı bir öngörüyle anlatır."
+  },
+  {
+    "id": 3,
+    "baslik": "Sefiller",
+    "yazar": "Victor Hugo",
+    "kategori": "Dünya Klasikleri",
+    "yil": 1862,
+    "sayfa": 1463,
+    "puan": 4.8,
+    "kapak": "https://covers.openlibrary.org/b/id/12721865-M.jpg",
+    "ozet": "Bir somun ekmek çaldığı için yıllarca kürek mahkûmu edilen Jean Valjean, tahliyesinin ardından gördüğü beklenmedik bir iyilikle hayatını baştan kurmaya karar verir. On dokuzuncu yüzyıl Fransa'sının toplumsal adaletsizlikleri, yoksulluğu ve devrim sancıları arasında farklı sınıflardan karakterlerin kaderleri kesişir. Roman, katı yasa anlayışı ile insan vicdanı arasındaki çatışmayı destansı bir solukla ele alır."
+  },
+  {
+    "id": 4,
+    "baslik": "Kürk Mantolu Madonna",
+    "yazar": "Sabahattin Ali",
+    "kategori": "Türk Edebiyatı",
+    "yil": 1943,
+    "sayfa": 160,
+    "puan": 4.9,
+    "kapak": "https://covers.openlibrary.org/b/id/10848013-M.jpg",
+    "ozet": "Dış dünyaya kapalı ve sessiz bir memur olan Raif Efendi'nin ölümünün ardından ortaya çıkan siyah kaplı defteri, gençlik yıllarında Berlin'de yaşadığı derin aşkı gün yüzüne çıkarır. Bir sanat galerisindeki otoportre ile başlayan tanışıklık, iki yalnız ruhun kırılgan bağını unutulmaz bir hikâyeye dönüştürür. Eser, insanın iç dünyasında sakladığı duyguları ve yanlış anlaşılmaların bıraktığı kalıcı izleri sade bir duyarlılıkla aktarır."
+  },
+  {
+    "id": 5,
+    "baslik": "Saatleri Ayarlama Enstitüsü",
+    "yazar": "Ahmet Hamdi Tanpınar",
+    "kategori": "Türk Edebiyatı",
+    "yil": 1961,
+    "sayfa": 382,
+    "puan": 4.8,
+    "kapak": "https://covers.openlibrary.org/b/id/12354821-M.jpg",
+    "ozet": "Hayri İrdal'ın anıları üzerinden ilerleyen roman, geleneksel yaşam biçimi ile hızlı modernleşme arasında sıkışıp kalan toplumun bürokratik yapısını ince bir ironiyle hicveder. Hiçbir somut üretime dayanmayan kurmaca bir kurumun giderek devleşmesi, dönemin zihniyet çatışmalarını görünür kılar. Tanpınar, zaman kavramı etrafında kurduğu bu özgün anlatıda hem güldüren hem de düşündüren bir kültür eleştirisi ortaya koyar."
+  },
+  {
+    "id": 6,
+    "baslik": "İnce Memed",
+    "yazar": "Yaşar Kemal",
+    "kategori": "Türk Edebiyatı",
+    "yil": 1955,
+    "sayfa": 436,
+    "puan": 4.9,
+    "kapak": "https://covers.openlibrary.org/b/id/4456601-M.jpg",
+    "ozet": "Çukurova'nın bereketli topraklarında Abdi Ağa'nın zulmüne boyun eğmeyen genç Memed, sevdiği kızı ve köylülerini korumak için Toros dağlarına çıkar. Adalet arayışı zamanla tüm yörede yankı uyandıran bir başkaldırıya dönüşürken, doğanın görkemi anlatıya ayrı bir canlılık katar. Yaşar Kemal, Anadolu insanının direncini ve onur mücadelesini şiirsel bir halk diliyle ölümsüzleştirir."
+  },
+  {
+    "id": 7,
+    "baslik": "Dune",
+    "yazar": "Frank Herbert",
+    "kategori": "Bilim Kurgu & Fantastik",
+    "yil": 1965,
+    "sayfa": 712,
+    "puan": 4.8,
+    "kapak": "https://covers.openlibrary.org/b/id/11481354-M.jpg",
+    "ozet": "Evrendeki en değerli madde olan baharatın tek kaynağı çöl gezegeni Arrakis'in yönetimi Atreides Hanedanı'na devredildiğinde, genç Paul Atreides kendini amansız bir siyasi komplonun ortasında bulur. Gezegenin zorlu ekolojisi ve yerli halkı Fremenlerin kadim kültürü, Paul'ün kaderini kökten değiştirir. Herbert; ekoloji, din, güç dengeleri ve insan evrimini ustalıkla harmanlayarak modern bilim kurgunun temel taşlarından birini yaratır."
+  },
+  {
+    "id": 8,
+    "baslik": "Vakıf",
+    "yazar": "Isaac Asimov",
+    "kategori": "Bilim Kurgu & Fantastik",
+    "yil": 1951,
+    "sayfa": 255,
+    "puan": 4.7,
+    "kapak": "https://covers.openlibrary.org/b/id/14612610-M.jpg",
+    "ozet": "Matematikçi Hari Seldon, geliştirdiği psikotarih bilimi sayesinde Galaktik İmparatorluk'un kaçınılmaz çöküşünü ve ardından gelecek otuz bin yıllık karanlık çağı önceden hesaplar. Bu yıkım sürecini kısaltmak ve insanlığın bilgi birikimini korumak amacıyla galaksinin ucunda bir Vakıf kurulur. Asimov, kaba kuvvet yerine bilimsel öngörünün, ticaretin ve diplomasinin tarihin akışını nasıl yönlendirebileceğini sürükleyici bir kurguyla işler."
+  },
+  {
+    "id": 9,
+    "baslik": "Yüzüklerin Efendisi: Yüzük Kardeşliği",
+    "yazar": "J.R.R. Tolkien",
+    "kategori": "Bilim Kurgu & Fantastik",
+    "yil": 1954,
+    "sayfa": 492,
+    "puan": 5.0,
+    "kapak": "https://covers.openlibrary.org/b/id/14627060-M.jpg",
+    "ozet": "Shire'ın huzurlu topraklarında yaşayan hobbit Frodo Baggins, Orta Dünya'nın kaderini belirleyecek Tek Yüzük'ü yok etme görevini üstlenmek zorunda kalır. Farklı ırklardan dokuz yol arkadaşının oluşturduğu Kardeşlik, Karanlık Lord Sauron'un güçlerine karşı tehlikelerle dolu bir yolculuğa çıkar. Tolkien, kendi mitolojisi ve dilleriyle inşa ettiği bu evrende dostluk, fedakârlık ve umut temalarını görkemli bir biçimde işler."
+  },
+  {
+    "id": 10,
+    "baslik": "Nutuk",
+    "yazar": "Mustafa Kemal Atatürk",
+    "kategori": "Tarih & Biyografi",
+    "yil": 1927,
+    "sayfa": 589,
+    "puan": 5.0,
+    "kapak": "https://covers.openlibrary.org/b/id/12205042-M.jpg",
+    "ozet": "Mustafa Kemal Atatürk, 1919'da Samsun'a çıkışından Cumhuriyet'in ilanına ve sonrasındaki inkılaplara uzanan kritik dönemi resmi belgeler eşliğinde birinci ağızdan anlatır. Millî Mücadele'nin askerî, siyasi ve diplomatik safhalarını tüm ayrıntılarıyla aktaran eser, yeni bir devletin kuruluş felsefesini ortaya koyar. Tarihî bir birinci el kaynak niteliği taşıyan bu hitabe, bağımsızlık iradesinin ve çağdaşlaşma hedefinin temel belgesidir."
+  },
+  {
+    "id": 11,
+    "baslik": "Sapiens: Hayvanlardan Tanrılara",
+    "yazar": "Yuval Noah Harari",
+    "kategori": "Tarih & Biyografi",
+    "yil": 2011,
+    "sayfa": 456,
+    "puan": 4.7,
+    "kapak": "https://covers.openlibrary.org/b/id/8634250-M.jpg",
+    "ozet": "Homo sapiens'in sıradan bir canlı türünden gezegenin egemen gücüne dönüşme serüveni Bilişsel, Tarım ve Bilimsel Devrimler ekseninde incelenir. Ortak kurgular etrafında büyük kitleler hâlinde iş birliği yapabilme becerisinin para, imparatorluk ve din gibi kavramları nasıl doğurduğu anlatılır. Harari, insanlık tarihine alışılmışın dışında sorular yönelterek bugünkü uygarlığımızı eleştirel bir mercekle değerlendirir."
+  },
+  {
+    "id": 12,
+    "baslik": "Tüfek, Mikrop ve Çelik",
+    "yazar": "Jared Diamond",
+    "kategori": "Tarih & Biyografi",
+    "yil": 1997,
+    "sayfa": 528,
+    "puan": 4.6,
+    "kapak": "https://covers.openlibrary.org/b/id/7884018-M.jpg",
+    "ozet": "Farklı kıtalardaki insan topluluklarının tarih boyunca neden birbirinden çok farklı hızlarda geliştiği sorusuna coğrafi ve çevresel etkenler üzerinden yanıt aranır. Evcilleştirilebilir bitki ve hayvan türlerinin dağılımı ile kıta eksenlerinin yönelimi, tarımın yayılmasını ve teknolojik birikimi doğrudan belirlemiştir. Diamond, biyoloji ve antropolojiden yararlanarak dünya tarihindeki güç eşitsizliklerinin biyolojik değil ekolojik kökenli olduğunu savunur."
+  },
+  {
+    "id": 13,
+    "baslik": "İnsanın Anlam Arayışı",
+    "yazar": "Viktor E. Frankl",
+    "kategori": "Felsefe & Psikoloji",
+    "yil": 1946,
+    "sayfa": 165,
+    "puan": 4.8,
+    "kapak": "https://covers.openlibrary.org/b/id/8516506-M.jpg",
+    "ozet": "İkinci Dünya Savaşı sırasında toplama kamplarında hayatta kalmayı başaran psikiyatr Viktor Frankl, yaşadığı ağır koşullardaki gözlemlerini geliştirmiş olduğu logoterapi kuramıyla birleştirir. En umutsuz anlarda bile insanın acısına bir anlam yükleyebildiği ölçüde ayakta kalabileceğini çarpıcı örneklerle gösterir. Eser, özgür irade, sorumluluk ve içsel direnç üzerine yazılmış en ilham verici psikoloji metinlerinden biridir."
+  },
+  {
+    "id": 14,
+    "baslik": "Böyle Buyurdu Zerdüşt",
+    "yazar": "Friedrich Nietzsche",
+    "kategori": "Felsefe & Psikoloji",
+    "yil": 1883,
+    "sayfa": 354,
+    "puan": 4.6,
+    "kapak": "https://covers.openlibrary.org/b/id/1017466-M.jpg",
+    "ozet": "Uzun yıllar dağlarda inzivaya çekilen bilge Zerdüşt, edindiği yeni değerleri insanlarla paylaşmak üzere kente iner ve alışılmış kalıpları sarsan konuşmalar yapar. Nietzsche; üstinsan, bengi dönüş ve güç istenci gibi temel kavramlarını alegorik ve şiirsel bir üslupla okuyucuya sunar. Kitap, bireyin kendi değerlerini yaratma cesaretini ve geleneksel ahlak anlayışına yönelik köklü sorgulamayı merkeze alır."
+  },
+  {
+    "id": 15,
+    "baslik": "Hızlı ve Yavaş Düşünme",
+    "yazar": "Daniel Kahneman",
+    "kategori": "Felsefe & Psikoloji",
+    "yil": 2011,
+    "sayfa": 528,
+    "puan": 4.7,
+    "kapak": "https://covers.openlibrary.org/b/id/13290711-M.jpg",
+    "ozet": "Nobel ödüllü psikolog Daniel Kahneman, insan zihninin karar alma süreçlerini hızlı ve sezgisel çalışan Sistem 1 ile yavaş ve analitik çalışan Sistem 2 üzerinden açıklar. Günlük yaşamda mantıklı davrandığımızı sanırken bilişsel önyargıların ve zihinsel kestirmelerin yargılarımızı nasıl yanılttığını deneylerle kanıtlar. Eser, hem bireysel kararlarımızı hem de davranışsal ekonominin temellerini anlamak için kapsamlı bir rehber sunar."
+  },
+  {
+    "id": 16,
+    "baslik": "Kozmos",
+    "yazar": "Carl Sagan",
+    "kategori": "Bilim & Teknoloji",
+    "yil": 1980,
+    "sayfa": 354,
+    "puan": 4.9,
+    "kapak": "https://covers.openlibrary.org/b/id/8283901-M.jpg",
+    "ozet": "Carl Sagan, yıldızların doğuşundan Dünya'daki yaşamın evrimine, Antik İskenderiye Kütüphanesi'nden uzay sondalarına kadar bilimin büyük yolculuğunu büyüleyici bir dille anlatır. Evrendeki yerimizi sorgularken astronomi, fizik, biyoloji ve tarih arasında güçlü köprüler kurar. Bilimsel merakı herkes için erişilebilir ve heyecan verici kılan kitap, evrene duyulan hayranlığı derinleştirir."
+  },
+  {
+    "id": 17,
+    "baslik": "Zamanın Kısa Tarihi",
+    "yazar": "Stephen Hawking",
+    "kategori": "Bilim & Teknoloji",
+    "yil": 1988,
+    "sayfa": 241,
+    "puan": 4.7,
+    "kapak": "https://covers.openlibrary.org/b/id/10432365-M.jpg",
+    "ozet": "Evrenin başlangıcı, genişlemesi, kara delikler ve zamanın doğası gibi karmaşık fizik konuları teknik denklemlere boğulmadan sade bir dille ele alınır. Hawking, görelilik kuramı ile kuantum mekaniğini birleştirme çabasının modern kozmolojiyi nasıl şekillendirdiğini adım adım açıklar. Uzay ve zamanın sınırlarına dair temel soruları merak eden okurlar için ufuk açıcı bir popüler bilim klasiğidir."
+  },
+  {
+    "id": 18,
+    "baslik": "Bencil Gen",
+    "yazar": "Richard Dawkins",
+    "kategori": "Bilim & Teknoloji",
+    "yil": 1976,
+    "sayfa": 352,
+    "puan": 4.6,
+    "kapak": "https://covers.openlibrary.org/b/id/133936-M.jpg",
+    "ozet": "Richard Dawkins, doğal seçilimin temel biriminin bireyler veya türler değil, kendini kopyalamaya çalışan genler olduğu tezini çarpıcı doğa gözlemleriyle savunur. Canlılar dünyasındaki fedakârlık, iş birliği ve rekabet davranışlarının evrimsel mekanizmalarını gen merkezli bir bakış açısıyla açıklar. Biyoloji literatüründe mem kavramını da ilk kez ortaya atan eser, evrim düşüncesine yepyeni bir perspektif kazandırır."
+  },
+  {
+    "id": 19,
+    "baslik": "Atomik Alışkanlıklar",
+    "yazar": "James Clear",
+    "kategori": "Kişisel Gelişim",
+    "yil": 2018,
+    "sayfa": 322,
+    "puan": 4.8,
+    "kapak": "https://covers.openlibrary.org/b/id/12539702-M.jpg",
+    "ozet": "Büyük dönüşümlerin anlık kararlar yerine her gün yapılan yüzde birlik küçük iyileştirmelerin birikimiyle gerçekleştiği bilimsel bulgular ışığında gösterilir. İyi alışkanlıkları görünür, çekici, kolay ve tatmin edici hâle getiren pratik dört aşamalı bir sistem sunulur. Clear, hedeflerden ziyade sürdürülebilir sistemler kurmanın uzun vadeli başarıda neden belirleyici olduğunu somut örneklerle açıklar."
+  },
+  {
+    "id": 20,
+    "baslik": "Etkili İnsanların 7 Alışkanlığı",
+    "yazar": "Stephen R. Covey",
+    "kategori": "Kişisel Gelişim",
+    "yil": 1989,
+    "sayfa": 374,
+    "puan": 4.6,
+    "kapak": "https://covers.openlibrary.org/b/id/10079937-M.jpg",
+    "ozet": "Kısa vadeli teknikler yerine dürüstlük, sorumluluk ve empati gibi kalıcı ilkelere dayanan karakter etiğini merkeze alan bütünsel bir yaklaşım sunulur. Bireyin bağımlılıktan bağımsızlığa ve oradan da sağlıklı karşılıklı bağımlılığa uzanan gelişim süreci yedi temel ilke üzerinden ele alınır. Hem kişisel yaşamda hem de ekip çalışmasında etki alanını büyütmek isteyenler için zamansız bir başucu kaynağıdır."
+  },
+  {
+    "id": 21,
+    "baslik": "Akış: Mutluluk Bilimi",
+    "yazar": "Mihaly Csikszentmihalyi",
+    "kategori": "Kişisel Gelişim",
+    "yil": 1990,
+    "sayfa": 317,
+    "puan": 4.5,
+    "kapak": "https://covers.openlibrary.org/b/id/11041932-M.jpg",
+    "ozet": "Pozitif psikolojinin öncülerinden Mihaly Csikszentmihalyi, insanın yaptığı işe tamamen odaklanıp zaman duygusunu yitirdiği en verimli ve doyurucu zihin hâlini akış kavramıyla tanımlar. Beceri düzeyi ile zorluk derecesi arasındaki dengenin günlük yaşamda ve çalışma hayatında nasıl kurulabileceği uzun yıllara dayanan araştırmalarla açıklanır. Kitap, gerçek tatminin dışsal ödüllerden değil anlamlı bir uğraş içinde kurulan içsel düzenden doğduğunu gösterir."
+  }
+]
