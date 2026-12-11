@@ -3,16 +3,38 @@
 const TEMA_ANAHTARI = 'kitaprotasi_tema';
 const FAVORI_ANAHTARI = 'kitaprotasi_favoriler';
 const ONERI_ANAHTARI = 'kitaprotasi_oneriler';
+const DURUM_ANAHTARI = 'kitaprotasi_durumlar';
+const PUAN_ANAHTARI = 'kitaprotasi_puanlar';
+const ALINTI_ANAHTARI = 'kitaprotasi_alintilar';
+const HEDEF_ANAHTARI = 'kitaprotasi_hedef';
+const VARSAYILAN_HEDEF = 12;
+const GECERLI_DURUMLAR = ['Okuyacağım', 'Okuyorum', 'Okudum'];
 const VERI_YOLU = 'data/kitaplar.json';
 const EPOSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const KATEGORI_TEMALARI = {
+  'Tümü': 'tumu',
+  'Dünya Klasikleri': 'klasikler',
+  'Türk Edebiyatı': 'turk-edebiyati',
+  'Bilim Kurgu & Fantastik': 'fantastik',
+  'Tarih & Biyografi': 'tarih',
+  'Felsefe & Psikoloji': 'felsefe',
+  'Bilim & Teknoloji': 'bilim',
+  'Kişisel Gelişim': 'kisisel-gelisim'
+};
 
 const durum = {
   tumKitaplar: [],
   favoriler: [],
+  okumaDurumlari: {},
+  kisiselPuanlar: {},
+  alintilar: [],
+  yillikHedef: VARSAYILAN_HEDEF,
   aramaMetni: '',
   seciliKategori: 'Tümü',
+  seciliDurum: 'Tümü',
   sadeceFavoriler: false,
   siralama: 'varsayilan',
+  aktifModalKitap: null,
   sonOdaklanan: null
 };
 
@@ -92,13 +114,117 @@ function mobilMenuyuBaslat() {
   });
 }
 
-function favorileriYukle() {
-  const kayitli = depodanOku(FAVORI_ANAHTARI, []);
-  if (Array.isArray(kayitli)) {
-    durum.favoriler = kayitli.map((id) => Number(id)).filter((id) => !Number.isNaN(id));
+function kisiselVerileriYukle() {
+  const kayitliFavoriler = depodanOku(FAVORI_ANAHTARI, []);
+  durum.favoriler = Array.isArray(kayitliFavoriler)
+    ? kayitliFavoriler.map((id) => Number(id)).filter((id) => !Number.isNaN(id))
+    : [];
+
+  const kayitliDurumlar = depodanOku(DURUM_ANAHTARI, {});
+  if (kayitliDurumlar && typeof kayitliDurumlar === 'object' && !Array.isArray(kayitliDurumlar)) {
+    const temizDurumlar = {};
+    Object.entries(kayitliDurumlar).forEach(([anahtar, deger]) => {
+      if (GECERLI_DURUMLAR.includes(deger)) {
+        temizDurumlar[String(anahtar)] = deger;
+      }
+    });
+    durum.okumaDurumlari = temizDurumlar;
   } else {
-    durum.favoriler = [];
+    durum.okumaDurumlari = {};
   }
+
+  const kayitliPuanlar = depodanOku(PUAN_ANAHTARI, {});
+  if (kayitliPuanlar && typeof kayitliPuanlar === 'object' && !Array.isArray(kayitliPuanlar)) {
+    const temizPuanlar = {};
+    Object.entries(kayitliPuanlar).forEach(([anahtar, kayit]) => {
+      if (kayit && typeof kayit === 'object') {
+        const puanSayi = Number(kayit.puan);
+        const gecerliPuan =
+          Number.isInteger(puanSayi) && puanSayi >= 1 && puanSayi <= 5 ? puanSayi : 0;
+        const notMetni = typeof kayit.not === 'string' ? kayit.not : '';
+        if (gecerliPuan > 0 || notMetni !== '') {
+          temizPuanlar[String(anahtar)] = { puan: gecerliPuan, not: notMetni };
+        }
+      }
+    });
+    durum.kisiselPuanlar = temizPuanlar;
+  } else {
+    durum.kisiselPuanlar = {};
+  }
+
+  const kayitliAlintilar = depodanOku(ALINTI_ANAHTARI, []);
+  durum.alintilar = Array.isArray(kayitliAlintilar)
+    ? kayitliAlintilar.filter(
+        (oge) =>
+          oge &&
+          typeof oge === 'object' &&
+          typeof oge.alinti === 'string' &&
+          oge.alinti.trim() !== ''
+      )
+    : [];
+
+  const kayitliHedef = Number(depodanOku(HEDEF_ANAHTARI, VARSAYILAN_HEDEF));
+  durum.yillikHedef =
+    Number.isInteger(kayitliHedef) && kayitliHedef >= 1 && kayitliHedef <= 365
+      ? kayitliHedef
+      : VARSAYILAN_HEDEF;
+}
+
+function kitapDurumuGetir(kitapId) {
+  return durum.okumaDurumlari[String(kitapId)] || '';
+}
+
+function kitapDurumuAyarla(kitapId, yeniDurum) {
+  const anahtar = String(kitapId);
+  if (!yeniDurum || durum.okumaDurumlari[anahtar] === yeniDurum) {
+    delete durum.okumaDurumlari[anahtar];
+  } else if (GECERLI_DURUMLAR.includes(yeniDurum)) {
+    durum.okumaDurumlari[anahtar] = yeniDurum;
+  }
+  depoyaYaz(DURUM_ANAHTARI, durum.okumaDurumlari);
+}
+
+function kisiselPuanGetir(kitapId) {
+  return durum.kisiselPuanlar[String(kitapId)] || { puan: 0, not: '' };
+}
+
+function kisiselPuanKaydet(kitapId, yeniPuan) {
+  const anahtar = String(kitapId);
+  const mevcut = kisiselPuanGetir(kitapId);
+  const gecerliPuan = yeniPuan >= 1 && yeniPuan <= 5 ? yeniPuan : 0;
+
+  if (gecerliPuan === 0 && mevcut.not === '') {
+    delete durum.kisiselPuanlar[anahtar];
+  } else {
+    durum.kisiselPuanlar[anahtar] = { puan: gecerliPuan, not: mevcut.not };
+  }
+  depoyaYaz(PUAN_ANAHTARI, durum.kisiselPuanlar);
+}
+
+function kisiselNotKaydet(kitapId, yeniNot) {
+  const anahtar = String(kitapId);
+  const mevcut = kisiselPuanGetir(kitapId);
+  const temizNot = yeniNot.trim();
+
+  if (mevcut.puan === 0 && temizNot === '') {
+    delete durum.kisiselPuanlar[anahtar];
+  } else {
+    durum.kisiselPuanlar[anahtar] = { puan: mevcut.puan, not: temizNot };
+  }
+  depoyaYaz(PUAN_ANAHTARI, durum.kisiselPuanlar);
+}
+
+function durumRozetSinifiGetir(okumaDurumu) {
+  if (okumaDurumu === 'Okuyacağım') {
+    return 'durum-rozeti-okuyacagim';
+  }
+  if (okumaDurumu === 'Okuyorum') {
+    return 'durum-rozeti-okuyorum';
+  }
+  if (okumaDurumu === 'Okudum') {
+    return 'durum-rozeti-okudum';
+  }
+  return '';
 }
 
 function favoriMi(kitapId) {
@@ -142,6 +268,7 @@ function favoriDegistir(kitapId) {
   eslesenButonlar.forEach((btn) => favoriButonGorunumunuGuncelle(btn, aktifMi));
 
   favoriSayaclariniGuncelle();
+  rutinIstatistikleriniGuncelle();
 
   if (durum.sadeceFavoriler && document.getElementById('kitap-listesi')) {
     kataloguFiltreleVeListele();
@@ -234,11 +361,23 @@ function kitapKartiOlustur(kitap) {
   const govde = document.createElement('div');
   govde.className = 'kart-govde';
 
+  const etiketSatiri = document.createElement('div');
+  etiketSatiri.className = 'kart-etiketler';
+
   const kategoriEtiketi = document.createElement('span');
   kategoriEtiketi.className = 'kategori-etiketi';
   kategoriEtiketi.textContent = kitap.toplulukOnerisi
     ? `${kitap.kategori} • Öneri`
     : kitap.kategori;
+  etiketSatiri.appendChild(kategoriEtiketi);
+
+  const okumaDurumu = kitapDurumuGetir(kitap.id);
+  if (okumaDurumu) {
+    const durumRozeti = document.createElement('span');
+    durumRozeti.className = `durum-rozeti ${durumRozetSinifiGetir(okumaDurumu)}`;
+    durumRozeti.textContent = okumaDurumu;
+    etiketSatiri.appendChild(durumRozeti);
+  }
 
   const baslik = document.createElement('h3');
   baslik.className = 'kart-baslik';
@@ -247,6 +386,16 @@ function kitapKartiOlustur(kitap) {
   const yazar = document.createElement('p');
   yazar.className = 'kart-yazar yazar';
   yazar.textContent = kitap.yazar;
+
+  govde.append(etiketSatiri, baslik, yazar);
+
+  const kisiselKayit = kisiselPuanGetir(kitap.id);
+  if (kisiselKayit.puan > 0) {
+    const kisiselPuanEl = document.createElement('p');
+    kisiselPuanEl.className = 'kisisel-puan-etiketi';
+    kisiselPuanEl.textContent = `Senin Puanın: ★ ${kisiselKayit.puan}/5`;
+    govde.appendChild(kisiselPuanEl);
+  }
 
   const meta = document.createElement('div');
   meta.className = 'kart-meta kitap-meta';
@@ -262,7 +411,7 @@ function kitapKartiOlustur(kitap) {
   puan.textContent = `★ ${Number(kitap.puan).toFixed(1)}`;
 
   meta.append(yilSayfa, puan);
-  govde.append(kategoriEtiketi, baslik, yazar, meta);
+  govde.appendChild(meta);
 
   const eylemler = document.createElement('div');
   eylemler.className = 'kart-eylemler';
@@ -301,7 +450,187 @@ function durumMesajiGoster(eleman, metin, hataMi = false) {
   eleman.classList.toggle('durum-hata', hataMi);
 }
 
-/* Ana Sayfa Mantığı */
+/* Ana Sayfa: Canlı Okuma Hedefi, İstatistikler ve Alıntı Defteri */
+function favoriTurHesapla() {
+  if (durum.tumKitaplar.length === 0) {
+    return 'Henüz belirlenmedi';
+  }
+
+  const kategoriSayaclari = {};
+  durum.tumKitaplar.forEach((kitap) => {
+    const okunduMu = kitapDurumuGetir(kitap.id) === 'Okudum';
+    const favori = favoriMi(kitap.id);
+    if (okunduMu || favori) {
+      kategoriSayaclari[kitap.kategori] = (kategoriSayaclari[kitap.kategori] || 0) + 1;
+    }
+  });
+
+  const siraliTurler = Object.entries(kategoriSayaclari).sort((a, b) => b[1] - a[1]);
+  return siraliTurler.length > 0 ? siraliTurler[0][0] : 'Henüz belirlenmedi';
+}
+
+function rutinIstatistikleriniGuncelle() {
+  const okudumSayisiEl = document.getElementById('okudum-sayisi');
+  const okuyorumSayisiEl = document.getElementById('okuyorum-sayisi');
+  const okuyacagimSayisiEl = document.getElementById('okuyacagim-sayisi');
+  const hedefDegerEl = document.getElementById('hedef-deger');
+  const hedefYuzdeEl = document.getElementById('hedef-yuzde-metni');
+  const hedefDolguEl = document.getElementById('hedef-cubuk-dolgu');
+  const favoriTurEl = document.getElementById('favori-tur-degeri');
+
+  if (!okudumSayisiEl && !hedefDegerEl) {
+    return;
+  }
+
+  const degerler = Object.values(durum.okumaDurumlari);
+  const okudumSayisi = degerler.filter((d) => d === 'Okudum').length;
+  const okuyorumSayisi = degerler.filter((d) => d === 'Okuyorum').length;
+  const okuyacagimSayisi = degerler.filter((d) => d === 'Okuyacağım').length;
+
+  if (okudumSayisiEl) {
+    okudumSayisiEl.textContent = String(okudumSayisi);
+  }
+  if (okuyorumSayisiEl) {
+    okuyorumSayisiEl.textContent = String(okuyorumSayisi);
+  }
+  if (okuyacagimSayisiEl) {
+    okuyacagimSayisiEl.textContent = String(okuyacagimSayisi);
+  }
+
+  const hedef = durum.yillikHedef;
+  const yuzde = hedef > 0 ? Math.min(100, Math.round((okudumSayisi / hedef) * 100)) : 0;
+
+  if (hedefDegerEl) {
+    hedefDegerEl.textContent = String(hedef);
+  }
+  if (hedefYuzdeEl) {
+    hedefYuzdeEl.textContent = `${okudumSayisi} / ${hedef} kitap (%${yuzde})`;
+  }
+  if (hedefDolguEl) {
+    hedefDolguEl.style.setProperty('--hedef-yuzde', `${yuzde}%`);
+  }
+  if (favoriTurEl) {
+    favoriTurEl.textContent = favoriTurHesapla();
+  }
+}
+
+async function metniPanoyaKopyala(metin, buton) {
+  const oncekiMetin = buton.textContent;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(metin);
+      buton.textContent = 'Kopyalandı ✓';
+    } else {
+      buton.textContent = 'Pano Desteklenmiyor';
+    }
+  } catch (hata) {
+    buton.textContent = 'Kopyalanamadı';
+  }
+
+  window.setTimeout(() => {
+    buton.textContent = oncekiMetin;
+  }, 1600);
+}
+
+function alintiSil(alintiId) {
+  durum.alintilar = durum.alintilar.filter((oge) => oge.id !== alintiId);
+  depoyaYaz(ALINTI_ANAHTARI, durum.alintilar);
+  alintiDefteriniListele();
+}
+
+function alintiOgesiOlustur(kayit) {
+  const kart = document.createElement('article');
+  kart.className = 'alinti-oge';
+
+  const soz = document.createElement('blockquote');
+  soz.className = 'alinti-soz';
+  soz.textContent = `“${kayit.alinti}”`;
+
+  const kaynak = document.createElement('p');
+  kaynak.className = 'alinti-kaynak';
+  kaynak.textContent = kayit.sayfa
+    ? `${kayit.kitapBaslik} • s. ${kayit.sayfa}`
+    : kayit.kitapBaslik;
+
+  const eylemler = document.createElement('div');
+  eylemler.className = 'alinti-eylemler';
+
+  const kopyalaBtn = document.createElement('button');
+  kopyalaBtn.type = 'button';
+  kopyalaBtn.className = 'alinti-islem-btn';
+  kopyalaBtn.textContent = 'Kopyala';
+  const panoyaMetin = kayit.sayfa
+    ? `"${kayit.alinti}" — ${kayit.kitapBaslik} (s. ${kayit.sayfa})`
+    : `"${kayit.alinti}" — ${kayit.kitapBaslik}`;
+  kopyalaBtn.addEventListener('click', () => {
+    metniPanoyaKopyala(panoyaMetin, kopyalaBtn);
+  });
+
+  const silBtn = document.createElement('button');
+  silBtn.type = 'button';
+  silBtn.className = 'alinti-islem-btn alinti-sil-btn';
+  silBtn.textContent = 'Sil';
+  silBtn.addEventListener('click', () => alintiSil(kayit.id));
+
+  eylemler.append(kopyalaBtn, silBtn);
+  kart.append(soz, kaynak, eylemler);
+
+  return kart;
+}
+
+function alintiDefteriniListele() {
+  const listeEl = document.getElementById('alinti-defteri-listesi');
+  const durumEl = document.getElementById('alinti-durum');
+  if (!listeEl) {
+    return;
+  }
+
+  if (durum.alintilar.length === 0) {
+    listeEl.replaceChildren();
+    durumMesajiGoster(
+      durumEl,
+      'Henüz kayıtlı alıntınız yok. Katalogdaki bir kitabın detayından beğendiğiniz cümleleri kaydedebilirsiniz.'
+    );
+    return;
+  }
+
+  const parca = document.createDocumentFragment();
+  durum.alintilar.slice(0, 8).forEach((kayit) => {
+    parca.appendChild(alintiOgesiOlustur(kayit));
+  });
+
+  listeEl.replaceChildren(parca);
+  durumMesajiGoster(
+    durumEl,
+    `Defterinizde toplam ${durum.alintilar.length} alıntı kayıtlı.`
+  );
+}
+
+function hedefKontrolleriniBaslat() {
+  const azaltBtn = document.getElementById('hedef-azalt-btn');
+  const artirBtn = document.getElementById('hedef-artir-btn');
+
+  if (azaltBtn) {
+    azaltBtn.addEventListener('click', () => {
+      if (durum.yillikHedef > 1) {
+        durum.yillikHedef -= 1;
+        depoyaYaz(HEDEF_ANAHTARI, durum.yillikHedef);
+        rutinIstatistikleriniGuncelle();
+      }
+    });
+  }
+
+  if (artirBtn) {
+    artirBtn.addEventListener('click', () => {
+      if (durum.yillikHedef < 365) {
+        durum.yillikHedef += 1;
+        depoyaYaz(HEDEF_ANAHTARI, durum.yillikHedef);
+        rutinIstatistikleriniGuncelle();
+      }
+    });
+  }
+}
+
 async function anaSayfayiBaslat() {
   const listeEl = document.getElementById('one-cikan-listesi');
   if (!listeEl) {
@@ -311,10 +640,14 @@ async function anaSayfayiBaslat() {
   const durumEl = document.getElementById('anasayfa-durum');
   durumMesajiGoster(durumEl, 'Haftanın seçkisi yükleniyor...');
   favoriSayaclariniGuncelle();
+  hedefKontrolleriniBaslat();
+  rutinIstatistikleriniGuncelle();
+  alintiDefteriniListele();
 
   try {
     durum.tumKitaplar = await kitaplariGetir();
     favoriSayaclariniGuncelle();
+    rutinIstatistikleriniGuncelle();
 
     const secki = [...durum.tumKitaplar]
       .sort((a, b) => Number(b.puan) - Number(a.puan))
@@ -340,6 +673,42 @@ async function anaSayfayiBaslat() {
 }
 
 /* Modal Yönetimi (Katalog Sayfası) */
+function modalDurumButonlariniGuncelle(seciliDurum) {
+  const durumButonlari = document.querySelectorAll('#modal-durum-butonlari .modal-durum-btn');
+  durumButonlari.forEach((btn) => {
+    const aktifMi = btn.getAttribute('data-durum') === seciliDurum;
+    btn.classList.toggle('aktif', aktifMi);
+    btn.setAttribute('aria-pressed', String(aktifMi));
+  });
+}
+
+function modalYildizlariGuncelle(puan) {
+  const yildizButonlari = document.querySelectorAll('#modal-yildizlar .yildiz-btn');
+  const puanMetniEl = document.getElementById('modal-puan-metni');
+
+  yildizButonlari.forEach((btn) => {
+    const deger = Number(btn.getAttribute('data-yildiz'));
+    const aktifDolu = deger <= puan;
+    const tamSecili = deger === puan;
+    btn.classList.toggle('secili', aktifDolu);
+    btn.setAttribute('aria-pressed', String(tamSecili));
+  });
+
+  if (puanMetniEl) {
+    puanMetniEl.textContent =
+      puan > 0 ? `Senin Puanın: ★ ${puan}/5` : 'Henüz puanlanmadı';
+  }
+}
+
+function modalBildirimGoster(eleman, metin, hataMi = false) {
+  if (!eleman) {
+    return;
+  }
+  eleman.textContent = metin;
+  eleman.classList.toggle('basarili', !hataMi && metin !== '');
+  eleman.classList.toggle('hatali', hataMi && metin !== '');
+}
+
 function modalAc(kitap) {
   const modal = document.getElementById('detay-modal');
   const kapakAlani = document.getElementById('modal-kapak-alani');
@@ -348,11 +717,17 @@ function modalAc(kitap) {
   const meta = document.getElementById('modal-meta');
   const ozet = document.getElementById('modal-ozet');
   const kapatBtn = document.getElementById('modal-kapat');
+  const notGirdisi = document.getElementById('kisisel-not-girdisi');
+  const notBildirim = document.getElementById('modal-not-bildirim');
+  const alintiMetni = document.getElementById('alinti-metni');
+  const alintiSayfa = document.getElementById('alinti-sayfa');
+  const alintiBildirim = document.getElementById('modal-alinti-bildirim');
 
   if (!modal || !kapakAlani || !baslik || !yazar || !meta || !ozet) {
     return;
   }
 
+  durum.aktifModalKitap = kitap;
   durum.sonOdaklanan = document.activeElement;
 
   if (kitap.kapak && kitap.kapak.trim() !== '') {
@@ -373,6 +748,25 @@ function modalAc(kitap) {
   meta.textContent = `${kitap.kategori} • ${kitap.yil} • ${sayfaBilgisi} • ★ ${Number(kitap.puan).toFixed(1)}`;
   ozet.textContent = kitap.ozet;
 
+  const mevcutDurum = kitapDurumuGetir(kitap.id);
+  modalDurumButonlariniGuncelle(mevcutDurum);
+
+  const mevcutKisisel = kisiselPuanGetir(kitap.id);
+  modalYildizlariGuncelle(mevcutKisisel.puan);
+
+  if (notGirdisi) {
+    notGirdisi.value = mevcutKisisel.not;
+  }
+  modalBildirimGoster(notBildirim, '');
+
+  if (alintiMetni) {
+    alintiMetni.value = '';
+  }
+  if (alintiSayfa) {
+    alintiSayfa.value = '';
+  }
+  modalBildirimGoster(alintiBildirim, '');
+
   modal.classList.remove('gizli');
   if (kapatBtn) {
     kapatBtn.focus();
@@ -386,6 +780,7 @@ function modalKapat() {
   }
 
   modal.classList.add('gizli');
+  durum.aktifModalKitap = null;
   if (durum.sonOdaklanan && typeof durum.sonOdaklanan.focus === 'function') {
     durum.sonOdaklanan.focus();
   }
@@ -395,6 +790,15 @@ function modalKapat() {
 function modaliBaslat() {
   const modal = document.getElementById('detay-modal');
   const kapatBtn = document.getElementById('modal-kapat');
+  const durumGrubu = document.getElementById('modal-durum-butonlari');
+  const yildizGrubu = document.getElementById('modal-yildizlar');
+  const notKaydetBtn = document.getElementById('kisisel-not-kaydet');
+  const notGirdisi = document.getElementById('kisisel-not-girdisi');
+  const notBildirim = document.getElementById('modal-not-bildirim');
+  const alintiFormu = document.getElementById('modal-alinti-formu');
+  const alintiMetni = document.getElementById('alinti-metni');
+  const alintiSayfa = document.getElementById('alinti-sayfa');
+  const alintiBildirim = document.getElementById('modal-alinti-bildirim');
 
   if (!modal) {
     return;
@@ -415,6 +819,92 @@ function modaliBaslat() {
       modalKapat();
     }
   });
+
+  if (durumGrubu) {
+    durumGrubu.querySelectorAll('.modal-durum-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!durum.aktifModalKitap) {
+          return;
+        }
+        const secilen = btn.getAttribute('data-durum');
+        kitapDurumuAyarla(durum.aktifModalKitap.id, secilen);
+        modalDurumButonlariniGuncelle(kitapDurumuGetir(durum.aktifModalKitap.id));
+        kataloguFiltreleVeListele();
+      });
+    });
+  }
+
+  if (yildizGrubu) {
+    yildizGrubu.querySelectorAll('.yildiz-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!durum.aktifModalKitap) {
+          return;
+        }
+        const secilenYildiz = Number(btn.getAttribute('data-yildiz'));
+        const mevcut = kisiselPuanGetir(durum.aktifModalKitap.id).puan;
+        const yeniPuan = mevcut === secilenYildiz ? 0 : secilenYildiz;
+        kisiselPuanKaydet(durum.aktifModalKitap.id, yeniPuan);
+        modalYildizlariGuncelle(yeniPuan);
+        kataloguFiltreleVeListele();
+      });
+    });
+  }
+
+  if (notKaydetBtn && notGirdisi) {
+    notKaydetBtn.addEventListener('click', () => {
+      if (!durum.aktifModalKitap) {
+        return;
+      }
+      kisiselNotKaydet(durum.aktifModalKitap.id, notGirdisi.value);
+      const temiz = notGirdisi.value.trim();
+      modalBildirimGoster(
+        notBildirim,
+        temiz === '' ? 'Kişisel not temizlendi.' : 'Kişisel notunuz kaydedildi.'
+      );
+    });
+  }
+
+  if (alintiFormu && alintiMetni) {
+    alintiFormu.addEventListener('submit', (olay) => {
+      olay.preventDefault();
+      if (!durum.aktifModalKitap) {
+        return;
+      }
+
+      const metin = alintiMetni.value.trim();
+      if (metin === '') {
+        modalBildirimGoster(alintiBildirim, 'Lütfen boş olmayan bir alıntı yazınız.', true);
+        alintiMetni.focus();
+        return;
+      }
+
+      const sayfaDegeri = alintiSayfa ? Number(alintiSayfa.value) : 0;
+      const gecerliSayfa =
+        Number.isInteger(sayfaDegeri) && sayfaDegeri > 0 ? sayfaDegeri : null;
+
+      const yeniAlinti = {
+        id: Date.now(),
+        kitapId: durum.aktifModalKitap.id,
+        kitapBaslik: durum.aktifModalKitap.baslik,
+        yazar: durum.aktifModalKitap.yazar,
+        alinti: metin,
+        sayfa: gecerliSayfa,
+        tarih: new Date().toLocaleDateString('tr-TR')
+      };
+
+      durum.alintilar.unshift(yeniAlinti);
+      depoyaYaz(ALINTI_ANAHTARI, durum.alintilar);
+
+      alintiMetni.value = '';
+      if (alintiSayfa) {
+        alintiSayfa.value = '';
+      }
+      modalBildirimGoster(
+        alintiBildirim,
+        'Alıntınız Alıntı Defterine kaydedildi.'
+      );
+    });
+  }
 }
 
 /* Katalog Sayfası Mantığı */
@@ -431,12 +921,23 @@ function kataloguFiltreleVeListele() {
     const kategoriEslesiyor =
       durum.seciliKategori === 'Tümü' || kitap.kategori === durum.seciliKategori;
     const favoriEslesiyor = !durum.sadeceFavoriler || favoriMi(kitap.id);
+    const kitapDurumu = kitapDurumuGetir(kitap.id);
+    const okumaDurumuEslesiyor =
+      durum.seciliDurum === 'Tümü' ||
+      (durum.seciliDurum === 'Durum Atanmamış'
+        ? kitapDurumu === ''
+        : kitapDurumu === durum.seciliDurum);
     const baslikKucuk = kitap.baslik.toLocaleLowerCase('tr-TR');
     const yazarKucuk = kitap.yazar.toLocaleLowerCase('tr-TR');
     const aramaEslesiyor =
       aranan === '' || baslikKucuk.includes(aranan) || yazarKucuk.includes(aranan);
 
-    return kategoriEslesiyor && favoriEslesiyor && aramaEslesiyor;
+    return (
+      kategoriEslesiyor &&
+      favoriEslesiyor &&
+      okumaDurumuEslesiyor &&
+      aramaEslesiyor
+    );
   });
 
   const sirali = [...filtrelenmis].sort((a, b) => {
@@ -467,6 +968,11 @@ function kataloguFiltreleVeListele() {
   durumMesajiGoster(durumEl, `Toplam ${sirali.length} kitap listeleniyor.`);
 }
 
+function kategoriTemasiniUygula(kategori) {
+  const temaAnahtari = KATEGORI_TEMALARI[kategori] || 'tumu';
+  document.body.setAttribute('data-kategori-tema', temaAnahtari);
+}
+
 async function katalogSayfasiniBaslat() {
   const listeEl = document.getElementById('kitap-listesi');
   if (!listeEl) {
@@ -477,6 +983,7 @@ async function katalogSayfasiniBaslat() {
   const aramaKutusu = document.getElementById('arama-kutusu');
   const kategoriGrubu = document.getElementById('kategori-filtreleri');
   const favoriFiltreBtn = document.getElementById('favori-filtre-btn');
+  const durumFiltresi = document.getElementById('durum-filtresi');
   const siralaSecici = document.getElementById('sirala-secici');
 
   modaliBaslat();
@@ -489,8 +996,27 @@ async function katalogSayfasiniBaslat() {
     });
   }
 
+  const urlParametreleri = new URLSearchParams(window.location.search);
+  const urlKategori = urlParametreleri.get('kategori');
+
   if (kategoriGrubu) {
     const kategoriButonlari = kategoriGrubu.querySelectorAll('button[data-kategori]');
+    if (urlKategori) {
+      const eslesenButon = Array.from(kategoriButonlari).find(
+        (btn) => btn.getAttribute('data-kategori') === urlKategori
+      );
+      if (eslesenButon) {
+        durum.seciliKategori = urlKategori;
+        kategoriButonlari.forEach((digerBtn) => {
+          const secili = digerBtn === eslesenButon;
+          digerBtn.classList.toggle('aktif', secili);
+          digerBtn.setAttribute('aria-pressed', String(secili));
+        });
+      }
+    }
+
+    kategoriTemasiniUygula(durum.seciliKategori);
+
     kategoriButonlari.forEach((buton) => {
       buton.addEventListener('click', () => {
         durum.seciliKategori = buton.getAttribute('data-kategori') || 'Tümü';
@@ -499,15 +1025,25 @@ async function katalogSayfasiniBaslat() {
           digerBtn.classList.toggle('aktif', secili);
           digerBtn.setAttribute('aria-pressed', String(secili));
         });
+        kategoriTemasiniUygula(durum.seciliKategori);
         kataloguFiltreleVeListele();
       });
     });
+  } else {
+    kategoriTemasiniUygula(durum.seciliKategori);
   }
 
   if (favoriFiltreBtn) {
     favoriFiltreBtn.addEventListener('click', () => {
       durum.sadeceFavoriler = !durum.sadeceFavoriler;
       favoriFiltreBtn.setAttribute('aria-pressed', String(durum.sadeceFavoriler));
+      kataloguFiltreleVeListele();
+    });
+  }
+
+  if (durumFiltresi) {
+    durumFiltresi.addEventListener('change', (olay) => {
+      durum.seciliDurum = olay.target.value;
       kataloguFiltreleVeListele();
     });
   }
@@ -523,7 +1059,6 @@ async function katalogSayfasiniBaslat() {
     durum.tumKitaplar = await kitaplariGetir();
     kataloguFiltreleVeListele();
 
-    const urlParametreleri = new URLSearchParams(window.location.search);
     const seciliId = Number(urlParametreleri.get('kitap'));
     if (!Number.isNaN(seciliId) && seciliId > 0) {
       const hedefKitap = durum.tumKitaplar.find((k) => Number(k.id) === seciliId);
@@ -763,7 +1298,7 @@ function oneriSayfasiniBaslat() {
 document.addEventListener('DOMContentLoaded', () => {
   temayiBaslat();
   mobilMenuyuBaslat();
-  favorileriYukle();
+  kisiselVerileriYukle();
 
   anaSayfayiBaslat();
   katalogSayfasiniBaslat();

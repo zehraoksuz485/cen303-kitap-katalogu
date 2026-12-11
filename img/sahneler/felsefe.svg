@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="felsefeSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080e1e" stop-opacity="0.86" />
+      <stop offset="58%" stop-color="#162442" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#0a1124" stop-opacity="0.94" />
+    </linearGradient>
+    <radialGradient id="felsefeMoon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96" />
+      <stop offset="35%" stop-color="#cbd5e1" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#162442" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#felsefeSky)" />
+  <circle cx="1240" cy="210" r="165" fill="url(#felsefeMoon)" />
+  <circle cx="1240" cy="210" r="54" fill="#f8fafc" fill-opacity="0.92" />
+
+  <g stroke="#c7d2fe" stroke-opacity="0.34" stroke-width="1.5" fill="none">
+    <polyline points="190,220 290,175 390,245 480,190 560,270" />
+    <polyline points="290,175 330,305 440,340" />
+    <polyline points="720,160 820,215 910,155 990,235" />
+  </g>
+  <g fill="#e2e8f0" fill-opacity="0.82">
+    <circle cx="190" cy="220" r="3" />
+    <circle cx="290" cy="175" r="4" />
+    <circle cx="390" cy="245" r="3" />
+    <circle cx="480" cy="190" r="3.5" />
+    <circle cx="560" cy="270" r="3" />
+    <circle cx="330" cy="305" r="2.5" />
+    <circle cx="440" cy="340" r="3" />
+    <circle cx="720" cy="160" r="3.5" />
+    <circle cx="820" cy="215" r="4" />
+    <circle cx="910" cy="155" r="3" />
+    <circle cx="990" cy="235" r="3.5" />
+  </g>
+
+  <path d="M0 640 L260 545 L520 625 L820 515 L1120 615 L1380 540 L1600 620 L1600 900 L0 900 Z" fill="#121d38" fill-opacity="0.78" />
+  <path d="M0 725 L320 645 L640 735 L980 635 L1280 725 L1600 660 L1600 900 L0 900 Z" fill="#0c1429" fill-opacity="0.90" />
+  <path d="M0 800 Q420 745 840 805 T1600 775 L1600 900 L0 900 Z" fill="#060b18" />
+</svg>

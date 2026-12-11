@@ -49,6 +49,16 @@
 
       <div class="ek-kontroller">
         <button type="button" id="favori-filtre-btn" aria-pressed="false">Favorilerim</button>
+        <div class="durum-filtre-grubu">
+          <label for="durum-filtresi">Okuma Durumu:</label>
+          <select id="durum-filtresi" aria-label="Okuma durumuna göre filtrele">
+            <option value="Tümü">Tümü</option>
+            <option value="Okuyacağım">Okuyacağım</option>
+            <option value="Okuyorum">Okuyorum</option>
+            <option value="Okudum">Okudum</option>
+            <option value="Durum Atanmamış">Durum Atanmamış</option>
+          </select>
+        </div>
         <div class="sirala-grubu">
           <label for="sirala-secici">Sırala:</label>
           <select id="sirala-secici">
@@ -74,6 +84,53 @@
           <p id="modal-yazar"></p>
           <p id="modal-meta"></p>
           <p id="modal-ozet"></p>
+
+          <section class="modal-kisisel-panel" aria-label="Kişisel okuma takibi ve notlar">
+            <div class="modal-bolum">
+              <span class="modal-alt-baslik">Okuma Durumu</span>
+              <div id="modal-durum-butonlari" class="modal-durum-grubu" role="group" aria-label="Okuma durumu seçimi">
+                <button type="button" class="modal-durum-btn" data-durum="Okuyacağım" aria-pressed="false">Okuyacağım</button>
+                <button type="button" class="modal-durum-btn" data-durum="Okuyorum" aria-pressed="false">Okuyorum</button>
+                <button type="button" class="modal-durum-btn" data-durum="Okudum" aria-pressed="false">Okudum</button>
+              </div>
+            </div>
+
+            <div class="modal-bolum">
+              <div class="modal-puan-ust">
+                <span class="modal-alt-baslik">Kişisel Puanım</span>
+                <span id="modal-puan-metni" class="modal-puan-metni">Henüz puanlanmadı</span>
+              </div>
+              <div id="modal-yildizlar" class="yildiz-grubu" role="group" aria-label="Kişisel yıldız puanı">
+                <button type="button" class="yildiz-btn" data-yildiz="1" aria-label="1 yıldız ver" aria-pressed="false">★</button>
+                <button type="button" class="yildiz-btn" data-yildiz="2" aria-label="2 yıldız ver" aria-pressed="false">★</button>
+                <button type="button" class="yildiz-btn" data-yildiz="3" aria-label="3 yıldız ver" aria-pressed="false">★</button>
+                <button type="button" class="yildiz-btn" data-yildiz="4" aria-label="4 yıldız ver" aria-pressed="false">★</button>
+                <button type="button" class="yildiz-btn" data-yildiz="5" aria-label="5 yıldız ver" aria-pressed="false">★</button>
+              </div>
+            </div>
+
+            <div class="modal-bolum">
+              <label for="kisisel-not-girdisi" class="modal-alt-baslik">Kişisel Okuma Notum</label>
+              <textarea id="kisisel-not-girdisi" rows="3" maxlength="400" placeholder="Bu kitap hakkındaki kişisel notunuzu yazın..."></textarea>
+              <div class="modal-satir-eylem">
+                <button type="button" id="kisisel-not-kaydet" class="btn btn-ikincil">Notu Kaydet</button>
+                <span id="modal-not-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <form id="modal-alinti-formu" class="modal-bolum" novalidate>
+              <label for="alinti-metni" class="modal-alt-baslik">Bu Kitaptan Alıntı Kaydet</label>
+              <textarea id="alinti-metni" rows="2" maxlength="400" placeholder="Beğendiğiniz alıntı cümlesini yazın..."></textarea>
+              <div class="alinti-form-alt">
+                <div class="alinti-sayfa-kutu">
+                  <label for="alinti-sayfa">Sayfa</label>
+                  <input type="number" id="alinti-sayfa" min="1" max="5000" placeholder="İsteğe bağlı">
+                </div>
+                <button type="submit" id="alinti-kaydet-btn" class="btn btn-birincil">Alıntıyı Kaydet</button>
+              </div>
+              <span id="modal-alinti-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
+            </form>
+          </section>
         </div>
       </div>
     </div>

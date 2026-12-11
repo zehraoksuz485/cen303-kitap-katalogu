@@ -25,31 +25,151 @@
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Kişisel Okuma Rotanızı Keşfedin</h1>
-      <p>Dünya klasiklerinden modern bilime, özenle seçilmiş eserleri inceleyin, favori okuma listenizi oluşturun ve topluluğa yeni kitaplar önerin.</p>
-      <a href="katalog.html" class="btn btn-birincil">Kataloğu Keşfet</a>
+    <section class="hero-vitrin" aria-label="Öne çıkan vitrin">
+      <div class="hero-cam-panel">
+        <span class="vitrin-etiket">Kişisel Okuma Sığınağınız</span>
+        <h1>KitapRotası</h1>
+        <p>Satırların arasında zamana meydan okuyan hikâyelerle buluşun; klasiklerden yıldızlara uzanan kişisel okuma yolculuğunuz burada başlar.</p>
+        <div class="hero-eylemler">
+          <a href="katalog.html" class="btn btn-birincil btn-parlayan">Kataloğu Keşfet</a>
+          <a href="oner.html" class="btn btn-cam">Kitap Öner</a>
+        </div>
+      </div>
+
+      <nav class="hizli-hap-listesi" aria-label="Hızlı kategori kısayolları">
+        <a href="katalog.html?kategori=D%C3%BCnya%20Klasikleri" class="hizli-hap">
+          <span class="hap-rozet" aria-hidden="true">📖</span>
+          <span class="hap-icerik">
+            <strong class="hap-baslik">Dünya Klasikleri</strong>
+            <span class="hap-alt">Edebiyatın zamansız başyapıtları</span>
+          </span>
+        </a>
+        <a href="katalog.html?kategori=Bilim%20Kurgu%20%26%20Fantastik" class="hizli-hap">
+          <span class="hap-rozet" aria-hidden="true">🚀</span>
+          <span class="hap-icerik">
+            <strong class="hap-baslik">Bilim Kurgu</strong>
+            <span class="hap-alt">Uzak galaksiler ve yeni evrenler</span>
+          </span>
+        </a>
+        <a href="katalog.html?kategori=Felsefe%20%26%20Psikoloji" class="hizli-hap">
+          <span class="hap-rozet" aria-hidden="true">🧠</span>
+          <span class="hap-icerik">
+            <strong class="hap-baslik">Felsefe &amp; Psikoloji</strong>
+            <span class="hap-alt">İnsan zihni ve anlam arayışı</span>
+          </span>
+        </a>
+      </nav>
     </section>
 
-    <section class="istatistikler" aria-label="Kütüphane İstatistikleri">
-      <article class="istatistik-karti">
-        <span id="toplam-kitap-sayisi" class="istatistik-sayi">21</span>
-        <p class="istatistik-etiket">Toplam Kitap</p>
-      </article>
-      <article class="istatistik-karti">
-        <span class="istatistik-sayi">7</span>
-        <p class="istatistik-etiket">Farklı Kategori</p>
-      </article>
-      <article class="istatistik-karti">
-        <span id="favori-kitap-sayisi" class="istatistik-sayi">0</span>
-        <p class="istatistik-etiket">Favori Kitaplarım</p>
-      </article>
-    </section>
+    <section class="one-cikanlar" aria-label="Haftanın Okuma Postası">
+      <div class="posta-vitrin-baslik">
+        <div class="posta-kutusu-sahnesi" aria-hidden="true">
+          <span class="suzen-zarf suzen-zarf-1">✉</span>
+          <span class="suzen-zarf suzen-zarf-2">✦</span>
+          <span class="suzen-zarf suzen-zarf-3">✉</span>
+          <span class="suzen-zarf suzen-zarf-4">★</span>
 
-    <section class="one-cikanlar">
-      <h2>Haftanın Seçkisi</h2>
-      <p id="anasayfa-durum" role="status"></p>
-      <div id="one-cikan-listesi" class="kitap-izgarasi"></div>
+          <div class="posta-kutusu">
+            <span class="posta-isik-huzmesi"></span>
+            <div class="posta-kapak"></div>
+            <div class="ucan-mektup">
+              <span class="mektup-muhur">★</span>
+            </div>
+            <div class="posta-govde">
+              <span class="posta-yarik"></span>
+            </div>
+            <div class="posta-bayrak"></div>
+          </div>
+        </div>
+
+        <div class="posta-baslik-metni">
+          <h2>Haftanın Okuma Postası</h2>
+          <p class="posta-alt-yazi">Posta kutumuzdan sizin için özenle seçilen yüksek puanlı eserler zarflarından çıkıyor.</p>
+        </div>
+      </div>
+
+      <div class="alt-vitrin">
+        <div class="secki-alani">
+          <p id="anasayfa-durum" role="status"></p>
+          <div id="one-cikan-listesi" class="kitap-izgarasi"></div>
+        </div>
+
+        <div class="sag-sutun-paneller">
+          <aside class="rutin-paneli" aria-label="Okuma Rutinim ve Kütüphane İstatistikleri">
+            <h2>Okuma Rutinim</h2>
+            <p class="rutin-aciklama">Kişisel arşivinizdeki okuma durumları, yıllık hedefiniz ve favori seçimleriniz.</p>
+
+            <div class="rutin-kartlari">
+              <article class="istatistik-karti">
+                <div class="istatistik-ust">
+                  <p class="istatistik-etiket">Toplam Kitap</p>
+                  <span id="toplam-kitap-sayisi" class="istatistik-sayi">21</span>
+                </div>
+                <div class="ilerleme-cubugu" aria-hidden="true">
+                  <span class="ilerleme-dolgu dolgu-toplam"></span>
+                </div>
+              </article>
+
+              <article class="istatistik-karti">
+                <div class="istatistik-ust">
+                  <p class="istatistik-etiket">Farklı Kategori</p>
+                  <span class="istatistik-sayi">7</span>
+                </div>
+                <div class="ilerleme-cubugu" aria-hidden="true">
+                  <span class="ilerleme-dolgu dolgu-kategori"></span>
+                </div>
+              </article>
+
+              <article class="istatistik-karti">
+                <div class="istatistik-ust">
+                  <p class="istatistik-etiket">Favori Kitaplarım</p>
+                  <span id="favori-kitap-sayisi" class="istatistik-sayi">0</span>
+                </div>
+                <div class="ilerleme-cubugu" aria-hidden="true">
+                  <span class="ilerleme-dolgu dolgu-favori"></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="okuma-durum-ozeti" aria-label="Okuma durumu sayaçları">
+              <div class="durum-sayac-kutu">
+                <span id="okudum-sayisi" class="durum-sayac-deger">0</span>
+                <span class="durum-sayac-etiket">Okudum</span>
+              </div>
+              <div class="durum-sayac-kutu">
+                <span id="okuyorum-sayisi" class="durum-sayac-deger">0</span>
+                <span class="durum-sayac-etiket">Okuyorum</span>
+              </div>
+              <div class="durum-sayac-kutu">
+                <span id="okuyacagim-sayisi" class="durum-sayac-deger">0</span>
+                <span class="durum-sayac-etiket">Okuyacağım</span>
+              </div>
+            </div>
+
+            <div class="hedef-kutusu">
+              <div class="hedef-ust">
+                <span class="hedef-baslik">Yıllık Okuma Hedefim</span>
+                <div class="hedef-kontroller">
+                  <button type="button" id="hedef-azalt-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi azalt">−</button>
+                  <span id="hedef-deger" class="hedef-sayi">12</span>
+                  <button type="button" id="hedef-artir-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi artır">+</button>
+                </div>
+              </div>
+              <p id="hedef-yuzde-metni" class="hedef-yuzde-metni">0 / 12 kitap (%0)</p>
+              <div class="hedef-cubuk" aria-hidden="true">
+                <div id="hedef-cubuk-dolgu" class="hedef-cubuk-dolgu"></div>
+              </div>
+              <p class="favori-tur-satir">Favori Türün: <strong id="favori-tur-degeri">Henüz belirlenmedi</strong></p>
+            </div>
+          </aside>
+
+          <section class="alinti-defteri-karti" aria-label="Alıntı Defterim">
+            <h3>Alıntı Defterim</h3>
+            <p id="alinti-durum" class="rutin-aciklama" role="status"></p>
+            <div id="alinti-defteri-listesi" class="alinti-listesi"></div>
+          </section>
+        </div>
+      </div>
     </section>
   </main>
 

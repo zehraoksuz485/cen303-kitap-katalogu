@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="turkSky" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#071326" stop-opacity="0.88" />
+      <stop offset="56%" stop-color="#1d183b" stop-opacity="0.84" />
+      <stop offset="100%" stop-color="#141e3c" stop-opacity="0.92" />
+    </linearGradient>
+    <radialGradient id="dolunayHale" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.96" />
+      <stop offset="28%" stop-color="#fde68a" stop-opacity="0.45" />
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#1d183b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bogazDeniz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132245" stop-opacity="0.90" />
+      <stop offset="100%" stop-color="#050c1c" stop-opacity="0.97" />
+    </linearGradient>
+    <linearGradient id="yakamozYolu" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#turkSky)" />
+
+  <!-- Sağ Üst Parlak Haleli Büyük Dolunay -->
+  <circle cx="1220" cy="210" r="210" fill="url(#dolunayHale)" />
+  <circle cx="1220" cy="210" r="68" fill="#fef9c3" fill-opacity="0.94" />
+
+  <!-- Yıldızlar -->
+  <g fill="#f8fafc" fill-opacity="0.65">
+    <circle cx="180" cy="140" r="2" />
+    <circle cx="360" cy="210" r="2.4" />
+    <circle cx="520" cy="115" r="1.8" />
+    <circle cx="710" cy="190" r="2.2" />
+    <circle cx="890" cy="135" r="2" />
+    <circle cx="1440" cy="145" r="2.4" />
+    <circle cx="1490" cy="310" r="1.8" />
+  </g>
+
+  <!-- Arka Plan Tarihi Yarımada Silüeti -->
+  <path d="M0 615 Q200 580 410 605 T820 595 T1240 610 T1600 590 L1600 635 L0 635 Z" fill="#0d1328" fill-opacity="0.88" />
+  <g fill="#090e1f">
+    <path d="M180 620 L180 562 Q235 516 290 562 L290 620 Z" />
+    <rect x="160" y="485" width="9" height="135" />
+    <rect x="302" y="478" width="9" height="142" />
+    <path d="M1265 620 L1265 572 Q1305 538 1345 572 L1345 620 Z" />
+    <rect x="1355" y="505" width="8" height="115" />
+  </g>
+
+  <!-- Boğaz Denizi -->
+  <rect x="0" y="618" width="1600" height="282" fill="url(#bogazDeniz)" />
+
+  <!-- Kız Kulesi'nden Ön Plana Genişleyen Gümüş-Altın Yakamoz Yolu -->
+  <polygon points="755,660 865,660 1180,900 440,900" fill="url(#yakamozYolu)" />
+  <g stroke="#fde68a" stroke-linecap="round">
+    <line x1="765" y1="674" x2="855" y2="674" stroke-width="4" stroke-opacity="0.72" />
+    <line x1="740" y1="696" x2="880" y2="696" stroke-width="3.5" stroke-opacity="0.65" />
+    <line x1="705" y1="722" x2="915" y2="722" stroke-width="3.5" stroke-opacity="0.58" />
+    <line x1="665" y1="752" x2="960" y2="752" stroke-width="3" stroke-opacity="0.52" />
+    <line x1="615" y1="786" x2="1015" y2="786" stroke-width="3" stroke-opacity="0.45" />
+    <line x1="560" y1="824" x2="1075" y2="824" stroke-width="2.5" stroke-opacity="0.38" />
+    <line x1="500" y1="864" x2="1135" y2="864" stroke-width="2.5" stroke-opacity="0.32" />
+  </g>
+
+  <!-- Deniz Ortasında Detaylı Kız Kulesi Silüeti ve Adacığı -->
+  <path d="M685 660 Q810 644 935 660 L955 668 L665 668 Z" fill="#060a17" />
+  <g fill="#090f20">
+    <rect x="720" y="608" width="180" height="46" rx="3" />
+    <rect x="772" y="510" width="76" height="100" />
+    <rect x="764" y="502" width="92" height="12" rx="2" />
+    <rect x="786" y="468" width="48" height="36" />
+    <polygon points="782,468 810,418 838,468" />
+    <line x1="810" y1="398" x2="810" y2="422" stroke="#090f20" stroke-width="3.5" />
+  </g>
+  <g fill="#fde68a" fill-opacity="0.88">
+    <rect x="742" y="622" width="14" height="20" rx="7" />
+    <rect x="864" y="622" width="14" height="20" rx="7" />
+    <rect x="802" y="540" width="16" height="26" rx="8" />
+    <rect x="798" y="478" width="10" height="14" rx="4" />
+    <rect x="814" y="478" width="10" height="14" rx="4" />
+  </g>
+
+  <!-- Süzülen Martılar -->
+  <g fill="none" stroke="#cbd5e1" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round">
+    <path d="M440 275 Q458 258 476 275 Q494 258 512 275" />
+    <path d="M555 320 Q568 307 581 320 Q594 307 607 320" />
+    <path d="M1015 280 Q1030 264 1045 280 Q1060 264 1075 280" />
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="gelisimSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde8d7" stop-opacity="0.82" />
+      <stop offset="52%" stop-color="#fef3c7" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#d8eadf" stop-opacity="0.90" />
+    </linearGradient>
+    <radialGradient id="gelisimSun" cx="0.5" cy="0.56" r="0.44">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.96" />
+      <stop offset="38%" stop-color="#fdba74" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#fde8d7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#gelisimSky)" />
+  <rect width="1600" height="900" fill="url(#gelisimSun)" />
+
+  <g stroke="#fbbf24" stroke-opacity="0.24" stroke-width="28">
+    <line x1="800" y1="500" x2="240" y2="40" />
+    <line x1="800" y1="500" x2="520" y2="0" />
+    <line x1="800" y1="500" x2="800" y2="0" />
+    <line x1="800" y1="500" x2="1080" y2="0" />
+    <line x1="800" y1="500" x2="1360" y2="40" />
+  </g>
+
+  <circle cx="800" cy="505" r="115" fill="#fef9c3" fill-opacity="0.92" />
+  <path d="M0 635 Q280 510 580 595 T1120 555 T1600 615 L1600 900 L0 900 Z" fill="#9cc2a8" fill-opacity="0.65" />
+  <ellipse cx="800" cy="685" rx="720" ry="42" fill="#ffffff" fill-opacity="0.3" />
+  <path d="M0 715 Q340 605 700 690 T1360 645 T1600 710 L1600 900 L0 900 Z" fill="#6fa284" fill-opacity="0.78" />
+  <path d="M0 795 Q420 730 860 790 T1600 765 L1600 900 L0 900 Z" fill="#457b5e" fill-opacity="0.88" />
+</svg>

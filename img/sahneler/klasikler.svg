@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="klasikSky" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#0f0c1d" stop-opacity="0.86" />
+      <stop offset="55%" stop-color="#1d1024" stop-opacity="0.84" />
+      <stop offset="100%" stop-color="#2b1320" stop-opacity="0.92" />
+    </linearGradient>
+    <radialGradient id="fenerSolGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.92" />
+      <stop offset="28%" stop-color="#f59e0b" stop-opacity="0.46" />
+      <stop offset="68%" stop-color="#b45309" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#2b1320" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="fenerSagGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.92" />
+      <stop offset="28%" stop-color="#f59e0b" stop-opacity="0.46" />
+      <stop offset="68%" stop-color="#b45309" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#2b1320" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="karZemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1d2b" stop-opacity="0.88" />
+      <stop offset="50%" stop-color="#1c1421" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#110b15" stop-opacity="0.98" />
+    </linearGradient>
+    <radialGradient id="karYansima" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#110b15" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#klasikSky)" />
+
+  <!-- Ufuktaki Kubbeli Klasik Kütüphane ve Kemerli Köprü Silüeti -->
+  <g fill="#160c18" fill-opacity="0.85">
+    <path d="M520 620 L520 490 L590 490 L590 450 Q800 330 1010 450 L1010 490 L1080 490 L1080 620 Z" />
+    <rect x="650" y="385" width="300" height="35" rx="4" />
+    <path d="M710 385 Q800 285 890 385 Z" />
+    <line x1="800" y1="295" x2="800" y2="262" stroke="#160c18" stroke-width="4" />
+    <rect x="280" y="530" width="210" height="90" />
+    <rect x="1110" y="530" width="210" height="90" />
+  </g>
+
+  <!-- Pencere Işıkları -->
+  <g fill="#fbbf24" fill-opacity="0.34">
+    <rect x="645" y="505" width="22" height="44" rx="11" />
+    <rect x="705" y="505" width="22" height="44" rx="11" />
+    <rect x="765" y="505" width="22" height="44" rx="11" />
+    <rect x="825" y="505" width="22" height="44" rx="11" />
+    <rect x="885" y="505" width="22" height="44" rx="11" />
+    <rect x="945" y="505" width="22" height="44" rx="11" />
+  </g>
+
+  <!-- Taş Kemerli Köprü -->
+  <path d="M0 645 Q400 595 800 625 T1600 640 L1600 715 L1380 715 A95 55 0 0 0 1190 715 L940 715 A140 68 0 0 0 660 715 L410 715 A95 55 0 0 0 220 715 L0 715 Z" fill="#130b14" fill-opacity="0.92" />
+
+  <!-- Karlı Taş Meydan Zemini ve Altın Işık Yansımaları -->
+  <rect x="0" y="700" width="1600" height="200" fill="url(#karZemin)" />
+  <path d="M0 705 Q380 688 790 704 T1600 698 L1600 735 Q1220 725 810 736 T0 730 Z" fill="#e9d8e4" fill-opacity="0.16" />
+  <ellipse cx="265" cy="790" rx="260" ry="62" fill="url(#karYansima)" />
+  <ellipse cx="1335" cy="790" rx="260" ry="62" fill="url(#karYansima)" />
+
+  <!-- Fener Işık Haleleri -->
+  <circle cx="245" cy="395" r="245" fill="url(#fenerSolGlow)" />
+  <circle cx="1355" cy="395" r="245" fill="url(#fenerSagGlow)" />
+
+  <!-- Sol Ferforje Sokak Feneri -->
+  <g fill="#0c070e" stroke="#0c070e" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="192" y="845" width="46" height="55" rx="4" />
+    <rect x="204" y="425" width="22" height="420" />
+    <path d="M215 430 Q215 355 245 355" fill="none" stroke-width="10" />
+    <path d="M215 490 Q175 450 205 420" fill="none" stroke-width="5" />
+    <polygon points="225,370 265,370 258,418 232,418" fill="#fef3c7" fill-opacity="0.92" stroke="#180e1a" stroke-width="4" />
+    <polygon points="218,370 272,370 245,342" />
+  </g>
+
+  <!-- Sağ Ferforje Sokak Feneri -->
+  <g fill="#0c070e" stroke="#0c070e" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1362" y="845" width="46" height="55" rx="4" />
+    <rect x="1374" y="425" width="22" height="420" />
+    <path d="M1385 430 Q1385 355 1355 355" fill="none" stroke-width="10" />
+    <path d="M1385 490 Q1425 450 1395 420" fill="none" stroke-width="5" />
+    <polygon points="1335,370 1375,370 1368,418 1342,418" fill="#fef3c7" fill-opacity="0.92" stroke="#180e1a" stroke-width="4" />
+    <polygon points="1328,370 1382,370 1355,342" />
+  </g>
+
+  <!-- Süzülen Kar Taneleri -->
+  <g fill="#fef3c7" fill-opacity="0.65">
+    <circle cx="140" cy="180" r="3" />
+    <circle cx="320" cy="240" r="2.2" />
+    <circle cx="480" cy="130" r="2.8" />
+    <circle cx="640" cy="270" r="2" />
+    <circle cx="790" cy="150" r="3.2" />
+    <circle cx="960" cy="220" r="2.5" />
+    <circle cx="1140" cy="140" r="3" />
+    <circle cx="1290" cy="260" r="2.2" />
+    <circle cx="1460" cy="190" r="3.2" />
+    <circle cx="210" cy="520" r="2.6" />
+    <circle cx="410" cy="460" r="2" />
+    <circle cx="580" cy="560" r="2.4" />
+    <circle cx="880" cy="510" r="2" />
+    <circle cx="1090" cy="480" r="2.8" />
+    <circle cx="1390" cy="540" r="2.5" />
+  </g>
+</svg>
