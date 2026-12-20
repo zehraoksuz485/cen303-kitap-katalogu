@@ -10,7 +10,6 @@ const HEDEF_ANAHTARI = 'kitaprotasi_hedef';
 const VARSAYILAN_HEDEF = 12;
 const GECERLI_DURUMLAR = ['Okuyacağım', 'Okuyorum', 'Okudum'];
 const VERI_YOLU = 'data/kitaplar.json';
-const EPOSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const KATEGORI_TEMALARI = {
   'Tümü': 'tumu',
   'Dünya Klasikleri': 'klasikler',
@@ -21,6 +20,559 @@ const KATEGORI_TEMALARI = {
   'Bilim & Teknoloji': 'bilim',
   'Kişisel Gelişim': 'kisisel-gelisim'
 };
+
+const YEDEK_KITAPLAR = [
+  {
+    id: 1,
+    baslik: 'Suç ve Ceza',
+    yazar: 'Fyodor Dostoyevski',
+    kategori: 'Dünya Klasikleri',
+    yil: 1866,
+    sayfa: 687,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/9411873-M.jpg',
+    ozet: 'Yoksulluk içinde yaşayan hukuk öğrencisi Raskolnikov, üstün bireylerin ahlaki sınırları aşabileceğine inanarak işlediği cinayetin ardından derin bir vicdan muhasebesine sürüklenir. Suçluluk duygusuyla örülen psikolojik gerilim, insan ruhunun en karanlık ve en kırılgan köşelerini gözler önüne serer. Kefaret ve merhamet arayışını etkileyici bir anlatımla işleyen roman, edebiyat tarihinin en güçlü karakter çözümlemelerinden birini sunar.'
+  },
+  {
+    id: 2,
+    baslik: '1984',
+    yazar: 'George Orwell',
+    kategori: 'Dünya Klasikleri',
+    yil: 1949,
+    sayfa: 328,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/9267242-M.jpg',
+    ozet: 'Sürekli gözetim altında tutulan totaliter Okyanusya toplumunda Winston Smith, geçmişi ve gerçeği yeniden yazan rejime karşı kendi zihninde sessiz bir direniş başlatır. Dilin daraltıldığı, düşüncenin suç sayıldığı bu karanlık düzende bireysel özgürlük arayışı ağır bedeller doğurur. Orwell, otoriterleşmenin ve propaganda mekanizmalarının toplumsal hafızayı nasıl şekillendirdiğini sarsıcı bir öngörüyle anlatır.'
+  },
+  {
+    id: 3,
+    baslik: 'Sefiller',
+    yazar: 'Victor Hugo',
+    kategori: 'Dünya Klasikleri',
+    yil: 1862,
+    sayfa: 1463,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/12721865-M.jpg',
+    ozet: 'Bir somun ekmek çaldığı için yıllarca kürek mahkûmu edilen Jean Valjean, tahliyesinin ardından gördüğü beklenmedik bir iyilikle hayatını baştan kurmaya karar verir. On dokuzuncu yüzyıl Fransa\'sının toplumsal adaletsizlikleri, yoksulluğu ve devrim sancıları arasında farklı sınıflardan karakterlerin kaderleri kesişir. Roman, katı yasa anlayışı ile insan vicdanı arasındaki çatışmayı destansı bir solukla ele alır.'
+  },
+  {
+    id: 4,
+    baslik: 'Kürk Mantolu Madonna',
+    yazar: 'Sabahattin Ali',
+    kategori: 'Türk Edebiyatı',
+    yil: 1943,
+    sayfa: 160,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/10848013-M.jpg',
+    ozet: 'Dış dünyaya kapalı ve sessiz bir memur olan Raif Efendi\'nin ölümünün ardından ortaya çıkan siyah kaplı defteri, gençlik yıllarında Berlin\'de yaşadığı derin aşkı gün yüzüne çıkarır. Bir sanat galerisindeki otoportre ile başlayan tanışıklık, iki yalnız ruhun kırılgan bağını unutulmaz bir hikâyeye dönüştürür. Eser, insanın iç dünyasında sakladığı duyguları ve yanlış anlaşılmaların bıraktığı kalıcı izleri sade bir duyarlılıkla aktarır.'
+  },
+  {
+    id: 5,
+    baslik: 'Saatleri Ayarlama Enstitüsü',
+    yazar: 'Ahmet Hamdi Tanpınar',
+    kategori: 'Türk Edebiyatı',
+    yil: 1961,
+    sayfa: 382,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/12354821-M.jpg',
+    ozet: 'Hayri İrdal\'ın anıları üzerinden ilerleyen roman, geleneksel yaşam biçimi ile hızlı modernleşme arasında sıkışıp kalan toplumun bürokratik yapısını ince bir ironiyle hicveder. Hiçbir somut üretime dayanmayan kurmaca bir kurumun giderek devleşmesi, dönemin zihniyet çatışmalarını görünür kılar. Tanpınar, zaman kavramı etrafında kurduğu bu özgün anlatıda hem güldüren hem de düşündüren bir kültür eleştirisi ortaya koyar.'
+  },
+  {
+    id: 6,
+    baslik: 'İnce Memed',
+    yazar: 'Yaşar Kemal',
+    kategori: 'Türk Edebiyatı',
+    yil: 1955,
+    sayfa: 436,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/4456601-M.jpg',
+    ozet: 'Çukurova\'nın bereketli topraklarında Abdi Ağa\'nın zulmüne boyun eğmeyen genç Memed, sevdiği kızı ve köylülerini korumak için Toros dağlarına çıkar. Adalet arayışı zamanla tüm yörede yankı uyandıran bir başkaldırıya dönüşürken, doğanın görkemi anlatıya ayrı bir canlılık katar. Yaşar Kemal, Anadolu insanının direncini ve onur mücadelesini şiirsel bir halk diliyle ölümsüzleştirir.'
+  },
+  {
+    id: 7,
+    baslik: 'Dune',
+    yazar: 'Frank Herbert',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1965,
+    sayfa: 712,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/11481354-M.jpg',
+    ozet: 'Evrendeki en değerli madde olan baharatın tek kaynağı çöl gezegeni Arrakis\'in yönetimi Atreides Hanedanı\'na devredildiğinde, genç Paul Atreides kendini amansız bir siyasi komplonun ortasında bulur. Gezegenin zorlu ekolojisi ve yerli halkı Fremenlerin kadim kültürü, Paul\'ün kaderini kökten değiştirir. Herbert; ekoloji, din, güç dengeleri ve insan evrimini ustalıkla harmanlayarak modern bilim kurgunun temel taşlarından birini yaratır.'
+  },
+  {
+    id: 8,
+    baslik: 'Vakıf',
+    yazar: 'Isaac Asimov',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1951,
+    sayfa: 255,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/14612610-M.jpg',
+    ozet: 'Matematikçi Hari Seldon, geliştirdiği psikotarih bilimi sayesinde Galaktik İmparatorluk\'un kaçınılmaz çöküşünü ve ardından gelecek otuz bin yıllık karanlık çağı önceden hesaplar. Bu yıkım sürecini kısaltmak ve insanlığın bilgi birikimini korumak amacıyla galaksinin ucunda bir Vakıf kurulur. Asimov, kaba kuvvet yerine bilimsel öngörünün, ticaretin ve diplomasinin tarihin akışını nasıl yönlendirebileceğini sürükleyici bir kurguyla işler.'
+  },
+  {
+    id: 9,
+    baslik: 'Yüzüklerin Efendisi: Yüzük Kardeşliği',
+    yazar: 'J.R.R. Tolkien',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1954,
+    sayfa: 492,
+    puan: 5.0,
+    kapak: 'https://covers.openlibrary.org/b/id/14627060-M.jpg',
+    ozet: 'Shire\'ın huzurlu topraklarında yaşayan hobbit Frodo Baggins, Orta Dünya\'nın kaderini belirleyecek Tek Yüzük\'ü yok etme görevini üstlenmek zorunda kalır. Farklı ırklardan dokuz yol arkadaşının oluşturduğu Kardeşlik, Karanlık Lord Sauron\'un güçlerine karşı tehlikelerle dolu bir yolculuğa çıkar. Tolkien, kendi mitolojisi ve dilleriyle inşa ettiği bu evrende dostluk, fedakârlık ve umut temalarını görkemli bir biçimde işler.'
+  },
+  {
+    id: 10,
+    baslik: 'Nutuk',
+    yazar: 'Mustafa Kemal Atatürk',
+    kategori: 'Tarih & Biyografi',
+    yil: 1927,
+    sayfa: 589,
+    puan: 5.0,
+    kapak: 'https://covers.openlibrary.org/b/id/12205042-M.jpg',
+    ozet: 'Mustafa Kemal Atatürk, 1919\'da Samsun\'a çıkışından Cumhuriyet\'in ilanına ve sonrasındaki inkılaplara uzanan kritik dönemi resmi belgeler eşliğinde birinci ağızdan anlatır. Millî Mücadele\'nin askerî, siyasi ve diplomatik safhalarını tüm ayrıntılarıyla aktaran eser, yeni bir devletin kuruluş felsefesini ortaya koyar. Tarihî bir birinci el kaynak niteliği taşıyan bu hitabe, bağımsızlık iradesinin ve çağdaşlaşma hedefinin temel belgesidir.'
+  },
+  {
+    id: 11,
+    baslik: 'Sapiens: Hayvanlardan Tanrılara',
+    yazar: 'Yuval Noah Harari',
+    kategori: 'Tarih & Biyografi',
+    yil: 2011,
+    sayfa: 456,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/8634250-M.jpg',
+    ozet: 'Homo sapiens\'in sıradan bir canlı türünden gezegenin egemen gücüne dönüşme serüveni Bilişsel, Tarım ve Bilimsel Devrimler ekseninde incelenir. Ortak kurgular etrafında büyük kitleler hâlinde iş birliği yapabilme becerisinin para, imparatorluk ve din gibi kavramları nasıl doğurduğu anlatılır. Harari, insanlık tarihine alışılmışın dışında sorular yönelterek bugünkü uygarlığımızı eleştirel bir mercekle değerlendirir.'
+  },
+  {
+    id: 12,
+    baslik: 'Tüfek, Mikrop ve Çelik',
+    yazar: 'Jared Diamond',
+    kategori: 'Tarih & Biyografi',
+    yil: 1997,
+    sayfa: 528,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/7884018-M.jpg',
+    ozet: 'Farklı kıtalardaki insan topluluklarının tarih boyunca neden birbirinden çok farklı hızlarda geliştiği sorusuna coğrafi ve çevresel etkenler üzerinden yanıt aranır. Evcilleştirilebilir bitki ve hayvan türlerinin dağılımı ile kıta eksenlerinin yönelimi, tarımın yayılmasını ve teknolojik birikimi doğrudan belirlemiştir. Diamond, biyoloji ve antropolojiden yararlanarak dünya tarihindeki güç eşitsizliklerinin biyolojik değil ekolojik kökenli olduğunu savunur.'
+  },
+  {
+    id: 13,
+    baslik: 'İnsanın Anlam Arayışı',
+    yazar: 'Viktor E. Frankl',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 1946,
+    sayfa: 165,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/8516506-M.jpg',
+    ozet: 'İkinci Dünya Savaşı sırasında toplama kamplarında hayatta kalmayı başaran psikiyatr Viktor Frankl, yaşadığı ağır koşullardaki gözlemlerini geliştirmiş olduğu logoterapi kuramıyla birleştirir. En umutsuz anlarda bile insanın acısına bir anlam yükleyebildiği ölçüde ayakta kalabileceğini çarpıcı örneklerle gösterir. Eser, özgür irade, sorumluluk ve içsel direnç üzerine yazılmış en ilham verici psikoloji metinlerinden biridir.'
+  },
+  {
+    id: 14,
+    baslik: 'Böyle Buyurdu Zerdüşt',
+    yazar: 'Friedrich Nietzsche',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 1883,
+    sayfa: 354,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/1017466-M.jpg',
+    ozet: 'Uzun yıllar dağlarda inzivaya çekilen bilge Zerdüşt, edindiği yeni değerleri insanlarla paylaşmak üzere kente iner ve alışılmış kalıpları sarsan konuşmalar yapar. Nietzsche; üstinsan, bengi dönüş ve güç istenci gibi temel kavramlarını alegorik ve şiirsel bir üslupla okuyucuya sunar. Kitap, bireyin kendi değerlerini yaratma cesaretini ve geleneksel ahlak anlayışına yönelik köklü sorgulamayı merkeze alır.'
+  },
+  {
+    id: 15,
+    baslik: 'Hızlı ve Yavaş Düşünme',
+    yazar: 'Daniel Kahneman',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 2011,
+    sayfa: 528,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/13290711-M.jpg',
+    ozet: 'Nobel ödüllü psikolog Daniel Kahneman, insan zihninin karar alma süreçlerini hızlı ve sezgisel çalışan Sistem 1 ile yavaş ve analitik çalışan Sistem 2 üzerinden açıklar. Günlük yaşamda mantıklı davrandığımızı sanırken bilişsel önyargıların ve zihinsel kestirmelerin yargılarımızı nasıl yanılttığını deneylerle kanıtlar. Eser, hem bireysel kararlarımızı hem de davranışsal ekonominin temellerini anlamak için kapsamlı bir rehber sunar.'
+  },
+  {
+    id: 16,
+    baslik: 'Kozmos',
+    yazar: 'Carl Sagan',
+    kategori: 'Bilim & Teknoloji',
+    yil: 1980,
+    sayfa: 354,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/8283901-M.jpg',
+    ozet: 'Carl Sagan, yıldızların doğuşundan Dünya\'daki yaşamın evrimine, Antik İskenderiye Kütüphanesi\'nden uzay sondalarına kadar bilimin büyük yolculuğunu büyüleyici bir dille anlatır. Evrendeki yerimizi sorgularken astronomi, fizik, biyoloji ve tarih arasında güçlü köprüler kurar. Bilimsel merakı herkes için erişilebilir ve heyecan verici kılan kitap, evrene duyulan hayranlığı derinleştirir.'
+  },
+  {
+    id: 17,
+    baslik: 'Zamanın Kısa Tarihi',
+    yazar: 'Stephen Hawking',
+    kategori: 'Bilim & Teknoloji',
+    yil: 1988,
+    sayfa: 241,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/10432365-M.jpg',
+    ozet: 'Evrenin başlangıcı, genişlemesi, kara delikler ve zamanın doğası gibi karmaşık fizik konuları teknik denklemlere boğulmadan sade bir dille ele alınır. Hawking, görelilik kuramı ile kuantum mekaniğini birleştirme çabasının modern kozmolojiyi nasıl şekillendirdiğini adım adım açıklar. Uzay ve zamanın sınırlarına dair temel soruları merak eden okurlar için ufuk açıcı bir popüler bilim klasiğidir.'
+  },
+  {
+    id: 18,
+    baslik: 'Bencil Gen',
+    yazar: 'Richard Dawkins',
+    kategori: 'Bilim & Teknoloji',
+    yil: 1976,
+    sayfa: 352,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/133936-M.jpg',
+    ozet: 'Richard Dawkins, doğal seçilimin temel biriminin bireyler veya türler değil, kendini kopyalamaya çalışan genler olduğu tezini çarpıcı doğa gözlemleriyle savunur. Canlılar dünyasındaki fedakârlık, iş birliği ve rekabet davranışlarının evrimsel mekanizmalarını gen merkezli bir bakış açısıyla açıklar. Biyoloji literatüründe mem kavramını da ilk kez ortaya atan eser, evrim düşüncesine yepyeni bir perspektif kazandırır.'
+  },
+  {
+    id: 19,
+    baslik: 'Atomik Alışkanlıklar',
+    yazar: 'James Clear',
+    kategori: 'Kişisel Gelişim',
+    yil: 2018,
+    sayfa: 322,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/12539702-M.jpg',
+    ozet: 'Büyük dönüşümlerin anlık kararlar yerine her gün yapılan yüzde birlik küçük iyileştirmelerin birikimiyle gerçekleştiği bilimsel bulgular ışığında gösterilir. İyi alışkanlıkları görünür, çekici, kolay ve tatmin edici hâle getiren pratik dört aşamalı bir sistem sunulur. Clear, hedeflerden ziyade sürdürülebilir sistemler kurmanın uzun vadeli başarıda neden belirleyici olduğunu somut örneklerle açıklar.'
+  },
+  {
+    id: 20,
+    baslik: 'Etkili İnsanların 7 Alışkanlığı',
+    yazar: 'Stephen R. Covey',
+    kategori: 'Kişisel Gelişim',
+    yil: 1989,
+    sayfa: 374,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/10079937-M.jpg',
+    ozet: 'Kısa vadeli teknikler yerine dürüstlük, sorumluluk ve empati gibi kalıcı ilkelere dayanan karakter etiğini merkeze alan bütünsel bir yaklaşım sunulur. Bireyin bağımlılıktan bağımsızlığa ve oradan da sağlıklı karşılıklı bağımlılığa uzanan gelişim süreci yedi temel ilke üzerinden ele alınır. Hem kişisel yaşamda hem de ekip çalışmasında etki alanını büyütmek isteyenler için zamansız bir başucu kaynağıdır.'
+  },
+  {
+    id: 21,
+    baslik: 'Akış: Mutluluk Bilimi',
+    yazar: 'Mihaly Csikszentmihalyi',
+    kategori: 'Kişisel Gelişim',
+    yil: 1990,
+    sayfa: 317,
+    puan: 4.5,
+    kapak: 'https://covers.openlibrary.org/b/id/11041932-M.jpg',
+    ozet: 'Pozitif psikolojinin öncülerinden Mihaly Csikszentmihalyi, insanın yaptığı işe tamamen odaklanıp zaman duygusunu yitirdiği en verimli ve doyurucu zihin hâlini akış kavramıyla tanımlar. Beceri düzeyi ile zorluk derecesi arasındaki dengenin günlük yaşamda ve çalışma hayatında nasıl kurulabileceği uzun yıllara dayanan araştırmalarla açıklanır. Kitap, gerçek tatminin dışsal ödüllerden değil anlamlı bir uğraş içinde kurulan içsel düzenden doğduğunu gösterir.'
+  },
+  {
+    id: 22,
+    baslik: 'Savaş ve Barış',
+    yazar: 'Lev Tolstoy',
+    kategori: 'Dünya Klasikleri',
+    yil: 1869,
+    sayfa: 1225,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/12621906-M.jpg',
+    ozet: 'Napolyon\'un Rusya seferi sırasında Rus aristokrasisinin kaderlerini izleyen destansı roman, cephedeki kaosu ve salonlardaki entrikaları aynı ustalıkla dokur. Pierre Bezuhov, Andrey Bolkonskiy ve Nataşa Rostova\'nın yaşamları üzerinden tarihin akışında bireyin yerini sorgular. Tolstoy, savaşın yıkıcılığı ile günlük hayatın sade anlamı arasındaki derin gerilimi unutulmaz bir panoramada sunar.'
+  },
+  {
+    id: 23,
+    baslik: 'Dönüşüm',
+    yazar: 'Franz Kafka',
+    kategori: 'Dünya Klasikleri',
+    yil: 1915,
+    sayfa: 88,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/12820198-M.jpg',
+    ozet: 'Sabah uyandığında kendini dev bir böceğe dönüşmüş bulan gezgin satıcı Gregor Samsa, yeni bedeninden çok işine geç kalmanın telaşına düşer. Ailesinin zamanla yabancılaşan bakışları altında küçük odasına hapsedilen Gregor, modern insanın yalnızlığını ve ekonomik fayda üzerine kurulu ilişkileri görünür kılar. Kafka, gerçeküstü bir başlangıcı soğukkanlı ve çarpıcı bir psikolojik gözleme dönüştürür.'
+  },
+  {
+    id: 24,
+    baslik: 'Madame Bovary',
+    yazar: 'Gustave Flaubert',
+    kategori: 'Dünya Klasikleri',
+    yil: 1857,
+    sayfa: 368,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/12993424-M.jpg',
+    ozet: 'Taşra kasabasındaki tekdüze evliliğinden sıkılan Emma Bovary, romantik romanlarda okuduğu görkemli tutkuları gerçek hayatta yakalamaya çalışır. Hayalleri ile çevresinin sığ gerçekliği arasındaki uçurum derinleştikçe hem duygusal hem de maddi bir yıkıma sürüklenir. Flaubert, kusursuz gözlem gücü ve nesnel üslubuyla gerçekçi roman geleneğinin dönüm noktalarından birini kurar.'
+  },
+  {
+    id: 25,
+    baslik: 'Monte Kristo Kontu',
+    yazar: 'Alexandre Dumas',
+    kategori: 'Dünya Klasikleri',
+    yil: 1844,
+    sayfa: 1152,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/14566393-M.jpg',
+    ozet: 'Haksız bir komployla zindana atılan genç denizci Edmond Dantes, on dört yıllık esaretin ardından bilge bir mahkûmun yardımıyla özgürlüğüne ve büyük bir hazineye kavuşur. Gizemli bir soylu kimliğiyle Paris sosyetesine dönerek hayatından çalanlardan sabırla hesap sorar. Dumas, macera, adalet ve bağışlama temalarını soluk kesici bir kurgu içinde birleştirir.'
+  },
+  {
+    id: 26,
+    baslik: 'Hayvan Çiftliği',
+    yazar: 'George Orwell',
+    kategori: 'Dünya Klasikleri',
+    yil: 1945,
+    sayfa: 152,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/11261770-M.jpg',
+    ozet: 'İnsan sahiplerine karşı ayaklanıp eşitlikçi bir düzen kuran çiftlik hayvanları, zamanla yeni yöneticilerin güç tutkusuna yenik düşer. Masalsı bir fabl biçiminde ilerleyen anlatı, devrimci ideallerin nasıl yeni baskı mekanizmalarına dönüşebileceğini keskin bir yergiyle gösterir. Orwell, propaganda dilinin hakikati çarpıtma gücünü her dönem için geçerli bir uyarıyla ortaya koyar.'
+  },
+  {
+    id: 27,
+    baslik: 'Tutunamayanlar',
+    yazar: 'Oğuz Atay',
+    kategori: 'Türk Edebiyatı',
+    yil: 1972,
+    sayfa: 724,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/8730101-M.jpg',
+    ozet: 'Yakın arkadaşı Selim Işık\'ın intiharının ardındaki izleri süren mühendis Turgut Özben, toplumun yerleşik kalıplarıyla uyuşamayan bireylerin iç dünyasına doğru derin bir yolculuğa çıkar. Bilinç akışı, parodi ve iç seslerle örülen çok katmanlı yapı, Türk romanında biçimsel sınırları kökten genişletir. Atay, aydın bunalımını ve yabancılaşmayı ince bir ironi ve sarsıcı bir duyarlılıkla işler.'
+  },
+  {
+    id: 28,
+    baslik: 'Çalıkuşu',
+    yazar: 'Reşat Nuri Güntekin',
+    kategori: 'Türk Edebiyatı',
+    yil: 1922,
+    sayfa: 406,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/12958080-M.jpg',
+    ozet: 'İstanbul\'daki nişanlısının ihanetini öğrenen genç ve idealist öğretmen Feride, hayatını yeniden kurmak için Anadolu\'nun farklı kasaba ve köylerine atanmayı seçer. Görev yaptığı her yerde karşılaştığı zorluklara, önyargılara ve yoksulluğa karşı yılmadan mücadele eder. Günlük biçiminde ilerleyen roman, Cumhuriyet öncesi Anadolu toplumunu sıcak ve içten bir gözlemle yansıtır.'
+  },
+  {
+    id: 29,
+    baslik: 'Aşk-ı Memnu',
+    yazar: 'Halit Ziya Uşaklıgil',
+    kategori: 'Türk Edebiyatı',
+    yil: 1900,
+    sayfa: 480,
+    puan: 4.7,
+    kapak: '',
+    ozet: 'İstanbul Boğazı\'ndaki görkemli bir yalıda yaşanan yasak tutku, karakterlerin geçmişten taşıdığı kırgınlıklar ve toplumsal beklentilerle çatışır. Bihter\'in içsel çıkmazları, Adnan Bey\'in dingin dünyası ve Behlül\'ün kararsızlığı adım adım geri dönülmez bir sona doğru ilerler. Uşaklıgil, psikolojik derinliği ve güçlü mekân tasvirleriyle modern Türk romanının ilk büyük başyapıtlarından birine imza atar.'
+  },
+  {
+    id: 30,
+    baslik: 'Yaban',
+    yazar: 'Yakup Kadri Karaosmanoğlu',
+    kategori: 'Türk Edebiyatı',
+    yil: 1932,
+    sayfa: 214,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/6954272-M.jpg',
+    ozet: 'Birinci Dünya Savaşı\'nda kolunu kaybeden eski subay Ahmet Celal, Millî Mücadele yıllarında emir erinin Orta Anadolu\'daki köyüne sığınır. Aydın ile köylü arasındaki derin kültürel ve tarihsel kopukluğu kendi yalnızlığı üzerinden acı bir gerçekçilikle deneyimler. Anı defteri kurgusuyla yazılan eser, dönemin toplumsal yapısına yönelik en cesur sorgulamalardan biridir.'
+  },
+  {
+    id: 31,
+    baslik: 'Puslu Kıtalar Atlası',
+    yazar: 'İhsan Oktay Anar',
+    kategori: 'Türk Edebiyatı',
+    yil: 1995,
+    sayfa: 238,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/12319859-M.jpg',
+    ozet: 'On yedinci yüzyıl İstanbul\'unun esrarengiz sokaklarında geçen anlatı, rüyalarla gerçeğin sınırlarını silen Uzun İhsan Efendi ve oğlu Bünyamin\'in serüvenlerini izler. Düşünce tarihi, Osmanlı gündelik yaşamı ve masalsı efsaneler benzersiz bir dil işçiliğiyle harmanlanır. Anar, varoluşun anlamını ve dünyanın bir düş olup olmadığını eğlenceli olduğu kadar felsefi bir kurguyla sorgular.'
+  },
+  {
+    id: 32,
+    baslik: 'Fahrenheit 451',
+    yazar: 'Ray Bradbury',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1953,
+    sayfa: 208,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/12993656-M.jpg',
+    ozet: 'Kitapların yasaklandığı ve itfaiyecilerin yangın söndürmek yerine evlerde bulunan eserleri yaktığı bir gelecekte itfaiyeci Guy Montag görevini sorgulamaya başlar. Ekranların düşünceyi uyuşturduğu toplumda yasaklı bir kitabı kurtarmasıyla birlikte hayatı geri dönülmez biçimde değişir. Bradbury, sansüre ve kültürel yüzeyselleşmeye karşı hafızayı ve okuma tutkusunu savunan şiirsel bir distopya kurar.'
+  },
+  {
+    id: 33,
+    baslik: 'Cesur Yeni Dünya',
+    yazar: 'Aldous Huxley',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1932,
+    sayfa: 272,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/8231823-M.jpg',
+    ozet: 'İnsanların kuluçka merkezlerinde genetik olarak sınıflara ayrıldığı ve mutluluk haplarıyla duygusal acıdan arındırıldığı gelecek toplumunda bireysellik ortadan kalkmıştır. Doğal dünyanın kurallarıyla büyümüş Vahşi John\'un bu yapay cennetle karşılaşması, istikrar ile özgürlük arasındaki bedeli gözler önüne serer. Huxley, teknolojinin insan doğasını şekillendirme gücünü çarpıcı bir toplumsal öngörüyle tartışır.'
+  },
+  {
+    id: 34,
+    baslik: 'Yerdeniz Büyücüsü',
+    yazar: 'Ursula K. Le Guin',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 1968,
+    sayfa: 216,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/13617691-M.jpg',
+    ozet: 'Adalarla bezeli Yerdeniz dünyasında olağanüstü büyü yeteneğine sahip genç Ged, kibrinin yol açtığı bir hatayla karanlık bir gölgeyi serbest bırakır. Kendisini kovalayan bu gölgeyle yüzleşmek için uçsuz bucaksız denizlerde tehlikeli bir olgunlaşma yolculuğuna çıkar. Le Guin, gerçek gücün doğaya hükmetmekte değil kendi gölgeni kabullenip dengeyi korumakta yattığını anlatır.'
+  },
+  {
+    id: 35,
+    baslik: 'Üç Cisim Problemi',
+    yazar: 'Cixin Liu',
+    kategori: 'Bilim Kurgu & Fantastik',
+    yil: 2008,
+    sayfa: 416,
+    puan: 4.7,
+    kapak: '',
+    ozet: 'Çin Kültür Devrimi yıllarında uzaya gönderilen gizli bir radyo sinyali, üç güneşli kararsız bir yıldız sisteminde yaşayan gelişmiş bir uygarlığın dikkatini çeker. Dünya\'daki bilim insanlarının açıklayamadığı gizemli olaylar ve sanal gerçeklik simülasyonu, yaklaşan kozmik karşılaşmanın ipuçlarını verir. Cixin Liu, sert bilim kurgu kuramlarını insanlığın varoluşsal ikilemleriyle büyük ölçekli bir gerilimde birleştirir.'
+  },
+  {
+    id: 36,
+    baslik: 'Steve Jobs',
+    yazar: 'Walter Isaacson',
+    kategori: 'Tarih & Biyografi',
+    yil: 2011,
+    sayfa: 656,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/12374726-M.jpg',
+    ozet: 'Kırkı aşkın görüşme ve yüzlerce tanıklıkla hazırlanan kapsamlı biyografi, kişisel bilgisayar ve mobil tasarım devrimine yön veren Steve Jobs\'un inişli çıkışlı yaşamını aktarır. Mükemmeliyetçilik tutkusu, tasarım ile mühendisliği buluşturma vizyonu ve zorlu kişiliği tüm yönleriyle dengeli biçimde ele alınır. Isaacson, teknoloji tarihini değiştiren ürünlerin arkasındaki yaratıcı gerilimi canlı bir dille anlatır.'
+  },
+  {
+    id: 37,
+    baslik: 'Osmanlı İmparatorluğu Klasik Çağ',
+    yazar: 'Halil İnalcık',
+    kategori: 'Tarih & Biyografi',
+    yil: 1973,
+    sayfa: 272,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/5443930-M.jpg',
+    ozet: 'Dünyaca ünlü tarihçi Halil İnalcık, Osmanlı Devleti\'nin 1300–1600 yılları arasındaki yükselişini idari kurumlar, ekonomi, hukuk sistemi ve toplumsal düzen ekseninde inceler. Tımar yapısından lonca örgütlenmesine, merkez yönetiminden kültür yaşamına kadar imparatorluğun işleyiş ilkelerini arşiv belgelerine dayanarak açıklar. Tarih meraklıları ve araştırmacılar için temel başvuru niteliğinde berrak bir sentez sunar.'
+  },
+  {
+    id: 38,
+    baslik: 'Dünya Tarihi',
+    yazar: 'E.H. Gombrich',
+    kategori: 'Tarih & Biyografi',
+    yil: 1936,
+    sayfa: 360,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/6757946-M.jpg',
+    ozet: 'Taş Devri\'nden yirminci yüzyıla uzanan insanlık serüveni, tarih bilgisini kuru tarih ezberinden kurtarıp canlı bir hikâye anlatımına dönüştürür. Farklı uygarlıkların, inançların, sanatların ve buluşların birbirini nasıl etkilediği her yaştan okurun keyifle izleyebileceği bir akıcılıkla aktarılır. Gombrich, geçmişi anlamaya çalışırken empati ve eleştirel bakış açısının önemini vurgular.'
+  },
+  {
+    id: 39,
+    baslik: 'İpek Yolları',
+    yazar: 'Peter Frankopan',
+    kategori: 'Tarih & Biyografi',
+    yil: 2015,
+    sayfa: 672,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/8963642-M.jpg',
+    ozet: 'Dünya tarihini yalnızca Batı merkezli okumak yerine Akdeniz\'den Çin\'e uzanan kadim ticaret ve kültür koridorunu anlatının odağına yerleştirir. İpek, baharat, dinler, salgınlar ve fikirlerin bu yollar boyunca nasıl taşınıp imparatorlukların kaderini değiştirdiğini gösterir. Frankopan, antik çağlardan günümüz jeopolitiğine uzanan geniş bir tarihsel çerçeve sunar.'
+  },
+  {
+    id: 40,
+    baslik: 'Kendime Düşünceler',
+    yazar: 'Marcus Aurelius',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 180,
+    sayfa: 184,
+    puan: 4.9,
+    kapak: 'https://covers.openlibrary.org/b/id/13202688-M.jpg',
+    ozet: 'Roma İmparatoru Marcus Aurelius\'un sefer çadırlarında yalnızca kendi ruhunu disipline etmek için tuttuğu notlar, Stoacı felsefenin en içten metinlerinden birini oluşturur. Kontrol edebildiğimiz düşünceler ile dış dünyanın geçiciliği arasındaki ayrımı hatırlatarak dinginlik ve erdem öğütler. Aradan geçen yüzyıllara rağmen stres, görev bilinci ve iç huzur üzerine zamansız bir rehberliğini korur.'
+  },
+  {
+    id: 41,
+    baslik: 'Sofie\'nin Dünyası',
+    yazar: 'Jostein Gaarder',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 1991,
+    sayfa: 528,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/223463-M.jpg',
+    ozet: 'On dört yaşındaki Sofie\'nin posta kutusunda bulduğu gizemli mektuplar, Antik Yunan\'dan modern çağa uzanan heyecan verici bir felsefe yolculuğunu başlatır. Merak duygusunu merkeze alan gizemli anlatı, Sokrates\'ten Kant\'a kadar büyük düşünürlerin temel sorularını roman kurgusu içinde anlaşılır kılar. Gaarder, felsefeyi akademik duvarların dışına çıkarıp herkes için merak uyandırıcı bir serüvene dönüştürür.'
+  },
+  {
+    id: 42,
+    baslik: 'Toplum Sözleşmesi',
+    yazar: 'Jean-Jacques Rousseau',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 1762,
+    sayfa: 168,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/6581958-M.jpg',
+    ozet: 'Meşru siyasi otoritenin kaba kuvvete değil yurttaşların özgür iradeyle kurduğu ortak uzlaşıya dayanması gerektiğini savunan klasik siyaset felsefesi eseri. Genel irade, halk egemenliği ve yurttaşlık hakları gibi kavramları berrak bir akıl yürütmeyle temellendirir. Aydınlanma düşüncesine ve modern demokrasi kuramlarına yön veren temel metinler arasında yer alır.'
+  },
+  {
+    id: 43,
+    baslik: 'Sevme Sanatı',
+    yazar: 'Erich Fromm',
+    kategori: 'Felsefe & Psikoloji',
+    yil: 1956,
+    sayfa: 160,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/4741809-M.jpg',
+    ozet: 'Psikanalist Erich Fromm, sevginin yalnızca rastlantısal bir duygu değil özen, sorumluluk, saygı ve bilgi gerektiren öğrenilebilir bir sanat olduğunu savunur. Tüketim toplumunun insan ilişkilerini nesneleştiren yapısına karşı gerçek yakınlığın ve olgunlaşmanın koşullarını inceler. Kendini tanımayı ve başkalarına içtenlikle bağlanmayı derinlemesine düşündüren yalın bir psikoloji klasiğidir.'
+  },
+  {
+    id: 44,
+    baslik: 'Türlerin Kökeni',
+    yazar: 'Charles Darwin',
+    kategori: 'Bilim & Teknoloji',
+    yil: 1859,
+    sayfa: 502,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/7153600-M.jpg',
+    ozet: 'Charles Darwin, yıllar süren doğa gözlemleri ve Beagle yolculuğundaki bulgularına dayanarak canlı çeşitliliğinin doğal seçilim yoluyla nasıl evrildiğini açıklar. Ortak ata fikrini ve çevresel uyum mekanizmalarını sabırlı örneklerle kanıtlayarak modern biyolojinin temellerini atar. Bilimsel düşünce tarihinde doğaya bakışımızı kökten dönüştüren kurucu başyapıtlardan biridir.'
+  },
+  {
+    id: 45,
+    baslik: 'Gödel, Escher, Bach',
+    yazar: 'Douglas Hofstadter',
+    kategori: 'Bilim & Teknoloji',
+    yil: 1979,
+    sayfa: 777,
+    puan: 4.8,
+    kapak: 'https://covers.openlibrary.org/b/id/14368453-M.jpg',
+    ozet: 'Matematikçi Kurt Gödel\'in eksiklik teoremi, ressam M.C. Escher\'in imkânsız çizimleri ve besteci J.S. Bach\'ın fügleri üzerinden insan bilincinin ve yapay zekânın doğası incelenir. Öz-gönderimli sistemlerin ve garip döngülerin anlamsız sembollerden nasıl zihin üretebileceği yaratıcı diyaloglarla anlatılır. Bilgisayar bilimi, mantık ve sanatı buluşturan eşsiz bir entelektüel keşif kitabıdır.'
+  },
+  {
+    id: 46,
+    baslik: 'Temiz Kod',
+    yazar: 'Robert C. Martin',
+    kategori: 'Bilim & Teknoloji',
+    yil: 2008,
+    sayfa: 464,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/8065615-M.jpg',
+    ozet: 'Yazılım geliştirmenin yalnızca çalışan kod yazmaktan ibaret olmadığını, başka geliştiricilerin kolayca okuyup sürdürebileceği yalın tasarım ilkeleri gerektirdiğini anlatır. Anlamlı isimlendirme, küçük tek amaçlı fonksiyonlar ve düzenli yeniden yapılandırma pratikleri gerçek vaka örnekleriyle gösterilir. Mesleki zanaat bilincini pekiştirmek isteyen her yazılımcı için temel bir mühendislik rehberidir.'
+  },
+  {
+    id: 47,
+    baslik: 'Evren Avucunda',
+    yazar: 'Christophe Galfard',
+    kategori: 'Bilim & Teknoloji',
+    yil: 2015,
+    sayfa: 432,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/10225939-M.jpg',
+    ozet: 'Teorik fizikçi Christophe Galfard, okuyucuyu bir düşünce yolculuğuna çıkararak Ay yüzeyinden kara deliklerin ufkuna ve atom altı parçacıkların tuhaf dünyasına götürür. Görelilik, kuantum mekaniği ve kozmoloji kavramları tek bir matematiksel formül kullanılmadan görsel bir hayal gücüyle açıklanır. Modern fiziğin büyük sorularını herkesin anlayabileceği sürükleyici bir anlatıya dönüştürür.'
+  },
+  {
+    id: 48,
+    baslik: 'Pürdikkat',
+    yazar: 'Cal Newport',
+    kategori: 'Kişisel Gelişim',
+    yil: 2016,
+    sayfa: 296,
+    puan: 4.7,
+    kapak: 'https://covers.openlibrary.org/b/id/7988607-M.jpg',
+    ozet: 'Sürekli bildirimlerle bölünen dijital çalışma ortamında dikkati dağıtmadan derinleşebilme becerisinin neden giderek daha değerli hâle geldiğini inceler. Yüzeysel işlerle derin çalışmayı birbirinden ayırarak zihinsel kapasiteyi koruyan uygulanabilir rutinler önerir. Üretkenliği hızlanmakta değil odaklanmış zaman blokları inşa etmekte arayanlar için pratik bir yol haritası sunar.'
+  },
+  {
+    id: 49,
+    baslik: 'Zihin Yapısı',
+    yazar: 'Carol S. Dweck',
+    kategori: 'Kişisel Gelişim',
+    yil: 2006,
+    sayfa: 320,
+    puan: 4.6,
+    kapak: 'https://covers.openlibrary.org/b/id/746414-M.jpg',
+    ozet: 'Psikolog Carol Dweck, zekâ ve yeteneğin doğuştan sabit kaldığına inanan sabit zihin yapısı ile çaba ve öğrenmeyle gelişebileceğini gören gelişim odaklı zihin yapısını karşılaştırır. Eğitimden spora, iş hayatından ikili ilişkilere kadar başarısızlık karşısındaki tutumlarımızın sonuçları nasıl belirlediğini araştırmalarla gösterir. Hataları bir tehdit değil öğrenme fırsatı olarak görmeyi sağlayan kalıcı bir perspektif kazandırır.'
+  },
+  {
+    id: 50,
+    baslik: 'Dört Anlaşma',
+    yazar: 'Don Miguel Ruiz',
+    kategori: 'Kişisel Gelişim',
+    yil: 1997,
+    sayfa: 160,
+    puan: 4.5,
+    kapak: 'https://covers.openlibrary.org/b/id/924521-M.jpg',
+    ozet: 'Kadim Toltek bilgeliğinden ilham alan eser, insanın zihninde taşıdığı sınırlayıcı inançları geride bırakması için dört sade yaşam ilkesi önerir. Sözüne sadık kalmak, hiçbir şeyi kişisel algılamamak, varsayımda bulunmamak ve her zaman elinden gelenin en iyisini yapmak günlük ilişkileri dönüştürür. Yalın anlatımıyla içsel özgürlüğü ve zihinsel berraklığı destekleyen pratik bir kılavuzdur.'
+  }
+];
 
 const durum = {
   tumKitaplar: [],
@@ -296,14 +848,26 @@ function oneriKatalogNesnesineDonustur(oneri, indeks) {
 }
 
 async function kitaplariGetir() {
-  const yanit = await fetch(VERI_YOLU);
-  if (!yanit.ok) {
-    throw new Error(`Kitap verisi yüklenemedi (HTTP ${yanit.status}).`);
-  }
+  let veriler = null;
 
-  const veriler = await yanit.json();
-  if (!Array.isArray(veriler)) {
-    throw new Error('Kitap verisi beklenen dizi biçiminde değil.');
+  try {
+    const yanit = await fetch(VERI_YOLU);
+    if (!yanit.ok) {
+      throw new Error(`Kitap verisi yüklenemedi (HTTP ${yanit.status}).`);
+    }
+
+    const jsonVeri = await yanit.json();
+    if (!Array.isArray(jsonVeri)) {
+      throw new Error('Kitap verisi beklenen dizi biçiminde değil.');
+    }
+
+    veriler = jsonVeri;
+  } catch (hata) {
+    console.info(
+      'data/kitaplar.json fetch ile yüklenemedi (ör. file:// protokolü); yerleşik YEDEK_KITAPLAR verisi kullanılıyor.',
+      hata
+    );
+    veriler = YEDEK_KITAPLAR.map((kitap) => ({ ...kitap }));
   }
 
   const toplulukOnerileri = onerileriOku().map(oneriKatalogNesnesineDonustur);
@@ -709,6 +1273,58 @@ function modalBildirimGoster(eleman, metin, hataMi = false) {
   eleman.classList.toggle('hatali', hataMi && metin !== '');
 }
 
+function benzerKitaplariSec(kitap) {
+  const digerleri = durum.tumKitaplar.filter(
+    (aday) => Number(aday.id) !== Number(kitap.id)
+  );
+  const ayniKategori = digerleri
+    .filter((aday) => aday.kategori === kitap.kategori)
+    .sort((a, b) => Number(b.puan) - Number(a.puan));
+  const digerKategoriler = digerleri
+    .filter((aday) => aday.kategori !== kitap.kategori)
+    .sort((a, b) => Number(b.puan) - Number(a.puan));
+
+  return [...ayniKategori, ...digerKategoriler].slice(0, 3);
+}
+
+function benzerKitaplariCiz(kitap) {
+  const listeEl = document.getElementById('benzer-kitaplar-listesi');
+  if (!listeEl) {
+    return;
+  }
+
+  const oneriler = benzerKitaplariSec(kitap);
+  const parca = document.createDocumentFragment();
+
+  oneriler.forEach((aday) => {
+    const kart = document.createElement('button');
+    kart.type = 'button';
+    kart.className = 'benzer-kart';
+    kart.setAttribute('data-kitap-id', String(aday.id));
+
+    const kategoriEl = document.createElement('span');
+    kategoriEl.className = 'benzer-kategori';
+    kategoriEl.textContent = aday.kategori;
+
+    const baslikEl = document.createElement('strong');
+    baslikEl.className = 'benzer-baslik';
+    baslikEl.textContent = aday.baslik;
+
+    const yazarEl = document.createElement('span');
+    yazarEl.className = 'benzer-yazar';
+    yazarEl.textContent = aday.yazar;
+
+    const puanEl = document.createElement('span');
+    puanEl.className = 'benzer-puan';
+    puanEl.textContent = `★ ${Number(aday.puan).toFixed(1)}`;
+
+    kart.append(kategoriEl, baslikEl, yazarEl, puanEl);
+    parca.appendChild(kart);
+  });
+
+  listeEl.replaceChildren(parca);
+}
+
 function modalAc(kitap) {
   const modal = document.getElementById('detay-modal');
   const kapakAlani = document.getElementById('modal-kapak-alani');
@@ -727,8 +1343,11 @@ function modalAc(kitap) {
     return;
   }
 
+  const ilkAcilis = modal.classList.contains('gizli');
   durum.aktifModalKitap = kitap;
-  durum.sonOdaklanan = document.activeElement;
+  if (ilkAcilis) {
+    durum.sonOdaklanan = document.activeElement;
+  }
 
   if (kitap.kapak && kitap.kapak.trim() !== '') {
     const gorsel = document.createElement('img');
@@ -767,7 +1386,15 @@ function modalAc(kitap) {
   }
   modalBildirimGoster(alintiBildirim, '');
 
+  benzerKitaplariCiz(kitap);
+
   modal.classList.remove('gizli');
+
+  const modalIcerik = modal.querySelector('.modal-icerik');
+  if (modalIcerik) {
+    modalIcerik.scrollTop = 0;
+  }
+
   if (kapatBtn) {
     kapatBtn.focus();
   }
@@ -799,9 +1426,24 @@ function modaliBaslat() {
   const alintiMetni = document.getElementById('alinti-metni');
   const alintiSayfa = document.getElementById('alinti-sayfa');
   const alintiBildirim = document.getElementById('modal-alinti-bildirim');
+  const benzerListe = document.getElementById('benzer-kitaplar-listesi');
 
   if (!modal) {
     return;
+  }
+
+  if (benzerListe) {
+    benzerListe.addEventListener('click', (olay) => {
+      const kart = olay.target.closest('.benzer-kart[data-kitap-id]');
+      if (!kart) {
+        return;
+      }
+      const hedefId = Number(kart.getAttribute('data-kitap-id'));
+      const hedefKitap = durum.tumKitaplar.find((k) => Number(k.id) === hedefId);
+      if (hedefKitap) {
+        modalAc(hedefKitap);
+      }
+    });
   }
 
   if (kapatBtn) {
@@ -1121,9 +1763,12 @@ function alaniDogrula(alan) {
     return alanHatasiAyarla(alan, '');
   }
 
-  if (alan.id === 'kullanici-eposta') {
-    if (!EPOSTA_DESENI.test(deger)) {
-      return alanHatasiAyarla(alan, 'Lütfen geçerli bir e-posta adresi giriniz.');
+  if (alan.id === 'oneren-adi') {
+    if (deger.length < 2) {
+      return alanHatasiAyarla(
+        alan,
+        'Öneren kişi adı en az 2 karakter olmalıdır.'
+      );
     }
     return alanHatasiAyarla(alan, '');
   }
@@ -1164,7 +1809,8 @@ function oneriKartiOlustur(oneri) {
   altBilgi.className = 'oneri-alt';
 
   const gonderen = document.createElement('span');
-  gonderen.textContent = `Öneren: ${oneri.eposta}`;
+  const onerenIsim = oneri.oneren || oneri.eposta || 'Anonim';
+  gonderen.textContent = `Öneren: ${onerenIsim}`;
 
   const tarih = document.createElement('span');
   tarih.textContent = oneri.tarih || '';
@@ -1213,7 +1859,7 @@ function oneriSayfasiniBaslat() {
   const kitapAdiAlani = document.getElementById('kitap-adi');
   const yazarAdiAlani = document.getElementById('yazar-adi');
   const kategoriAlani = document.getElementById('oneri-kategori');
-  const epostaAlani = document.getElementById('kullanici-eposta');
+  const onerenAdiAlani = document.getElementById('oneren-adi');
   const notAlani = document.getElementById('oneri-notu');
   const bildirimAlani = document.getElementById('form-bildirim');
 
@@ -1221,7 +1867,7 @@ function oneriSayfasiniBaslat() {
     kitapAdiAlani,
     yazarAdiAlani,
     kategoriAlani,
-    epostaAlani,
+    onerenAdiAlani,
     notAlani
   ].filter(Boolean);
 
@@ -1268,7 +1914,7 @@ function oneriSayfasiniBaslat() {
       baslik: kitapAdiAlani.value.trim(),
       yazar: yazarAdiAlani.value.trim(),
       kategori: kategoriAlani.value,
-      eposta: epostaAlani.value.trim(),
+      oneren: onerenAdiAlani.value.trim(),
       not: notAlani.value.trim(),
       tarih: new Date().toLocaleDateString('tr-TR'),
       yil: new Date().getFullYear(),

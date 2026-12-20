@@ -1215,6 +1215,81 @@ body.karanlik-mod .filtre-paneli {
   color: var(--hata);
 }
 
+/* Modal Altı: Bunu Okuduysan Bunları da Sevebilirsin */
+.benzer-kitaplar-alani {
+  border-top: 1px solid var(--cam-sinir);
+  padding-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.benzer-kitaplar-alani h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--metin);
+}
+
+.benzer-kitaplar-izgara {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.benzer-kart {
+  width: 100%;
+  text-align: left;
+  background-color: var(--ikincil-yuzey);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--cam-sinir);
+  border-radius: 12px;
+  padding: 0.85rem 0.9rem;
+  color: var(--metin);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: transform var(--gecis), border-color var(--gecis), box-shadow var(--gecis);
+}
+
+.benzer-kart:hover {
+  transform: translateY(-3px);
+  border-color: var(--vurgu);
+  box-shadow: var(--golge);
+}
+
+.benzer-kategori {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--yuzey);
+  color: var(--vurgu);
+  border: 1px solid var(--cam-sinir);
+}
+
+.benzer-baslik {
+  font-family: 'Merriweather', serif;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--metin);
+}
+
+.benzer-yazar {
+  font-size: 0.8rem;
+  color: var(--ikincil-metin);
+}
+
+.benzer-puan {
+  margin-top: auto;
+  padding-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--altin);
+}
+
 /* Ana Sayfa Sağ Sütun: Okuma Rutini Hedefi & Alıntı Defterim */
 .sag-sutun-paneller {
   display: flex;
@@ -1991,6 +2066,14 @@ body.karanlik-mod #one-cikan-listesi .kitap-karti::after {
 
   #modal-kapak-alani {
     margin: 0;
+  }
+
+  .benzer-kitaplar-alani {
+    grid-column: 1 / -1;
+  }
+
+  .benzer-kitaplar-izgara {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
