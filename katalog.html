@@ -75,72 +75,72 @@
     <p id="katalog-durum" role="status"></p>
 
     <section id="kitap-listesi" class="kitap-izgarasi" aria-live="polite"></section>
+  </main>
 
-    <div id="detay-modal" class="modal gizli" role="dialog" aria-modal="true" aria-labelledby="modal-baslik">
-      <div class="modal-icerik">
-        <button type="button" id="modal-kapat" aria-label="Pencereyi kapat">✕</button>
-        <div id="modal-kapak-alani"></div>
-        <div class="modal-bilgi">
-          <h2 id="modal-baslik"></h2>
-          <p id="modal-yazar"></p>
-          <p id="modal-meta"></p>
-          <p id="modal-ozet"></p>
+  <div id="detay-modal" class="modal gizli" role="dialog" aria-modal="true" aria-labelledby="modal-baslik">
+    <div class="modal-icerik">
+      <button type="button" id="modal-kapat" aria-label="Pencereyi kapat">✕</button>
+      <div id="modal-kapak-alani"></div>
+      <div class="modal-bilgi">
+        <h2 id="modal-baslik"></h2>
+        <p id="modal-yazar"></p>
+        <p id="modal-meta"></p>
+        <p id="modal-ozet"></p>
 
-          <section class="modal-kisisel-panel" aria-label="Kişisel okuma takibi ve notlar">
-            <div class="modal-bolum">
-              <span class="modal-alt-baslik">Okuma Durumu</span>
-              <div id="modal-durum-butonlari" class="modal-durum-grubu" role="group" aria-label="Okuma durumu seçimi">
-                <button type="button" class="modal-durum-btn" data-durum="Okuyacağım" aria-pressed="false">Okuyacağım</button>
-                <button type="button" class="modal-durum-btn" data-durum="Okuyorum" aria-pressed="false">Okuyorum</button>
-                <button type="button" class="modal-durum-btn" data-durum="Okudum" aria-pressed="false">Okudum</button>
-              </div>
+        <section class="modal-kisisel-panel" aria-label="Kişisel okuma takibi ve notlar">
+          <div class="modal-bolum">
+            <span class="modal-alt-baslik">Okuma Durumu</span>
+            <div id="modal-durum-butonlari" class="modal-durum-grubu" role="group" aria-label="Okuma durumu seçimi">
+              <button type="button" class="modal-durum-btn" data-durum="Okuyacağım" aria-pressed="false">Okuyacağım</button>
+              <button type="button" class="modal-durum-btn" data-durum="Okuyorum" aria-pressed="false">Okuyorum</button>
+              <button type="button" class="modal-durum-btn" data-durum="Okudum" aria-pressed="false">Okudum</button>
             </div>
+          </div>
 
-            <div class="modal-bolum">
-              <div class="modal-puan-ust">
-                <span class="modal-alt-baslik">Kişisel Puanım</span>
-                <span id="modal-puan-metni" class="modal-puan-metni">Henüz puanlanmadı</span>
-              </div>
-              <div id="modal-yildizlar" class="yildiz-grubu" role="group" aria-label="Kişisel yıldız puanı">
-                <button type="button" class="yildiz-btn" data-yildiz="1" aria-label="1 yıldız ver" aria-pressed="false">★</button>
-                <button type="button" class="yildiz-btn" data-yildiz="2" aria-label="2 yıldız ver" aria-pressed="false">★</button>
-                <button type="button" class="yildiz-btn" data-yildiz="3" aria-label="3 yıldız ver" aria-pressed="false">★</button>
-                <button type="button" class="yildiz-btn" data-yildiz="4" aria-label="4 yıldız ver" aria-pressed="false">★</button>
-                <button type="button" class="yildiz-btn" data-yildiz="5" aria-label="5 yıldız ver" aria-pressed="false">★</button>
-              </div>
+          <div class="modal-bolum">
+            <div class="modal-puan-ust">
+              <span class="modal-alt-baslik">Kişisel Puanım</span>
+              <span id="modal-puan-metni" class="modal-puan-metni">Henüz puanlanmadı</span>
             </div>
-
-            <div class="modal-bolum">
-              <label for="kisisel-not-girdisi" class="modal-alt-baslik">Kişisel Okuma Notum</label>
-              <textarea id="kisisel-not-girdisi" rows="3" maxlength="400" placeholder="Bu kitap hakkındaki kişisel notunuzu yazın..."></textarea>
-              <div class="modal-satir-eylem">
-                <button type="button" id="kisisel-not-kaydet" class="btn btn-ikincil">Notu Kaydet</button>
-                <span id="modal-not-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
-              </div>
+            <div id="modal-yildizlar" class="yildiz-grubu" role="group" aria-label="Kişisel yıldız puanı">
+              <button type="button" class="yildiz-btn" data-yildiz="1" aria-label="1 yıldız ver" aria-pressed="false">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="2" aria-label="2 yıldız ver" aria-pressed="false">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="3" aria-label="3 yıldız ver" aria-pressed="false">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="4" aria-label="4 yıldız ver" aria-pressed="false">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="5" aria-label="5 yıldız ver" aria-pressed="false">★</button>
             </div>
+          </div>
 
-            <form id="modal-alinti-formu" class="modal-bolum" novalidate>
-              <label for="alinti-metni" class="modal-alt-baslik">Bu Kitaptan Alıntı Kaydet</label>
-              <textarea id="alinti-metni" rows="2" maxlength="400" placeholder="Beğendiğiniz alıntı cümlesini yazın..."></textarea>
-              <div class="alinti-form-alt">
-                <div class="alinti-sayfa-kutu">
-                  <label for="alinti-sayfa">Sayfa</label>
-                  <input type="number" id="alinti-sayfa" min="1" max="5000" placeholder="İsteğe bağlı">
-                </div>
-                <button type="submit" id="alinti-kaydet-btn" class="btn btn-birincil">Alıntıyı Kaydet</button>
+          <div class="modal-bolum">
+            <label for="kisisel-not-girdisi" class="modal-alt-baslik">Kişisel Okuma Notum</label>
+            <textarea id="kisisel-not-girdisi" rows="3" maxlength="400" placeholder="Bu kitap hakkındaki kişisel notunuzu yazın..."></textarea>
+            <div class="modal-satir-eylem">
+              <button type="button" id="kisisel-not-kaydet" class="btn btn-ikincil">Notu Kaydet</button>
+              <span id="modal-not-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <form id="modal-alinti-formu" class="modal-bolum" novalidate>
+            <label for="alinti-metni" class="modal-alt-baslik">Bu Kitaptan Alıntı Kaydet</label>
+            <textarea id="alinti-metni" rows="2" maxlength="400" placeholder="Beğendiğiniz alıntı cümlesini yazın..."></textarea>
+            <div class="alinti-form-alt">
+              <div class="alinti-sayfa-kutu">
+                <label for="alinti-sayfa">Sayfa</label>
+                <input type="number" id="alinti-sayfa" min="1" max="5000" placeholder="İsteğe bağlı">
               </div>
-              <span id="modal-alinti-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
-            </form>
-          </section>
-        </div>
-
-        <section id="benzer-kitaplar-alani" class="benzer-kitaplar-alani" aria-label="Benzer kitap önerileri">
-          <h3>Bunu Okuduysan Bunları da Sevebilirsin</h3>
-          <div id="benzer-kitaplar-listesi" class="benzer-kitaplar-izgara"></div>
+              <button type="submit" id="alinti-kaydet-btn" class="btn btn-birincil">Alıntıyı Kaydet</button>
+            </div>
+            <span id="modal-alinti-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
+          </form>
         </section>
       </div>
+
+      <section id="benzer-kitaplar-alani" class="benzer-kitaplar-alani" aria-label="Benzer kitap önerileri">
+        <h3>Bunu Okuduysan Bunları da Sevebilirsin</h3>
+        <div id="benzer-kitaplar-listesi" class="benzer-kitaplar-izgara"></div>
+      </section>
     </div>
-  </main>
+  </div>
 
   <footer class="alt-bilgi">
     <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>

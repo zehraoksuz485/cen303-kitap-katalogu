@@ -1,10 +1,9 @@
 # KitapRotası — Kişisel Kütüphane ve Kitap Keşif Platformu
 
+**Proje Sahibi:** Zehra Öksüz  
+**Öğrenci Numarası:** Teslim dosyasının adında (`AdSoyad_OgrenciNo.zip`) belirtilir; depo herkese açık olduğu için burada yer verilmemiştir.
+
 **CEN303 Web Mobil Programlama — Final Projesi**
-
-KitapRotası; 7 kategoride 50 kitaptan oluşan bir kataloğu keşfetmeyi, kişisel okuma durumunu, puanlarını, notlarını ve alıntılarını takip etmeyi, yıllık okuma hedefi koymayı ve topluluğa yeni kitap önermeyi sağlayan, tamamen istemci tarafında çalışan bir web uygulamasıdır. Kişisel veriler tarayıcının `localStorage` alanında saklanır; herhangi bir sunucu veya veritabanı gerekmez.
-
----
 
 ## Bağlantılar
 
@@ -15,13 +14,39 @@ KitapRotası; 7 kategoride 50 kitaptan oluşan bir kataloğu keşfetmeyi, kişis
 
 ---
 
+KitapRotası; 7 kategoride 50 kitaptan oluşan bir kataloğu keşfetmeyi, kişisel okuma durumunu, puanlarını, notlarını ve alıntılarını takip etmeyi, yıllık okuma hedefi koymayı ve topluluğa yeni kitap önermeyi sağlayan, tamamen istemci tarafında çalışan bir web uygulamasıdır. Kişisel veriler tarayıcının `localStorage` alanında saklanır; herhangi bir sunucu veya veritabanı gerekmez.
+
+---
+
 ## Kullanılan Teknolojiler
 
 - **HTML5** — Semantik etiketler, erişilebilirlik (ARIA) nitelikleri
 - **CSS3** — Tek harici stil dosyası, CSS değişkenleri, Flexbox, Grid, mobile-first medya sorguları, animasyonlar
 - **JavaScript (ES6+, Vanilla)** — `async/await`, `fetch`, modüler fonksiyonlar, `localStorage`
 
-> Projede **hiçbir harici kütüphane veya framework kullanılmamıştır** (jQuery, Bootstrap, React vb. yoktur). Yalnızca yazı tipleri için Google Fonts (Inter, Merriweather) bağlantısı ve kitap kapakları için Open Library kapak görselleri kullanılır; internet yoksa sistem yazı tipine ve yerleşik yazı tabanlı kapağa geri dönülür.
+> Projede **hiçbir harici kütüphane veya framework kullanılmamıştır** (jQuery, Bootstrap, React vb. yoktur). Dış kaynaklar yalnızca Google Fonts ve Open Library kapak görselleridir; ayrıntılar [Kullanılan API ve Dış Kaynaklar](#kullanılan-api-ve-dış-kaynaklar) bölümündedir.
+
+---
+
+## Sayfalar
+
+| Sayfa | Ne işe yarar? |
+|---|---|
+| **Ana Sayfa** (`index.html`) | En yüksek puanlı 6 kitaptan oluşan haftanın seçkisini, okuma istatistiklerini, yıllık okuma hedefini ve Alıntı Defteri'ni gösterir. |
+| **Katalog** (`katalog.html`) | 50 kitabı ve topluluk önerilerini listeler; arama, filtreleme ve sıralama sunar. Detay penceresinde okuma durumu, puan, not, alıntı ve benzer kitaplar yer alır. |
+| **Kitap Öner** (`oner.html`) | Doğrulamalı öneri formunu ve gönderilen topluluk önerilerini içerir. |
+| **Karakter Testi** (`test.html`) | 10 soruluk "Hangi Kitap Karakterisin?" testini ve sonuca uygun kitabın bağlantısını sunar. |
+
+---
+
+## Kullanılan API ve Dış Kaynaklar
+
+Projede API anahtarı gerektiren bir servis kullanılmaz. Kitap verisi, projenin kendi `data/kitaplar.json` dosyasından Fetch API ile okunur.
+
+| Kaynak | Kullanım | Erişilemezse |
+|---|---|---|
+| **Open Library Covers** (`covers.openlibrary.org`) | 50 kitabın 42'sinin kapak görseli doğrudan görsel adresiyle yüklenir. Uygun kapağı bulunmayan 8 kitapta yerleşik yazılı kapak gösterilir. | Yerleşik yazılı kapak gösterilir. |
+| **Google Fonts** (`fonts.googleapis.com`) | Inter ve Merriweather yazı tipleri. | Sistem yazı tipi kullanılır. |
 
 ---
 
@@ -40,8 +65,8 @@ KitapRotası; 7 kategoride 50 kitaptan oluşan bir kataloğu keşfetmeyi, kişis
 - **Arama, filtreleme ve sıralama:** Başlık/yazar araması, kategori, okuma durumu ve favori filtreleri birlikte çalışır; başlığa (Türkçe alfabetik), puana veya yıla göre sıralanabilir.
 - **Favoriler:** Kitaplar favorilere eklenir, sayaç ana sayfada güncellenir.
 - **Kalıcı karanlık mod:** Tema tercihi `localStorage` ile hatırlanır.
-- **`file://` yedek veri desteği:** `index.html` doğrudan çift tıklanarak açıldığında tarayıcı `fetch` isteğini engellerse, `js/app.js` içindeki yerleşik `YEDEK_KITAPLAR` dizisi (JSON ile birebir aynı 50 kitap) kullanılır.
-- **Erişilebilirlik:** `aria-label`, `aria-live`, `aria-pressed`, `aria-expanded`, Esc ile modal kapatma, odak yönetimi ve `prefers-reduced-motion` desteği.
+- **`file://` yedek veri desteği:** `index.html` doğrudan çift tıklanarak açıldığında tarayıcı `fetch` isteğini engellerse, `js/app.js` içindeki yerleşik `YEDEK_KITAPLAR` dizisi (JSON ile birebir aynı 50 kitap) kullanılır ve ekranda "Canlı veri yüklenemedi; yedek kitap listesi gösteriliyor." uyarısı görünür.
+- **Erişilebilirlik:** `aria-label`, `aria-live`, `aria-pressed`, `aria-expanded`, Esc ile modal kapatma, modal açıkken arka planın `inert` yapılması, form hatalarının `aria-describedby` ile alanlara bağlanması ve `prefers-reduced-motion` desteği.
 
 ### Gizlilik notu: Öneri formunda e-posta yerine "Öneren Kişi"
 
@@ -69,7 +94,7 @@ Ardından tarayıcıda `http://localhost:8000` adresini açın. VS Code kullanı
 
 ### Yöntem 2 — Doğrudan `index.html` dosyasına çift tıklayarak
 
-`index.html` dosyasını çift tıklayarak tarayıcıda açabilirsiniz. Bu durumda sayfa `file://` protokolüyle açılır ve tarayıcılar genellikle yerel JSON dosyasına yapılan `fetch` isteğini engeller. Uygulama bunu yakalayarak otomatik olarak yerleşik `YEDEK_KITAPLAR` verisine geçer; tüm özellikler aynı şekilde çalışır.
+`index.html` dosyasını çift tıklayarak tarayıcıda açabilirsiniz. Bu durumda sayfa `file://` protokolüyle açılır ve tarayıcılar genellikle yerel JSON dosyasına yapılan `fetch` isteğini engeller. Uygulama bunu yakalayarak otomatik olarak yerleşik `YEDEK_KITAPLAR` verisine geçer ve bunu sayfada kısa bir uyarıyla bildirir; diğer özellikler çalışmaya devam eder.
 
 ---
 
@@ -114,10 +139,11 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | `<header>` | `index.html:14`, `katalog.html:14`, `oner.html:14` |
 | `<nav>` | `index.html:15` (ana menü), `index.html:40` (kategori kısayolları), `katalog.html:15`, `oner.html:15` |
 | `<main>` | `index.html:28`, `katalog.html:28`, `oner.html:28` |
-| `<section>` | `index.html:29`, `index.html:65`, `index.html:167`, `katalog.html:34`, `katalog.html:137`, `oner.html:29`, `oner.html:78` |
-| `<article>` | `index.html:104`, `index.html:114`, `index.html:124`; JS ile üretilen kartlar: `js/app.js:920`, `js/app.js:1110`, `js/app.js:1951` |
+| `<section>` | `index.html:29`, `index.html:65`, `index.html:167`, `katalog.html:34`, `katalog.html:138`, `oner.html:29`, `oner.html:78` |
+| `<article>` | `index.html:104`, `index.html:114`, `index.html:124`; JS ile üretilen kartlar: `js/app.js:953`, `js/app.js:1143`, `js/app.js:2016` |
 | `<footer>` | `index.html:177`, `katalog.html:145`, `oner.html:85` |
-| Erişilebilir modal (`role="dialog"`, `aria-modal`) | `katalog.html:79` |
+| Erişilebilir modal (`role="dialog"`, `aria-modal`) | `katalog.html:80` |
+| Hata metinlerinin alanlara bağlanması (`aria-describedby`) | `oner.html:36`, `oner.html:42`, `oner.html:48`, `oner.html:63`, `oner.html:69` |
 
 ### 2. Tek Harici CSS (`css/style.css`)
 
@@ -133,37 +159,41 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | `@media (min-width: 600px) and (max-width: 719px)` (dar tablette 4 bağlantılı menüyü tek satırda tutar) | `css/style.css:2786-2799` |
 | Yedek tipografik kapak (`.kapak-yedek`) | `css/style.css:655-693` |
 | Kategori SVG sahneleri (`body[data-kategori-tema]`) | `css/style.css:2135-2402` |
+| Modal katmanı ve kaydırma kilidi | `css/style.css:978`, `css/style.css:2880` |
+| İkincil buton (`.btn-ikincil`) | `css/style.css:2886` |
+| Kategori sahnelerinde yazı kontrastı | `css/style.css:2913-2923` |
 
 ### 3. DOM, Mobil Menü ve Kalıcı Karanlık Mod
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| `localStorage` okuma/yazma yardımcıları | `js/app.js:593` (`depodanOku`), `js/app.js:605` (`depoyaYaz`), `js/app.js:615`, `js/app.js:623` |
-| Kalıcı karanlık mod (`classList.toggle` + `localStorage`) | `js/app.js:629-653` (`temayiBaslat`, toggle `634` ve `644`) |
-| Mobil menü (`addEventListener` + `classList.toggle('acik')`) | `js/app.js:655-667` (`mobilMenuyuBaslat`, olay `663`, toggle `664`) |
-| Sayfa başlatma (`DOMContentLoaded`) | `js/app.js:2105` |
+| `localStorage` okuma/yazma yardımcıları | `js/app.js:594` (`depodanOku`), `js/app.js:606` (`depoyaYaz`), `js/app.js:618`, `js/app.js:626` |
+| Kalıcı karanlık mod (`classList.toggle` + `localStorage`) | `js/app.js:632-656` (`temayiBaslat`, toggle `637` ve `647`) |
+| Mobil menü (`addEventListener` + `classList.toggle('acik')`) | `js/app.js:658-670` (`mobilMenuyuBaslat`, olay `666`, toggle `667`) |
+| Sayfa başlatma (`DOMContentLoaded`) | `js/app.js:2177` |
 
 ### 4. Asenkron Veri Çekme ve `file://` Yedek Veri
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| `async function kitaplariGetir()` | `js/app.js:850` |
-| `try` bloğu ve `await fetch(VERI_YOLU)` | `js/app.js:853-854` |
-| `if (!yanit.ok)` HTTP hata kontrolü | `js/app.js:855` |
-| `await yanit.json()` ve dizi doğrulaması | `js/app.js:859-862` |
-| `catch` → `YEDEK_KITAPLAR` yedeğine geçiş | `js/app.js:865-870` |
+| `async function kitaplariGetir()` | `js/app.js:864` |
+| `try` bloğu ve `await fetch(VERI_YOLU)` | `js/app.js:867-868` |
+| `if (!yanit.ok)` HTTP hata kontrolü | `js/app.js:869` |
+| `await yanit.json()` ve dizi doğrulaması | `js/app.js:873-876` |
+| `catch` → `YEDEK_KITAPLAR` yedeğine geçiş | `js/app.js:880-885` |
 | `YEDEK_KITAPLAR` dizisi (50 kitap) | `js/app.js:24` |
-| Sayfa düzeyinde `try/catch` ile hata mesajı | `js/app.js:1215-1234` (ana sayfa), `js/app.js:1705-1716` (katalog) |
+| Sayfa düzeyinde `try/catch` ile hata mesajı | `js/app.js:1248-1268` (ana sayfa), `js/app.js:1769-1781` (katalog) |
+| Yedek veri kullanıldığında ekrandaki uyarı | `js/app.js:893` (`yedekVeriUyarisiniGuncelle`), `js/app.js:1250`, `js/app.js:1771` |
 
 ### 5. Güvenli DOM Üretimi
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| `createElement` + `textContent` ile kitap kartı | `js/app.js:919-1011` (`kitapKartiOlustur`) |
-| Yedek kapak ve kapak alanı | `js/app.js:877` (`yedekKapakOlustur`), `js/app.js:897` (`kapakAlaniOlustur`) |
-| `DocumentFragment` ile toplu ekleme | `js/app.js:1165`, `js/app.js:1224`, `js/app.js:1301`, `js/app.js:1609`, `js/app.js:2002` |
-| `replaceChildren` ile içerik yenileme | `js/app.js:1170`, `js/app.js:1229`, `js/app.js:1329`, `js/app.js:1614`, `js/app.js:2007` |
-| Modal içeriği `textContent` ile doldurma | `js/app.js:1368-1372` |
+| `createElement` + `textContent` ile kitap kartı | `js/app.js:952-1044` (`kitapKartiOlustur`) |
+| Yedek kapak ve kapak alanı | `js/app.js:910` (`yedekKapakOlustur`), `js/app.js:930` (`kapakAlaniOlustur`) |
+| `DocumentFragment` ile toplu ekleme | `js/app.js:1198`, `js/app.js:1258`, `js/app.js:1335`, `js/app.js:1673`, `js/app.js:2067` |
+| `replaceChildren` ile içerik yenileme | `js/app.js:1203`, `js/app.js:1263`, `js/app.js:1363`, `js/app.js:1678`, `js/app.js:2072` |
+| Modal içeriği `textContent` ile doldurma | `js/app.js:1413-1417` |
 
 > Projede `innerHTML`, `insertAdjacentHTML`, `eval`, `document.write` ve `var` **kullanılmamıştır**.
 
@@ -171,12 +201,13 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| Çoklu filtre (kategori + favori + okuma durumu + arama) | `js/app.js:1558-1588` (`kataloguFiltreleVeListele`) |
-| Türkçe küçük harf araması (`toLocaleLowerCase('tr-TR')`) | `js/app.js:1565`, `js/app.js:1577-1578` |
-| Türkçe sıralama (`localeCompare(..., 'tr')`) | `js/app.js:1592` |
-| Olay delegasyonu (`closest`) — benzer kitap kartları | `js/app.js:1441-1442` |
-| Olay delegasyonu (`closest`) — form hata alanı | `js/app.js:1883` |
-| Modal içi kitap geçişi ve en üste kaydırma (`scrollTop = 0`) | `js/app.js:1398-1401` |
+| Çoklu filtre (kategori + favori + okuma durumu + arama) | `js/app.js:1622-1652` (`kataloguFiltreleVeListele`) |
+| Türkçe küçük harf araması (`toLocaleLowerCase('tr-TR')`) | `js/app.js:1629`, `js/app.js:1641-1642` |
+| Türkçe sıralama (`localeCompare(..., 'tr')`) | `js/app.js:1656` |
+| Olay delegasyonu (`closest`) — benzer kitap kartları | `js/app.js:1490-1491` |
+| Olay delegasyonu (`closest`) — form hata alanı | `js/app.js:1948` |
+| Modal içi kitap geçişi ve en üste kaydırma (`scrollTop = 0`) | `js/app.js:1446-1449` |
+| Modal açıkken arka planı `inert` yapma ve kaydırmayı kilitleme | `js/app.js:1366` (`modalArkaPlaniniAyarla`), kapanışta geri alma `js/app.js:1463` |
 
 ### 7. Form Doğrulama ve XSS Güvenli Öneri Listesi
 
@@ -184,13 +215,13 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 |---|---|
 | Öneri formu (`novalidate`, HTML doğrulama nitelikleri) | `oner.html:33-75` |
 | "Öneren Kişi (Ad veya Rumuz)" alanı | `oner.html:62-64` |
-| Alan bazlı doğrulama kuralları | `js/app.js:1903-1948` (`alaniDogrula`; öneren adı kuralı `1927`) |
-| Hata mesajı ve `aria-invalid` yönetimi | `js/app.js:1882` (`alanHatasiAyarla`) |
-| `submit` olayında `preventDefault()` | `js/app.js:2046-2047` |
-| Öneriyi `localStorage`'a kaydetme | `js/app.js:2090` |
-| Öneri kartını `textContent` ile güvenli üretme | `js/app.js:1950-1983` (`oneriKartiOlustur`) |
-| Önerileri listeleme | `js/app.js:1985` (`onerileriListele`) |
-| Alıntı formu `preventDefault()` | `js/app.js:1515-1516` |
+| Alan bazlı doğrulama kuralları | `js/app.js:1968-2013` (`alaniDogrula`; öneren adı kuralı `1992`) |
+| Hata mesajı ve `aria-invalid` yönetimi | `js/app.js:1947` (`alanHatasiAyarla`) |
+| `submit` olayında `preventDefault()` | `js/app.js:2111-2112` |
+| Öneriyi `localStorage`'a kaydetme; kayıt başarısızsa formu koruyup hata gösterme | `js/app.js:2155-2162` |
+| Öneri kartını `textContent` ile güvenli üretme | `js/app.js:2015-2048` (`oneriKartiOlustur`) |
+| Önerileri listeleme | `js/app.js:2050` (`onerileriListele`) |
+| Alıntı formu `preventDefault()` | `js/app.js:1571-1572` |
 
 ### 8. Karakter Testi Sayfası (`test.html`)
 
@@ -199,27 +230,27 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | Menü bağlantısı (her sayfada) | `index.html:22`, `katalog.html:22`, `oner.html:22`, `test.html:22` (`aria-current="page"`) |
 | Semantik yapı (`main`, `section`, `header`, `article`, `footer`) | `test.html:28`, `test.html:29`, `test.html:30`, `test.html:59`, `test.html:75` |
 | Erişilebilir ilerleme çubuğu (`role="progressbar"`) | `test.html:45` |
-| Yalnızca test sayfasında çalışan izole blok | `js/app.js:2116-2457` |
-| 4 karakter (gerçek kitap `id`'lerine bağlı) ve 10 soru | `js/app.js:2119` (`TEST_KARAKTERLERI`), `js/app.js:2150` (`TEST_SORULARI`) |
-| `localStorage` kayıt/okuma (`try/catch`) | `js/app.js:2272` (`testSonucunuKaydet`), `js/app.js:2286` (`testSonucunuOku`) |
-| Canlı ilerleme (`Soru X / 10`) | `js/app.js:2318` (`testIlerlemesiniGuncelle`) |
-| Şıkları `createElement` + `DocumentFragment` + `replaceChildren` ile üretme | `js/app.js:2330-2364` (`testSorusunuGoster`) |
-| Sonuç hesaplama ve sonuç kartı (`katalog.html?kitap=ID`) | `js/app.js:2366` (`testSonucunuHesapla`), `js/app.js:2387`, `js/app.js:2400` |
-| Olay delegasyonu (`closest`) ve Geri butonu | `js/app.js:2417-2418`, `js/app.js:2440` |
-| `.test-` önekli stiller (Glassmorphism, karanlık mod, 600px) | `css/style.css:2424-2783` (`.test-kart` `2470`, karanlık mod `2627`, `2673-2688`, `@media (min-width: 600px)` `2750`) |
+| Yalnızca test sayfasında çalışan izole blok | `js/app.js:2188-2529` |
+| 4 karakter (gerçek kitap `id`'lerine bağlı) ve 10 soru | `js/app.js:2191` (`TEST_KARAKTERLERI`), `js/app.js:2222` (`TEST_SORULARI`) |
+| `localStorage` kayıt/okuma (`try/catch`) | `js/app.js:2344` (`testSonucunuKaydet`), `js/app.js:2358` (`testSonucunuOku`) |
+| Canlı ilerleme (`Soru X / 10`) | `js/app.js:2390` (`testIlerlemesiniGuncelle`) |
+| Şıkları `createElement` + `DocumentFragment` + `replaceChildren` ile üretme | `js/app.js:2402-2436` (`testSorusunuGoster`) |
+| Sonuç hesaplama ve sonuç kartı (`katalog.html?kitap=ID`) | `js/app.js:2438` (`testSonucunuHesapla`), `js/app.js:2459`, `js/app.js:2472` |
+| Olay delegasyonu (`closest`) ve Geri butonu | `js/app.js:2489-2490`, `js/app.js:2512` |
+| `.test-` önekli stiller (Glassmorphism, karanlık mod, 600px) | `css/style.css:2424-2783` (`.test-kart` `2470`, karanlık mod `2627`, `2673-2687`, `@media (min-width: 600px)` `2750`) |
 | Klavye odağı (`:focus-visible`) | `css/style.css:2567`, `css/style.css:2603` |
 
 ### 9. Topluluk Önerisini Silme (`katalog.html`)
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| Önerinin ayırt edilmesi (`toplulukOnerisi: true`) ve depolama anahtarı | `js/app.js:846`, `js/app.js:5` (`kitaprotasi_oneriler`) |
-| Kart ve modal butonunun eklenmesi (yalnızca önerilerde) | `js/app.js:1004-1007`, `js/app.js:1864-1879` |
-| İki aşamalı onay ve `aria-label` | `js/app.js:1821-1862` (`oneriSilButonuOlustur`) |
-| Öneriyi `localStorage`'dan silme (`try/catch`) | `js/app.js:1751-1766` (`oneriyiDepodanSil`) |
-| Bağlı kişisel kayıtları temizleme | `js/app.js:1768-1787` (`oneriyeBagliKayitlariTemizle`) |
-| Liste, sayı, modal ve odağın anında güncellenmesi | `js/app.js:1789-1819` (`oneriyiSil`) |
-| "Öneri silindi" bildirimi (`role="status"`) | `js/app.js:1730`, `js/app.js:1742` |
+| Önerinin ayırt edilmesi (`toplulukOnerisi: true`) ve depolama anahtarı | `js/app.js:860`, `js/app.js:5` (`kitaprotasi_oneriler`) |
+| Kart ve modal butonunun eklenmesi (yalnızca önerilerde) | `js/app.js:1037-1040`, `js/app.js:1929-1944` |
+| İki aşamalı onay ve `aria-label` | `js/app.js:1886-1927` (`oneriSilButonuOlustur`) |
+| Öneriyi `localStorage`'dan silme (`try/catch`) | `js/app.js:1816-1831` (`oneriyiDepodanSil`) |
+| Bağlı kişisel kayıtları temizleme | `js/app.js:1833-1852` (`oneriyeBagliKayitlariTemizle`) |
+| Liste, sayı, modal ve odağın anında güncellenmesi | `js/app.js:1854-1884` (`oneriyiSil`) |
+| "Öneri silindi" bildirimi (`role="status"`) | `js/app.js:1795`, `js/app.js:1807` |
 | `.oneri-sil-` önekli stiller | `css/style.css:2801-2877` |
 
 ---
@@ -246,7 +277,14 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 
 Bu projenin geliştirilme sürecinde yapay zekâ araçlarından destek alınmıştır:
 
-- **Antigravity IDE**, **Claude Code** ve **Gemini** araçları; kod geliştirme, hata ayıklama, SVG sahneleri ve arayüz tasarımı ile dokümantasyon (README) hazırlama aşamalarında yardımcı olarak kullanılmıştır.
+| Araç | Kullanıldığı dosya / özellik | Nasıl kullanıldı |
+|---|---|---|
+| **Claude Code** | `test.html`, `js/app.js` (`test` önekli işlevler), `css/style.css` (`.test-` stilleri) | Karakter testinin sorularını, puanlamasını, sonuç kartını ve stillerini yazma |
+| **Claude Code** | `js/app.js` ve `css/style.css` (`oneriSil`, `.oneri-sil-`) | İki aşamalı "Öneriyi Sil" özelliğini yazma |
+| **Claude Code** | `css/style.css`, `js/app.js`, `katalog.html`, `oner.html`, `data/kitaplar.json` | Kod denetimi ve hata düzeltme: dar tablet menüsü, modal katmanı ve odağı, veri/kayıt hata mesajları, sahne kontrastı, hatalı kapak kayıtları |
+| **Claude Code** | `README.md` | Belgeyi düzenleme ve satır numaralarını dosyalarla eşleştirme |
+| **Antigravity IDE** ve **Gemini** | Projenin genelinde kod, SVG sahneleri (`img/sahneler/`) ve arayüz | Kod geliştirme, hata ayıklama ve arayüz tasarımı aşamalarında yardım alma |
+
 - Yapay zekâ ile üretilen veya önerilen tüm kodlar tarafımdan incelenmiş, tarayıcıda test edilmiş ve güvenlik kontrollerinden geçirilmiştir (`innerHTML`/`eval` kullanılmaması, kullanıcı girdilerinin yalnızca `textContent` ile yazılması, satır içi stil/olay kodu bulunmaması, `node --check` sözdizimi kontrolü).
 - Proje yapısı, özellik kararları ve son içerik sorumluluğu proje sahibine aittir.
 

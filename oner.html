@@ -33,19 +33,19 @@
       <form id="oneri-formu" novalidate>
         <div class="form-grubu">
           <label for="kitap-adi">Kitap Adı</label>
-          <input type="text" id="kitap-adi" name="kitapAdi" required minlength="2" placeholder="Örn. Beyaz Geceler">
-          <span class="hata-metni" aria-live="polite"></span>
+          <input type="text" id="kitap-adi" name="kitapAdi" required aria-describedby="kitap-adi-hata" minlength="2" placeholder="Örn. Beyaz Geceler">
+          <span id="kitap-adi-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
           <label for="yazar-adi">Yazar Adı</label>
-          <input type="text" id="yazar-adi" name="yazarAdi" required minlength="2" placeholder="Örn. Fyodor Dostoyevski">
-          <span class="hata-metni" aria-live="polite"></span>
+          <input type="text" id="yazar-adi" name="yazarAdi" required aria-describedby="yazar-adi-hata" minlength="2" placeholder="Örn. Fyodor Dostoyevski">
+          <span id="yazar-adi-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
           <label for="oneri-kategori">Kategori</label>
-          <select id="oneri-kategori" name="kategori" required>
+          <select id="oneri-kategori" name="kategori" required aria-describedby="oneri-kategori-hata">
             <option value="">Kategori seçiniz...</option>
             <option value="Dünya Klasikleri">Dünya Klasikleri</option>
             <option value="Türk Edebiyatı">Türk Edebiyatı</option>
@@ -55,7 +55,7 @@
             <option value="Bilim &amp; Teknoloji">Bilim &amp; Teknoloji</option>
             <option value="Kişisel Gelişim">Kişisel Gelişim</option>
           </select>
-          <span class="hata-metni" aria-live="polite"></span>
+          <span id="oneri-kategori-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
@@ -66,8 +66,8 @@
 
         <div class="form-grubu">
           <label for="oneri-notu">Öneri Notu</label>
-          <textarea id="oneri-notu" name="not" rows="4" required minlength="10" maxlength="300" placeholder="Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)..."></textarea>
-          <span class="hata-metni" aria-live="polite"></span>
+          <textarea id="oneri-notu" name="not" rows="4" required aria-describedby="oneri-notu-hata" minlength="10" maxlength="300" placeholder="Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)..."></textarea>
+          <span id="oneri-notu-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <button type="submit" class="btn btn-birincil">Öneriyi Gönder</button>

@@ -52,7 +52,7 @@ const YEDEK_KITAPLAR = [
     yil: 1862,
     sayfa: 1463,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/12721865-M.jpg',
+    kapak: '',
     ozet: 'Bir somun ekmek çaldığı için yıllarca kürek mahkûmu edilen Jean Valjean, tahliyesinin ardından gördüğü beklenmedik bir iyilikle hayatını baştan kurmaya karar verir. On dokuzuncu yüzyıl Fransa\'sının toplumsal adaletsizlikleri, yoksulluğu ve devrim sancıları arasında farklı sınıflardan karakterlerin kaderleri kesişir. Roman, katı yasa anlayışı ile insan vicdanı arasındaki çatışmayı destansı bir solukla ele alır.'
   },
   {
@@ -85,7 +85,7 @@ const YEDEK_KITAPLAR = [
     yil: 1955,
     sayfa: 436,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/4456601-M.jpg',
+    kapak: '',
     ozet: 'Çukurova\'nın bereketli topraklarında Abdi Ağa\'nın zulmüne boyun eğmeyen genç Memed, sevdiği kızı ve köylülerini korumak için Toros dağlarına çıkar. Adalet arayışı zamanla tüm yörede yankı uyandıran bir başkaldırıya dönüşürken, doğanın görkemi anlatıya ayrı bir canlılık katar. Yaşar Kemal, Anadolu insanının direncini ve onur mücadelesini şiirsel bir halk diliyle ölümsüzleştirir.'
   },
   {
@@ -316,7 +316,7 @@ const YEDEK_KITAPLAR = [
     yil: 1972,
     sayfa: 724,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/8730101-M.jpg',
+    kapak: '',
     ozet: 'Yakın arkadaşı Selim Işık\'ın intiharının ardındaki izleri süren mühendis Turgut Özben, toplumun yerleşik kalıplarıyla uyuşamayan bireylerin iç dünyasına doğru derin bir yolculuğa çıkar. Bilinç akışı, parodi ve iç seslerle örülen çok katmanlı yapı, Türk romanında biçimsel sınırları kökten genişletir. Atay, aydın bunalımını ve yabancılaşmayı ince bir ironi ve sarsıcı bir duyarlılıkla işler.'
   },
   {
@@ -327,7 +327,7 @@ const YEDEK_KITAPLAR = [
     yil: 1922,
     sayfa: 406,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/12958080-M.jpg',
+    kapak: '',
     ozet: 'İstanbul\'daki nişanlısının ihanetini öğrenen genç ve idealist öğretmen Feride, hayatını yeniden kurmak için Anadolu\'nun farklı kasaba ve köylerine atanmayı seçer. Görev yaptığı her yerde karşılaştığı zorluklara, önyargılara ve yoksulluğa karşı yılmadan mücadele eder. Günlük biçiminde ilerleyen roman, Cumhuriyet öncesi Anadolu toplumunu sıcak ve içten bir gözlemle yansıtır.'
   },
   {
@@ -426,7 +426,7 @@ const YEDEK_KITAPLAR = [
     yil: 1973,
     sayfa: 272,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/5443930-M.jpg',
+    kapak: '',
     ozet: 'Dünyaca ünlü tarihçi Halil İnalcık, Osmanlı Devleti\'nin 1300–1600 yılları arasındaki yükselişini idari kurumlar, ekonomi, hukuk sistemi ve toplumsal düzen ekseninde inceler. Tımar yapısından lonca örgütlenmesine, merkez yönetiminden kültür yaşamına kadar imparatorluğun işleyiş ilkelerini arşiv belgelerine dayanarak açıklar. Tarih meraklıları ve araştırmacılar için temel başvuru niteliğinde berrak bir sentez sunar.'
   },
   {
@@ -459,7 +459,7 @@ const YEDEK_KITAPLAR = [
     yil: 180,
     sayfa: 184,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/13202688-M.jpg',
+    kapak: '',
     ozet: 'Roma İmparatoru Marcus Aurelius\'un sefer çadırlarında yalnızca kendi ruhunu disipline etmek için tuttuğu notlar, Stoacı felsefenin en içten metinlerinden birini oluşturur. Kontrol edebildiğimiz düşünceler ile dış dünyanın geçiciliği arasındaki ayrımı hatırlatarak dinginlik ve erdem öğütler. Aradan geçen yüzyıllara rağmen stres, görev bilinci ve iç huzur üzerine zamansız bir rehberliğini korur.'
   },
   {
@@ -576,6 +576,7 @@ const YEDEK_KITAPLAR = [
 
 const durum = {
   tumKitaplar: [],
+  yedekVeriKullaniliyor: false,
   favoriler: [],
   okumaDurumlari: {},
   kisiselPuanlar: {},
@@ -605,8 +606,10 @@ function depodanOku(anahtar, varsayilanDeger) {
 function depoyaYaz(anahtar, deger) {
   try {
     localStorage.setItem(anahtar, JSON.stringify(deger));
+    return true;
   } catch (hata) {
-    // Depolama alanı dolu veya erişilemez ise sessizce geç
+    // Depolama alanı dolu veya erişilemez: sonucu çağıran işlev değerlendirir
+    return false;
   }
 }
 
@@ -757,13 +760,24 @@ function kisiselNotKaydet(kitapId, yeniNot) {
   const anahtar = String(kitapId);
   const mevcut = kisiselPuanGetir(kitapId);
   const temizNot = yeniNot.trim();
+  const oncekiKayit = durum.kisiselPuanlar[anahtar];
 
   if (mevcut.puan === 0 && temizNot === '') {
     delete durum.kisiselPuanlar[anahtar];
   } else {
     durum.kisiselPuanlar[anahtar] = { puan: mevcut.puan, not: temizNot };
   }
-  depoyaYaz(PUAN_ANAHTARI, durum.kisiselPuanlar);
+  if (depoyaYaz(PUAN_ANAHTARI, durum.kisiselPuanlar)) {
+    return true;
+  }
+
+  // Yazma başarısız: bellekteki kayıt depodaki son haline döndürülür.
+  if (oncekiKayit) {
+    durum.kisiselPuanlar[anahtar] = oncekiKayit;
+  } else {
+    delete durum.kisiselPuanlar[anahtar];
+  }
+  return false;
 }
 
 function durumRozetSinifiGetir(okumaDurumu) {
@@ -862,16 +876,35 @@ async function kitaplariGetir() {
     }
 
     veriler = jsonVeri;
+    durum.yedekVeriKullaniliyor = false;
   } catch (hata) {
     console.info(
       'data/kitaplar.json fetch ile yüklenemedi (ör. file:// protokolü); yerleşik YEDEK_KITAPLAR verisi kullanılıyor.',
       hata
     );
     veriler = YEDEK_KITAPLAR.map((kitap) => ({ ...kitap }));
+    durum.yedekVeriKullaniliyor = true;
   }
 
   const toplulukOnerileri = onerileriOku().map(oneriKatalogNesnesineDonustur);
   return [...veriler, ...toplulukOnerileri];
+}
+
+function yedekVeriUyarisiniGuncelle(durumEl) {
+  const eskiUyari = document.getElementById('yedek-veri-uyarisi');
+  if (eskiUyari) {
+    eskiUyari.remove();
+  }
+  if (!durum.yedekVeriKullaniliyor || !durumEl) {
+    return;
+  }
+
+  const uyari = document.createElement('p');
+  uyari.id = 'yedek-veri-uyarisi';
+  uyari.className = 'yedek-veri-uyarisi';
+  uyari.setAttribute('role', 'alert');
+  uyari.textContent = 'Canlı veri yüklenemedi; yedek kitap listesi gösteriliyor.';
+  durumEl.before(uyari);
 }
 
 function yedekKapakOlustur(kitap) {
@@ -1214,6 +1247,7 @@ async function anaSayfayiBaslat() {
 
   try {
     durum.tumKitaplar = await kitaplariGetir();
+    yedekVeriUyarisiniGuncelle(durumEl);
     favoriSayaclariniGuncelle();
     rutinIstatistikleriniGuncelle();
 
@@ -1329,6 +1363,17 @@ function benzerKitaplariCiz(kitap) {
   listeEl.replaceChildren(parca);
 }
 
+function modalArkaPlaniniAyarla(kilitli) {
+  const kaydirmaPayi = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.setProperty('--kaydirma-payi', kilitli ? `${kaydirmaPayi}px` : '0px');
+  document.body.classList.toggle('modal-acik', kilitli);
+
+  // inert: Tab / Shift+Tab ve ekran okuyucu arka plandaki öğelere geçemez.
+  document.querySelectorAll('body > header, body > main, body > footer').forEach((bolum) => {
+    bolum.inert = kilitli;
+  });
+}
+
 function modalAc(kitap) {
   const modal = document.getElementById('detay-modal');
   const kapakAlani = document.getElementById('modal-kapak-alani');
@@ -1394,6 +1439,9 @@ function modalAc(kitap) {
   modalOneriSilAlaniniGuncelle(modal, kitap);
 
   modal.classList.remove('gizli');
+  if (ilkAcilis) {
+    modalArkaPlaniniAyarla(true);
+  }
 
   const modalIcerik = modal.querySelector('.modal-icerik');
   if (modalIcerik) {
@@ -1412,6 +1460,7 @@ function modalKapat() {
   }
 
   modal.classList.add('gizli');
+  modalArkaPlaniniAyarla(false);
   durum.aktifModalKitap = null;
   if (durum.sonOdaklanan && typeof durum.sonOdaklanan.focus === 'function') {
     durum.sonOdaklanan.focus();
@@ -1502,7 +1551,14 @@ function modaliBaslat() {
       if (!durum.aktifModalKitap) {
         return;
       }
-      kisiselNotKaydet(durum.aktifModalKitap.id, notGirdisi.value);
+      if (!kisiselNotKaydet(durum.aktifModalKitap.id, notGirdisi.value)) {
+        modalBildirimGoster(
+          notBildirim,
+          'Not kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+          true
+        );
+        return;
+      }
       const temiz = notGirdisi.value.trim();
       modalBildirimGoster(
         notBildirim,
@@ -1539,8 +1595,16 @@ function modaliBaslat() {
         tarih: new Date().toLocaleDateString('tr-TR')
       };
 
-      durum.alintilar.unshift(yeniAlinti);
-      depoyaYaz(ALINTI_ANAHTARI, durum.alintilar);
+      const guncelAlintilar = [yeniAlinti, ...durum.alintilar];
+      if (!depoyaYaz(ALINTI_ANAHTARI, guncelAlintilar)) {
+        modalBildirimGoster(
+          alintiBildirim,
+          'Alıntı kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+          true
+        );
+        return;
+      }
+      durum.alintilar = guncelAlintilar;
 
       alintiMetni.value = '';
       if (alintiSayfa) {
@@ -1704,6 +1768,7 @@ async function katalogSayfasiniBaslat() {
 
   try {
     durum.tumKitaplar = await kitaplariGetir();
+    yedekVeriUyarisiniGuncelle(durumEl);
     kataloguFiltreleVeListele();
 
     const seciliId = Number(urlParametreleri.get('kitap'));
@@ -2087,7 +2152,14 @@ function oneriSayfasiniBaslat() {
 
     const mevcutOneriler = onerileriOku();
     mevcutOneriler.unshift(yeniOneri);
-    depoyaYaz(ONERI_ANAHTARI, mevcutOneriler);
+    if (!depoyaYaz(ONERI_ANAHTARI, mevcutOneriler)) {
+      if (bildirimAlani) {
+        bildirimAlani.className = 'hatali';
+        bildirimAlani.textContent =
+          'Öneri kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.';
+      }
+      return;
+    }
 
     form.reset();
     formAlanlari.forEach((alan) => alanHatasiAyarla(alan, ''));
