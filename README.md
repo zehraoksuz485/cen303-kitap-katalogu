@@ -34,7 +34,9 @@ KitapRotası; 7 kategoride 50 kitaptan oluşan bir kataloğu keşfetmeyi, kişis
 - **Alıntı Defteri:** Detay penceresinden sayfa numarasıyla birlikte alıntı kaydedilir; ana sayfada listelenir, panoya kopyalanabilir veya silinebilir.
 - **Canlı yıllık okuma hedefi:** Ana sayfada artırılıp azaltılabilen hedef, "Okudum" sayısına göre anlık ilerleme çubuğu ve yüzde gösterir; favori tür otomatik hesaplanır.
 - **İsimle kitap öneri formu:** Öneriler doğrulandıktan sonra kaydedilir, topluluk listesinde ve katalogda "Öneri" etiketiyle görünür.
+- **İki aşamalı "Öneriyi Sil":** Yalnızca topluluk önerisi olan kitapların katalog kartında ve detay penceresinde görünür; ilk tıklamada "Emin misin?" sorulur, 3,5 saniye içinde ikinci kez tıklanırsa öneri ve ona bağlı favori, okuma durumu, puan, not ve alıntı kayıtları silinir. Orijinal 50 kitap silinemez.
 - **Modal içi benzer kitap önerileri:** Detay penceresinin altındaki "Bunu Okuduysan Bunları da Sevebilirsin" bölümü aynı kategorideki en yüksek puanlı kitapları önerir; tıklanınca pencere kapanmadan yeni kitaba geçilir ve içerik en üste kaydırılır.
+- **"Hangi Kitap Karakterisin?" testi (`test.html`):** 10 soruluk, 4 şıklı kişilik testi; canlı ilerleme çubuğu (`Soru X / 10`), Geri butonu ve katalogdaki gerçek kitaplara bağlı 4 karakter sonucu (Gandalf → #9, Edmond Dantès → #25, Feride → #28, Paul Atreides → #7). Sonuç kartından kitap katalogda açılır, sonuç panoya kopyalanır veya test yeniden çözülür; son sonuç `localStorage`'da saklanır.
 - **Arama, filtreleme ve sıralama:** Başlık/yazar araması, kategori, okuma durumu ve favori filtreleri birlikte çalışır; başlığa (Türkçe alfabetik), puana veya yıla göre sıralanabilir.
 - **Favoriler:** Kitaplar favorilere eklenir, sayaç ana sayfada güncellenir.
 - **Kalıcı karanlık mod:** Tema tercihi `localStorage` ile hatırlanır.
@@ -78,6 +80,7 @@ cen303-kitap-katalogu/
 ├── index.html              # Ana sayfa: vitrin, haftanın seçkisi, okuma rutini, hedef, alıntı defteri
 ├── katalog.html            # Katalog: arama, filtreler, sıralama, detay modalı, benzer kitaplar
 ├── oner.html               # Kitap öner formu ve topluluk önerileri
+├── test.html               # "Hangi Kitap Karakterisin?" 10 soruluk kişilik testi
 ├── README.md
 ├── css/
 │   └── style.css           # Tek harici stil dosyası (mobile-first, karanlık mod, kategori temaları)
@@ -109,12 +112,12 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | `<meta name="viewport">` | `index.html:5`, `katalog.html:5`, `oner.html:5` |
 | `<script src="js/app.js" defer>` | `index.html:11`, `katalog.html:11`, `oner.html:11` |
 | `<header>` | `index.html:14`, `katalog.html:14`, `oner.html:14` |
-| `<nav>` | `index.html:15` (ana menü), `index.html:39` (kategori kısayolları), `katalog.html:15`, `oner.html:15` |
-| `<main>` | `index.html:27`, `katalog.html:27`, `oner.html:27` |
-| `<section>` | `index.html:28`, `index.html:64`, `index.html:166`, `katalog.html:33`, `katalog.html:136`, `oner.html:28`, `oner.html:77` |
-| `<article>` | `index.html:103`, `index.html:113`, `index.html:123`; JS ile üretilen kartlar: `js/app.js:920`, `js/app.js:1106`, `js/app.js:1790` |
-| `<footer>` | `index.html:176`, `katalog.html:144`, `oner.html:84` |
-| Erişilebilir modal (`role="dialog"`, `aria-modal`) | `katalog.html:78` |
+| `<nav>` | `index.html:15` (ana menü), `index.html:40` (kategori kısayolları), `katalog.html:15`, `oner.html:15` |
+| `<main>` | `index.html:28`, `katalog.html:28`, `oner.html:28` |
+| `<section>` | `index.html:29`, `index.html:65`, `index.html:167`, `katalog.html:34`, `katalog.html:137`, `oner.html:29`, `oner.html:78` |
+| `<article>` | `index.html:104`, `index.html:114`, `index.html:124`; JS ile üretilen kartlar: `js/app.js:920`, `js/app.js:1110`, `js/app.js:1951` |
+| `<footer>` | `index.html:177`, `katalog.html:145`, `oner.html:85` |
+| Erişilebilir modal (`role="dialog"`, `aria-modal`) | `katalog.html:79` |
 
 ### 2. Tek Harici CSS (`css/style.css`)
 
@@ -127,6 +130,7 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | Grid (kitap/öneri ızgarası, modal) | `css/style.css:606-611` (`.kitap-izgarasi`), `css/style.css:993-1010` (`.modal-icerik`), `css/style.css:1234` (`.benzer-kitaplar-izgara`) |
 | `@media (min-width: 600px)` | `css/style.css:2025` |
 | `@media (min-width: 1024px)` | `css/style.css:2107` |
+| `@media (min-width: 600px) and (max-width: 719px)` (dar tablette 4 bağlantılı menüyü tek satırda tutar) | `css/style.css:2786-2799` |
 | Yedek tipografik kapak (`.kapak-yedek`) | `css/style.css:655-693` |
 | Kategori SVG sahneleri (`body[data-kategori-tema]`) | `css/style.css:2135-2402` |
 
@@ -137,7 +141,7 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | `localStorage` okuma/yazma yardımcıları | `js/app.js:593` (`depodanOku`), `js/app.js:605` (`depoyaYaz`), `js/app.js:615`, `js/app.js:623` |
 | Kalıcı karanlık mod (`classList.toggle` + `localStorage`) | `js/app.js:629-653` (`temayiBaslat`, toggle `634` ve `644`) |
 | Mobil menü (`addEventListener` + `classList.toggle('acik')`) | `js/app.js:655-667` (`mobilMenuyuBaslat`, olay `663`, toggle `664`) |
-| Sayfa başlatma (`DOMContentLoaded`) | `js/app.js:1944` |
+| Sayfa başlatma (`DOMContentLoaded`) | `js/app.js:2105` |
 
 ### 4. Asenkron Veri Çekme ve `file://` Yedek Veri
 
@@ -149,17 +153,17 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 | `await yanit.json()` ve dizi doğrulaması | `js/app.js:859-862` |
 | `catch` → `YEDEK_KITAPLAR` yedeğine geçiş | `js/app.js:865-870` |
 | `YEDEK_KITAPLAR` dizisi (50 kitap) | `js/app.js:24` |
-| Sayfa düzeyinde `try/catch` ile hata mesajı | `js/app.js:1211-1230` (ana sayfa), `js/app.js:1700-1711` (katalog) |
+| Sayfa düzeyinde `try/catch` ile hata mesajı | `js/app.js:1215-1234` (ana sayfa), `js/app.js:1705-1716` (katalog) |
 
 ### 5. Güvenli DOM Üretimi
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| `createElement` + `textContent` ile kitap kartı | `js/app.js:919-1007` (`kitapKartiOlustur`) |
+| `createElement` + `textContent` ile kitap kartı | `js/app.js:919-1011` (`kitapKartiOlustur`) |
 | Yedek kapak ve kapak alanı | `js/app.js:877` (`yedekKapakOlustur`), `js/app.js:897` (`kapakAlaniOlustur`) |
-| `DocumentFragment` ile toplu ekleme | `js/app.js:1161`, `js/app.js:1220`, `js/app.js:1297`, `js/app.js:1604`, `js/app.js:1841` |
-| `replaceChildren` ile içerik yenileme | `js/app.js:1166`, `js/app.js:1225`, `js/app.js:1325`, `js/app.js:1609`, `js/app.js:1846` |
-| Modal içeriği `textContent` ile doldurma | `js/app.js:1364-1368` |
+| `DocumentFragment` ile toplu ekleme | `js/app.js:1165`, `js/app.js:1224`, `js/app.js:1301`, `js/app.js:1609`, `js/app.js:2002` |
+| `replaceChildren` ile içerik yenileme | `js/app.js:1170`, `js/app.js:1229`, `js/app.js:1329`, `js/app.js:1614`, `js/app.js:2007` |
+| Modal içeriği `textContent` ile doldurma | `js/app.js:1368-1372` |
 
 > Projede `innerHTML`, `insertAdjacentHTML`, `eval`, `document.write` ve `var` **kullanılmamıştır**.
 
@@ -167,26 +171,56 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| Çoklu filtre (kategori + favori + okuma durumu + arama) | `js/app.js:1553-1583` (`kataloguFiltreleVeListele`) |
-| Türkçe küçük harf araması (`toLocaleLowerCase('tr-TR')`) | `js/app.js:1560`, `js/app.js:1572-1573` |
-| Türkçe sıralama (`localeCompare(..., 'tr')`) | `js/app.js:1587` |
-| Olay delegasyonu (`closest`) — benzer kitap kartları | `js/app.js:1436-1437` |
-| Olay delegasyonu (`closest`) — form hata alanı | `js/app.js:1722` |
-| Modal içi kitap geçişi ve en üste kaydırma (`scrollTop = 0`) | `js/app.js:1393-1396` |
+| Çoklu filtre (kategori + favori + okuma durumu + arama) | `js/app.js:1558-1588` (`kataloguFiltreleVeListele`) |
+| Türkçe küçük harf araması (`toLocaleLowerCase('tr-TR')`) | `js/app.js:1565`, `js/app.js:1577-1578` |
+| Türkçe sıralama (`localeCompare(..., 'tr')`) | `js/app.js:1592` |
+| Olay delegasyonu (`closest`) — benzer kitap kartları | `js/app.js:1441-1442` |
+| Olay delegasyonu (`closest`) — form hata alanı | `js/app.js:1883` |
+| Modal içi kitap geçişi ve en üste kaydırma (`scrollTop = 0`) | `js/app.js:1398-1401` |
 
 ### 7. Form Doğrulama ve XSS Güvenli Öneri Listesi
 
 | Gereksinim | Dosya : Satır |
 |---|---|
-| Öneri formu (`novalidate`, HTML doğrulama nitelikleri) | `oner.html:32-74` |
-| "Öneren Kişi (Ad veya Rumuz)" alanı | `oner.html:61-63` |
-| Alan bazlı doğrulama kuralları | `js/app.js:1742-1787` (`alaniDogrula`; öneren adı kuralı `1766`) |
-| Hata mesajı ve `aria-invalid` yönetimi | `js/app.js:1721` (`alanHatasiAyarla`) |
-| `submit` olayında `preventDefault()` | `js/app.js:1885-1886` |
-| Öneriyi `localStorage`'a kaydetme | `js/app.js:1929` |
-| Öneri kartını `textContent` ile güvenli üretme | `js/app.js:1789-1822` (`oneriKartiOlustur`) |
-| Önerileri listeleme | `js/app.js:1824` (`onerileriListele`) |
-| Alıntı formu `preventDefault()` | `js/app.js:1510-1511` |
+| Öneri formu (`novalidate`, HTML doğrulama nitelikleri) | `oner.html:33-75` |
+| "Öneren Kişi (Ad veya Rumuz)" alanı | `oner.html:62-64` |
+| Alan bazlı doğrulama kuralları | `js/app.js:1903-1948` (`alaniDogrula`; öneren adı kuralı `1927`) |
+| Hata mesajı ve `aria-invalid` yönetimi | `js/app.js:1882` (`alanHatasiAyarla`) |
+| `submit` olayında `preventDefault()` | `js/app.js:2046-2047` |
+| Öneriyi `localStorage`'a kaydetme | `js/app.js:2090` |
+| Öneri kartını `textContent` ile güvenli üretme | `js/app.js:1950-1983` (`oneriKartiOlustur`) |
+| Önerileri listeleme | `js/app.js:1985` (`onerileriListele`) |
+| Alıntı formu `preventDefault()` | `js/app.js:1515-1516` |
+
+### 8. Karakter Testi Sayfası (`test.html`)
+
+| Gereksinim | Dosya : Satır |
+|---|---|
+| Menü bağlantısı (her sayfada) | `index.html:22`, `katalog.html:22`, `oner.html:22`, `test.html:22` (`aria-current="page"`) |
+| Semantik yapı (`main`, `section`, `header`, `article`, `footer`) | `test.html:28`, `test.html:29`, `test.html:30`, `test.html:59`, `test.html:75` |
+| Erişilebilir ilerleme çubuğu (`role="progressbar"`) | `test.html:45` |
+| Yalnızca test sayfasında çalışan izole blok | `js/app.js:2116-2457` |
+| 4 karakter (gerçek kitap `id`'lerine bağlı) ve 10 soru | `js/app.js:2119` (`TEST_KARAKTERLERI`), `js/app.js:2150` (`TEST_SORULARI`) |
+| `localStorage` kayıt/okuma (`try/catch`) | `js/app.js:2272` (`testSonucunuKaydet`), `js/app.js:2286` (`testSonucunuOku`) |
+| Canlı ilerleme (`Soru X / 10`) | `js/app.js:2318` (`testIlerlemesiniGuncelle`) |
+| Şıkları `createElement` + `DocumentFragment` + `replaceChildren` ile üretme | `js/app.js:2330-2364` (`testSorusunuGoster`) |
+| Sonuç hesaplama ve sonuç kartı (`katalog.html?kitap=ID`) | `js/app.js:2366` (`testSonucunuHesapla`), `js/app.js:2387`, `js/app.js:2400` |
+| Olay delegasyonu (`closest`) ve Geri butonu | `js/app.js:2417-2418`, `js/app.js:2440` |
+| `.test-` önekli stiller (Glassmorphism, karanlık mod, 600px) | `css/style.css:2424-2783` (`.test-kart` `2470`, karanlık mod `2627`, `2673-2688`, `@media (min-width: 600px)` `2750`) |
+| Klavye odağı (`:focus-visible`) | `css/style.css:2567`, `css/style.css:2603` |
+
+### 9. Topluluk Önerisini Silme (`katalog.html`)
+
+| Gereksinim | Dosya : Satır |
+|---|---|
+| Önerinin ayırt edilmesi (`toplulukOnerisi: true`) ve depolama anahtarı | `js/app.js:846`, `js/app.js:5` (`kitaprotasi_oneriler`) |
+| Kart ve modal butonunun eklenmesi (yalnızca önerilerde) | `js/app.js:1004-1007`, `js/app.js:1864-1879` |
+| İki aşamalı onay ve `aria-label` | `js/app.js:1821-1862` (`oneriSilButonuOlustur`) |
+| Öneriyi `localStorage`'dan silme (`try/catch`) | `js/app.js:1751-1766` (`oneriyiDepodanSil`) |
+| Bağlı kişisel kayıtları temizleme | `js/app.js:1768-1787` (`oneriyeBagliKayitlariTemizle`) |
+| Liste, sayı, modal ve odağın anında güncellenmesi | `js/app.js:1789-1819` (`oneriyiSil`) |
+| "Öneri silindi" bildirimi (`role="status"`) | `js/app.js:1730`, `js/app.js:1742` |
+| `.oneri-sil-` önekli stiller | `css/style.css:2801-2877` |
 
 ---
 
@@ -196,15 +230,15 @@ Aşağıdaki satır numaraları depodaki güncel dosyalardan alınmıştır.
 
 ### Masaüstü
 
-| Ana Sayfa | Katalog | Kitap Öner |
-|---|---|---|
-| _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ |
+| Ana Sayfa | Katalog | Kitap Öner | Karakter Testi |
+|---|---|---|---|
+| _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ |
 
 ### Mobil
 
-| Ana Sayfa | Katalog | Kitap Öner |
-|---|---|---|
-| _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ |
+| Ana Sayfa | Katalog | Kitap Öner | Karakter Testi |
+|---|---|---|---|
+| _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ | _(görsel eklenecek)_ |
 
 ---
 

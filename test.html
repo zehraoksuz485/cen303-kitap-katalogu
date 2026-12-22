@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitapRotası | Karakter Testi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="ust-bilgi">
+    <nav class="navigasyon" aria-label="Ana menü">
+      <a href="index.html" class="logo">KitapRotası</a>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <ul id="ana-menu">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="katalog.html">Katalog</a></li>
+        <li><a href="oner.html">Kitap Öner</a></li>
+        <li><a href="test.html" class="aktif" aria-current="page">Karakter Testi</a></li>
+      </ul>
+      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="karakter-testi" class="test-alani" aria-labelledby="test-baslik">
+      <header class="test-ust">
+        <span class="test-etiket">10 Soruluk Kişilik Testi</span>
+        <h1 id="test-baslik">Hangi Kitap Karakterisin?</h1>
+        <p class="test-aciklama">Okuma alışkanlıklarından hayallerine kadar 10 eğlenceli soruyu yanıtla, sana en çok benzeyen kitap karakterini keşfet.</p>
+      </header>
+
+      <section id="test-giris" class="test-kart test-giris" aria-label="Teste başlangıç">
+        <p class="test-giris-metni">Her soruda sana en yakın gelen şıkkı seç. Doğru ya da yanlış cevap yok; istediğin zaman geri dönüp cevabını değiştirebilirsin.</p>
+        <p id="test-son-sonuc" class="test-son-sonuc gizli" role="status"></p>
+        <button type="button" id="test-basla-btn" class="btn btn-birincil test-basla-btn">Teste Başla</button>
+      </section>
+
+      <section id="test-soru-alani" class="test-kart test-soru-alani gizli" aria-label="Test soruları">
+        <div class="test-ilerleme">
+          <p id="test-ilerleme-metni" class="test-ilerleme-metni" aria-live="polite">Soru 1 / 10</p>
+          <div id="test-ilerleme-cubugu" class="test-ilerleme-cubugu" role="progressbar" aria-label="Test ilerlemesi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <span id="test-ilerleme-dolgu" class="test-ilerleme-dolgu"></span>
+          </div>
+        </div>
+
+        <h2 id="test-soru-metni" class="test-soru-metni" tabindex="-1"></h2>
+        <div id="test-secenekler" class="test-secenekler" role="group" aria-labelledby="test-soru-metni"></div>
+
+        <div class="test-gezinme">
+          <button type="button" id="test-geri-btn" class="btn btn-cam test-geri-btn" aria-label="Önceki soruya dön">← Geri</button>
+        </div>
+      </section>
+
+      <section id="test-sonuc-alani" class="test-sonuc-alani gizli" aria-label="Test sonucu" aria-live="polite">
+        <article id="test-sonuc-karti" class="test-kart test-sonuc-karti">
+          <span class="test-etiket">Senin karakterin</span>
+          <h2 id="test-sonuc-ad" class="test-sonuc-ad" tabindex="-1"></h2>
+          <p id="test-sonuc-unvan" class="test-sonuc-unvan"></p>
+          <p id="test-sonuc-aciklama" class="test-sonuc-aciklama"></p>
+          <p id="test-sonuc-kitap" class="test-sonuc-kitap"></p>
+          <div class="test-sonuc-eylemler">
+            <a id="test-katalog-link" class="btn btn-birincil test-sonuc-btn" href="katalog.html">Kitabı Katalogda İncele</a>
+            <button type="button" id="test-kopyala-btn" class="btn btn-cam test-sonuc-btn">Sonucu Kopyala</button>
+            <button type="button" id="test-tekrar-btn" class="btn btn-cam test-sonuc-btn">Testi Tekrar Çöz</button>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+  </footer>
+</body>
+</html>

@@ -1001,6 +1001,10 @@ function kitapKartiOlustur(kitap) {
   favoriBtn.addEventListener('click', () => favoriDegistir(kitap.id));
 
   eylemler.append(detayBtn, favoriBtn);
+  if (kitap.toplulukOnerisi && document.getElementById('kitap-listesi')) {
+    eylemler.classList.add('oneri-sil-eylemler');
+    eylemler.appendChild(oneriSilButonuOlustur(kitap));
+  }
   kart.append(kapakSarici, govde, eylemler);
 
   return kart;
@@ -1387,6 +1391,7 @@ function modalAc(kitap) {
   modalBildirimGoster(alintiBildirim, '');
 
   benzerKitaplariCiz(kitap);
+  modalOneriSilAlaniniGuncelle(modal, kitap);
 
   modal.classList.remove('gizli');
 
@@ -1717,6 +1722,162 @@ async function katalogSayfasiniBaslat() {
   }
 }
 
+/* Topluluk Önerisini Silme (yalnızca katalog.html, iki aşamalı onay) */
+const ONERI_SIL_ONAY_SURESI = 3500;
+const ONERI_SIL_CIFT_TIK_KORUMASI = 400;
+let oneriSilBildirimZamanlayici = null;
+
+function oneriSilBildirimAlaniGetir() {
+  let alan = document.getElementById('oneri-sil-bildirim');
+  if (!alan) {
+    alan = document.createElement('p');
+    alan.id = 'oneri-sil-bildirim';
+    alan.className = 'oneri-sil-bildirim';
+    alan.setAttribute('role', 'status');
+    document.body.appendChild(alan);
+  }
+  return alan;
+}
+
+function oneriSilBildirimiGoster(metin, hataMi = false) {
+  const alan = oneriSilBildirimAlaniGetir();
+  window.clearTimeout(oneriSilBildirimZamanlayici);
+  modalBildirimGoster(alan, metin, hataMi);
+  oneriSilBildirimZamanlayici = window.setTimeout(() => {
+    modalBildirimGoster(alan, '');
+  }, 4000);
+}
+
+function oneriyiDepodanSil(kitapId) {
+  try {
+    // Kimliği olmayan eski kayıtlar katalogdaki geçici kimlikleriyle eşleştirilir ve sabitlenir.
+    const oneriler = onerileriOku().map((oneri, indeks) => ({
+      ...oneri,
+      id: oneriKatalogNesnesineDonustur(oneri, indeks).id
+    }));
+    const kalanlar = oneriler.filter((oneri) => oneri.id !== kitapId);
+    if (kalanlar.length !== oneriler.length) {
+      localStorage.setItem(ONERI_ANAHTARI, JSON.stringify(kalanlar));
+    }
+    return true;
+  } catch (hata) {
+    return false;
+  }
+}
+
+function oneriyeBagliKayitlariTemizle(kitapId) {
+  const anahtar = String(kitapId);
+
+  if (favoriMi(kitapId)) {
+    durum.favoriler = durum.favoriler.filter((id) => id !== kitapId);
+    depoyaYaz(FAVORI_ANAHTARI, durum.favoriler);
+  }
+  if (anahtar in durum.okumaDurumlari) {
+    delete durum.okumaDurumlari[anahtar];
+    depoyaYaz(DURUM_ANAHTARI, durum.okumaDurumlari);
+  }
+  if (anahtar in durum.kisiselPuanlar) {
+    delete durum.kisiselPuanlar[anahtar];
+    depoyaYaz(PUAN_ANAHTARI, durum.kisiselPuanlar);
+  }
+  if (durum.alintilar.some((kayit) => Number(kayit.kitapId) === kitapId)) {
+    durum.alintilar = durum.alintilar.filter((kayit) => Number(kayit.kitapId) !== kitapId);
+    depoyaYaz(ALINTI_ANAHTARI, durum.alintilar);
+  }
+}
+
+function oneriyiSil(kitap) {
+  if (!kitap.toplulukOnerisi) {
+    return;
+  }
+  if (!oneriyiDepodanSil(kitap.id)) {
+    oneriSilBildirimiGoster('Öneri silinemedi. Tarayıcı depolamasına erişilemiyor.', true);
+    return;
+  }
+
+  oneriyeBagliKayitlariTemizle(kitap.id);
+  durum.tumKitaplar = durum.tumKitaplar.filter((aday) => aday !== kitap);
+
+  const kartSirasi = Array.from(
+    document.querySelectorAll('#kitap-listesi .favori-btn')
+  ).findIndex((btn) => btn.getAttribute('data-kitap-id') === String(kitap.id));
+
+  modalKapat();
+  kataloguFiltreleVeListele();
+  favoriSayaclariniGuncelle();
+
+  // Silinen kart kaybolduğu için klavye odağı en yakın karta taşınır.
+  const detayButonlari = document.querySelectorAll('#kitap-listesi .detay-btn');
+  const odakHedefi =
+    detayButonlari[Math.min(Math.max(kartSirasi, 0), detayButonlari.length - 1)] ||
+    document.getElementById('arama-kutusu');
+  if (odakHedefi) {
+    odakHedefi.focus();
+  }
+
+  oneriSilBildirimiGoster('Öneri silindi');
+}
+
+function oneriSilButonuOlustur(kitap) {
+  const buton = document.createElement('button');
+  buton.type = 'button';
+  buton.className = 'oneri-sil-btn';
+
+  let onayZamanlayici = null;
+  let onayZamani = 0;
+
+  const onayDurumunuAyarla = (onayBekliyor) => {
+    buton.classList.toggle('oneri-sil-onay', onayBekliyor);
+    buton.textContent = onayBekliyor ? 'Emin misin?' : 'Öneriyi Sil';
+    buton.setAttribute(
+      'aria-label',
+      onayBekliyor
+        ? `Emin misin? ${kitap.baslik} önerisini silmek için tekrar bas`
+        : `${kitap.baslik} önerisini sil`
+    );
+  };
+
+  buton.addEventListener('click', (olay) => {
+    if (!buton.classList.contains('oneri-sil-onay')) {
+      onayZamani = olay.timeStamp;
+      onayDurumunuAyarla(true);
+      onayZamanlayici = window.setTimeout(
+        () => onayDurumunuAyarla(false),
+        ONERI_SIL_ONAY_SURESI
+      );
+      return;
+    }
+    // Yanlışlıkla yapılan çift tıklama onay sayılmaz.
+    if (olay.timeStamp - onayZamani < ONERI_SIL_CIFT_TIK_KORUMASI) {
+      return;
+    }
+    window.clearTimeout(onayZamanlayici);
+    onayDurumunuAyarla(false);
+    oneriyiSil(kitap);
+  });
+
+  onayDurumunuAyarla(false);
+  oneriSilBildirimAlaniGetir();
+  return buton;
+}
+
+function modalOneriSilAlaniniGuncelle(modal, kitap) {
+  const eskiAlan = modal.querySelector('.oneri-sil-modal-alani');
+  if (eskiAlan) {
+    eskiAlan.remove();
+  }
+
+  const bilgiAlani = modal.querySelector('.modal-bilgi');
+  if (!kitap.toplulukOnerisi || !bilgiAlani) {
+    return;
+  }
+
+  const alan = document.createElement('div');
+  alan.className = 'oneri-sil-modal-alani';
+  alan.appendChild(oneriSilButonuOlustur(kitap));
+  bilgiAlani.appendChild(alan);
+}
+
 /* Kitap Öner Sayfası Mantığı */
 function alanHatasiAyarla(alan, hataMesaji) {
   const grup = alan.closest('.form-grubu');
@@ -1950,3 +2111,347 @@ document.addEventListener('DOMContentLoaded', () => {
   katalogSayfasiniBaslat();
   oneriSayfasiniBaslat();
 });
+
+/* Karakter Testi Sayfası (yalnızca test.html'de çalışır) */
+if (document.getElementById('karakter-testi')) {
+  const TEST_SONUC_ANAHTARI = 'kitaprotasi_karakter_sonucu';
+
+  const TEST_KARAKTERLERI = {
+    bilge: {
+      ad: 'Gandalf',
+      unvan: 'Bilge Yol Gösterici',
+      kitapId: 9,
+      aciklama:
+        'Sabırlı, meraklı ve sakinsin. İnsanlar zor anlarında sana gelir; çünkü sen yalnızca cevap vermez, doğru soruyu da sordurursun. Acele etmezsin ama her zaman tam zamanında ortaya çıkarsın.'
+    },
+    stratejist: {
+      ad: 'Edmond Dantès',
+      unvan: 'Sabırlı Stratejist',
+      kitapId: 25,
+      aciklama:
+        'Planlı, dikkatli ve kararlısın. Hedefini bir kez belirlediğinde adım adım ilerler, kimsenin fark etmediği ayrıntıları görürsün. En büyük gücün sabrın ve soğukkanlılığın.'
+    },
+    ozgur: {
+      ad: 'Feride',
+      unvan: 'Özgür Ruhlu Maceracı',
+      kitapId: 28,
+      aciklama:
+        'Cesur, içten ve kıpır kıpırsın. Kalıplara sığmaz, yeni yerleri ve insanları keşfetmeyi seversin. Düştüğünde bile gülümseyerek ayağa kalkmayı bilirsin.'
+    },
+    vizyoner: {
+      ad: 'Paul Atreides',
+      unvan: 'Geleceği Gören Vizyoner',
+      kitapId: 7,
+      aciklama:
+        'Büyük resmi görür, yarını bugünden düşünürsün. Sorumluluk almaktan çekinmez, çevrendekilere yön verirsin. Hayallerin büyük ama ayakların yere basıyor.'
+    }
+  };
+
+  const TEST_SORULARI = [
+    {
+      soru: 'Plansız bir cumartesi sabahı uyandın. İlk ne yaparsın?',
+      secenekler: [
+        { metin: 'Çayımı demleyip yarım kalan kitabıma dönerim.', karakter: 'bilge' },
+        { metin: 'Haftanın yapılacaklar listesini çıkarıp sırayla bitiririm.', karakter: 'stratejist' },
+        { metin: 'Çantamı kapıp hiç gitmediğim bir semte giderim.', karakter: 'ozgur' },
+        { metin: 'Yıllardır kafamda olan projeye ilk adımı atarım.', karakter: 'vizyoner' }
+      ]
+    },
+    {
+      soru: 'Arkadaş grubunda genelde hangi roldesin?',
+      secenekler: [
+        { metin: 'Planı yapan, rezervasyonu ayarlayan kişi.', karakter: 'stratejist' },
+        { metin: '"Beş yıl sonra ne yapıyor olacağız?" diye soran kişi.', karakter: 'vizyoner' },
+        { metin: 'Herkesin dertleştiği, akıl danışılan kişi.', karakter: 'bilge' },
+        { metin: 'Ortamı neşelendiren, ani fikirler atan kişi.', karakter: 'ozgur' }
+      ]
+    },
+    {
+      soru: 'Bir kitapçıda kaybolsan hangi rafın önünde bulunursun?',
+      secenekler: [
+        { metin: 'Gezi yazıları ve macera romanları.', karakter: 'ozgur' },
+        { metin: 'Felsefe kitapları ve eski efsaneler.', karakter: 'bilge' },
+        { metin: 'Bilim kurgu ve geleceğin bilimi.', karakter: 'vizyoner' },
+        { metin: 'Polisiye ve gerilim.', karakter: 'stratejist' }
+      ]
+    },
+    {
+      soru: 'Biri sana haksızlık etti. Tepkin ne olur?',
+      secenekler: [
+        { metin: 'Unutmam; doğru zamanı bekler, hesabını sakince sorarım.', karakter: 'stratejist' },
+        { metin: 'Anında söylerim, içimde tutamam.', karakter: 'ozgur' },
+        { metin: 'Büyük resimde bunu bir ders olarak görür, yoluma bakarım.', karakter: 'vizyoner' },
+        { metin: 'Önce sakinleşir, neden böyle davrandığını anlamaya çalışırım.', karakter: 'bilge' }
+      ]
+    },
+    {
+      soru: 'Bir günlüğüne süper gücün olsa hangisini seçerdin?',
+      secenekler: [
+        { metin: 'Geleceği görebilmek.', karakter: 'vizyoner' },
+        { metin: 'Bir anda istediğim şehre ışınlanmak.', karakter: 'ozgur' },
+        { metin: 'Herkesin bir sonraki hamlesini önceden bilmek.', karakter: 'stratejist' },
+        { metin: 'Geçmişte yazılmış her kitabı okumuş olmak.', karakter: 'bilge' }
+      ]
+    },
+    {
+      soru: 'Zor bir sınav haftası geldi. Nasıl çalışırsın?',
+      secenekler: [
+        { metin: 'Konuyu gerçekten anlayana kadar derinlemesine okurum.', karakter: 'bilge' },
+        { metin: 'Son gece kahve ve müzikle çalışma maratonuna girerim.', karakter: 'ozgur' },
+        { metin: 'Dakika dakika plan yapar, takvime sadık kalırım.', karakter: 'stratejist' },
+        { metin: 'Hangi konuların önemli olduğunu sezip onlara odaklanırım.', karakter: 'vizyoner' }
+      ]
+    },
+    {
+      soru: 'Hayalindeki ev nerede?',
+      secenekler: [
+        { metin: 'Denize bakan, gizli geçitleri olan eski bir köşkte.', karakter: 'stratejist' },
+        { metin: 'Çölün ortasında, yıldızları izleyen bir gözlemevinde.', karakter: 'vizyoner' },
+        { metin: 'Ormanın kenarında, kütüphanesi olan taş bir kulübede.', karakter: 'bilge' },
+        { metin: 'Her yıl başka bir ülkede, küçük bir çatı katında.', karakter: 'ozgur' }
+      ]
+    },
+    {
+      soru: 'Hangi söz sana en çok yakışır?',
+      secenekler: [
+        { metin: '"Kalbinin sesi en iyi pusulandır."', karakter: 'ozgur' },
+        { metin: '"Yarını bugünden kuran kazanır."', karakter: 'vizyoner' },
+        { metin: '"Acele eden yolda kalır."', karakter: 'bilge' },
+        { metin: '"Sabır, en keskin kılıçtır."', karakter: 'stratejist' }
+      ]
+    },
+    {
+      soru: 'Bir grup projesinde işler ters gitti. Ne yaparsın?',
+      secenekler: [
+        { metin: 'Projenin asıl amacını hatırlatıp ekibe yeniden yön veririm.', karakter: 'vizyoner' },
+        { metin: 'Herkesi toplayıp sakince ne öğrendiğimizi konuşuruz.', karakter: 'bilge' },
+        { metin: 'Hemen B planını devreye sokarım; zaten hazırdı.', karakter: 'stratejist' },
+        { metin: 'Moralimi bozmadan yaratıcı bir çıkış yolu ararım.', karakter: 'ozgur' }
+      ]
+    },
+    {
+      soru: 'Bir kitabın son sayfasını kapattığında ne hissedersin?',
+      secenekler: [
+        { metin: 'Karakterlerle vedalaşmanın burukluğunu.', karakter: 'ozgur' },
+        { metin: 'Olay örgüsünü kafamda yeniden çözme isteğini.', karakter: 'stratejist' },
+        { metin: '"Ya devamı böyle olsaydı?" diye yeni kurgular kurmayı.', karakter: 'vizyoner' },
+        { metin: 'Yeni bir şey öğrenmiş olmanın huzurunu.', karakter: 'bilge' }
+      ]
+    }
+  ];
+
+  const testGiris = document.getElementById('test-giris');
+  const testBaslaBtn = document.getElementById('test-basla-btn');
+  const testSonSonuc = document.getElementById('test-son-sonuc');
+  const testSoruAlani = document.getElementById('test-soru-alani');
+  const testIlerlemeMetni = document.getElementById('test-ilerleme-metni');
+  const testIlerlemeCubugu = document.getElementById('test-ilerleme-cubugu');
+  const testIlerlemeDolgu = document.getElementById('test-ilerleme-dolgu');
+  const testSoruMetni = document.getElementById('test-soru-metni');
+  const testSecenekler = document.getElementById('test-secenekler');
+  const testGeriBtn = document.getElementById('test-geri-btn');
+  const testSonucAlani = document.getElementById('test-sonuc-alani');
+  const testSonucKarti = document.getElementById('test-sonuc-karti');
+  const testSonucAd = document.getElementById('test-sonuc-ad');
+  const testSonucUnvan = document.getElementById('test-sonuc-unvan');
+  const testSonucAciklama = document.getElementById('test-sonuc-aciklama');
+  const testSonucKitap = document.getElementById('test-sonuc-kitap');
+  const testKatalogLink = document.getElementById('test-katalog-link');
+  const testKopyalaBtn = document.getElementById('test-kopyala-btn');
+  const testTekrarBtn = document.getElementById('test-tekrar-btn');
+
+  const testDurumu = {
+    soruIndeksi: 0,
+    cevaplar: [],
+    sonucMetni: ''
+  };
+
+  const testKitabiBul = (kitapId) =>
+    YEDEK_KITAPLAR.find((kitap) => Number(kitap.id) === Number(kitapId)) || null;
+
+  const testSonucunuKaydet = (karakterAnahtari) => {
+    try {
+      localStorage.setItem(
+        TEST_SONUC_ANAHTARI,
+        JSON.stringify({
+          karakter: karakterAnahtari,
+          tarih: new Date().toLocaleDateString('tr-TR')
+        })
+      );
+    } catch (hata) {
+      console.info('Karakter testi sonucu kaydedilemedi.', hata);
+    }
+  };
+
+  const testSonucunuOku = () => {
+    try {
+      const kayit = JSON.parse(localStorage.getItem(TEST_SONUC_ANAHTARI));
+      if (kayit && TEST_KARAKTERLERI[kayit.karakter]) {
+        return kayit;
+      }
+    } catch (hata) {
+      console.info('Kayıtlı karakter testi sonucu okunamadı.', hata);
+    }
+    return null;
+  };
+
+  const testSonSonucuGoster = () => {
+    const kayit = testSonucunuOku();
+    if (!kayit) {
+      testSonSonuc.classList.add('gizli');
+      testSonSonuc.textContent = '';
+      return;
+    }
+    const karakter = TEST_KARAKTERLERI[kayit.karakter];
+    testSonSonuc.textContent = `Son sonucun: ${karakter.ad} — ${karakter.unvan}${
+      kayit.tarih ? ` (${kayit.tarih})` : ''
+    }`;
+    testSonSonuc.classList.remove('gizli');
+  };
+
+  const testBolumunuGoster = (gosterilecek) => {
+    [testGiris, testSoruAlani, testSonucAlani].forEach((bolum) => {
+      bolum.classList.toggle('gizli', bolum !== gosterilecek);
+    });
+  };
+
+  const testIlerlemesiniGuncelle = () => {
+    const soruNo = testDurumu.soruIndeksi + 1;
+    const toplam = TEST_SORULARI.length;
+    const cevaplanan = testDurumu.cevaplar.filter(Boolean).length;
+    const yuzde = Math.round((cevaplanan / toplam) * 100);
+
+    testIlerlemeMetni.textContent = `Soru ${soruNo} / ${toplam}`;
+    testIlerlemeCubugu.setAttribute('aria-valuenow', String(cevaplanan));
+    testIlerlemeCubugu.setAttribute('aria-valuetext', `${toplam} sorudan ${cevaplanan} tanesi cevaplandı`);
+    testIlerlemeDolgu.style.setProperty('--test-yuzde', `${yuzde}%`);
+  };
+
+  const testSorusunuGoster = () => {
+    const soru = TEST_SORULARI[testDurumu.soruIndeksi];
+    const oncekiCevap = testDurumu.cevaplar[testDurumu.soruIndeksi];
+    const harfler = ['A', 'B', 'C', 'D'];
+    const parca = document.createDocumentFragment();
+
+    soru.secenekler.forEach((secenek, indeks) => {
+      const buton = document.createElement('button');
+      buton.type = 'button';
+      buton.className = 'test-secenek';
+      buton.setAttribute('data-indeks', String(indeks));
+
+      const secili = oncekiCevap === secenek.karakter;
+      buton.classList.toggle('test-secenek-secili', secili);
+      buton.setAttribute('aria-pressed', String(secili));
+
+      const harf = document.createElement('span');
+      harf.className = 'test-secenek-harf';
+      harf.setAttribute('aria-hidden', 'true');
+      harf.textContent = harfler[indeks];
+
+      const metin = document.createElement('span');
+      metin.className = 'test-secenek-metin';
+      metin.textContent = secenek.metin;
+
+      buton.append(harf, metin);
+      parca.appendChild(buton);
+    });
+
+    testSoruMetni.textContent = soru.soru;
+    testSecenekler.replaceChildren(parca);
+    testGeriBtn.disabled = testDurumu.soruIndeksi === 0;
+    testIlerlemesiniGuncelle();
+    testSoruMetni.focus();
+  };
+
+  const testSonucunuHesapla = () => {
+    const puanlar = {};
+    Object.keys(TEST_KARAKTERLERI).forEach((anahtar) => {
+      puanlar[anahtar] = 0;
+    });
+    testDurumu.cevaplar.forEach((anahtar) => {
+      puanlar[anahtar] += 1;
+    });
+
+    const enYuksek = Math.max(...Object.values(puanlar));
+    const adaylar = Object.keys(puanlar).filter((anahtar) => puanlar[anahtar] === enYuksek);
+
+    // Eşitlikte, en son cevaplarda seçilen karakter kazanır.
+    for (let i = testDurumu.cevaplar.length - 1; i >= 0; i -= 1) {
+      if (adaylar.includes(testDurumu.cevaplar[i])) {
+        return testDurumu.cevaplar[i];
+      }
+    }
+    return adaylar[0];
+  };
+
+  const testSonucunuGoster = () => {
+    const anahtar = testSonucunuHesapla();
+    const karakter = TEST_KARAKTERLERI[anahtar];
+    const kitap = testKitabiBul(karakter.kitapId);
+    const kitapAdi = kitap ? kitap.baslik : 'Katalogdaki kitabı';
+
+    testSonucKarti.setAttribute('data-karakter', anahtar);
+    testSonucAd.textContent = karakter.ad;
+    testSonucUnvan.textContent = karakter.unvan;
+    testSonucAciklama.textContent = karakter.aciklama;
+    testSonucKitap.textContent = kitap
+      ? `Kitabı: ${kitap.baslik} — ${kitap.yazar}`
+      : 'Bu karakterin kitabı katalogda yer alıyor.';
+    testKatalogLink.href = `katalog.html?kitap=${encodeURIComponent(karakter.kitapId)}`;
+
+    testDurumu.sonucMetni = `KitapRotası Karakter Testi sonucum: ${karakter.ad} — ${karakter.unvan} (${kitapAdi}). Sen hangi kitap karakterisin?`;
+
+    testSonucunuKaydet(anahtar);
+    testBolumunuGoster(testSonucAlani);
+    testSonucAd.focus();
+  };
+
+  const testiBaslat = () => {
+    testDurumu.soruIndeksi = 0;
+    testDurumu.cevaplar = [];
+    testDurumu.sonucMetni = '';
+    testBolumunuGoster(testSoruAlani);
+    testSorusunuGoster();
+  };
+
+  testSecenekler.addEventListener('click', (olay) => {
+    const buton = olay.target.closest('.test-secenek[data-indeks]');
+    if (!buton) {
+      return;
+    }
+
+    const soru = TEST_SORULARI[testDurumu.soruIndeksi];
+    const secenek = soru.secenekler[Number(buton.getAttribute('data-indeks'))];
+    if (!secenek) {
+      return;
+    }
+
+    testDurumu.cevaplar[testDurumu.soruIndeksi] = secenek.karakter;
+
+    if (testDurumu.soruIndeksi < TEST_SORULARI.length - 1) {
+      testDurumu.soruIndeksi += 1;
+      testSorusunuGoster();
+    } else {
+      testIlerlemesiniGuncelle();
+      testSonucunuGoster();
+    }
+  });
+
+  testGeriBtn.addEventListener('click', () => {
+    if (testDurumu.soruIndeksi > 0) {
+      testDurumu.soruIndeksi -= 1;
+      testSorusunuGoster();
+    }
+  });
+
+  testBaslaBtn.addEventListener('click', testiBaslat);
+  testTekrarBtn.addEventListener('click', testiBaslat);
+
+  testKopyalaBtn.addEventListener('click', () => {
+    if (testDurumu.sonucMetni) {
+      metniPanoyaKopyala(testDurumu.sonucMetni, testKopyalaBtn);
+    }
+  });
+
+  testSonSonucuGoster();
+}
