@@ -1,6 +1,7 @@
 'use strict';
 
 const TEMA_ANAHTARI = 'kitaprotasi_tema';
+const DIL_ANAHTARI = 'kitaprotasi_dil';
 const FAVORI_ANAHTARI = 'kitaprotasi_favoriler';
 const ONERI_ANAHTARI = 'kitaprotasi_oneriler';
 const DURUM_ANAHTARI = 'kitaprotasi_durumlar';
@@ -30,7 +31,7 @@ const YEDEK_KITAPLAR = [
     yil: 1866,
     sayfa: 687,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/9411873-M.jpg',
+    kapak: '',
     ozet: 'Yoksulluk içinde yaşayan hukuk öğrencisi Raskolnikov, üstün bireylerin ahlaki sınırları aşabileceğine inanarak işlediği cinayetin ardından derin bir vicdan muhasebesine sürüklenir. Suçluluk duygusuyla örülen psikolojik gerilim, insan ruhunun en karanlık ve en kırılgan köşelerini gözler önüne serer. Kefaret ve merhamet arayışını etkileyici bir anlatımla işleyen roman, edebiyat tarihinin en güçlü karakter çözümlemelerinden birini sunar.'
   },
   {
@@ -41,7 +42,7 @@ const YEDEK_KITAPLAR = [
     yil: 1949,
     sayfa: 328,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/9267242-M.jpg',
+    kapak: '',
     ozet: 'Sürekli gözetim altında tutulan totaliter Okyanusya toplumunda Winston Smith, geçmişi ve gerçeği yeniden yazan rejime karşı kendi zihninde sessiz bir direniş başlatır. Dilin daraltıldığı, düşüncenin suç sayıldığı bu karanlık düzende bireysel özgürlük arayışı ağır bedeller doğurur. Orwell, otoriterleşmenin ve propaganda mekanizmalarının toplumsal hafızayı nasıl şekillendirdiğini sarsıcı bir öngörüyle anlatır.'
   },
   {
@@ -63,7 +64,7 @@ const YEDEK_KITAPLAR = [
     yil: 1943,
     sayfa: 160,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/10848013-M.jpg',
+    kapak: '',
     ozet: 'Dış dünyaya kapalı ve sessiz bir memur olan Raif Efendi\'nin ölümünün ardından ortaya çıkan siyah kaplı defteri, gençlik yıllarında Berlin\'de yaşadığı derin aşkı gün yüzüne çıkarır. Bir sanat galerisindeki otoportre ile başlayan tanışıklık, iki yalnız ruhun kırılgan bağını unutulmaz bir hikâyeye dönüştürür. Eser, insanın iç dünyasında sakladığı duyguları ve yanlış anlaşılmaların bıraktığı kalıcı izleri sade bir duyarlılıkla aktarır.'
   },
   {
@@ -74,7 +75,7 @@ const YEDEK_KITAPLAR = [
     yil: 1961,
     sayfa: 382,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/12354821-M.jpg',
+    kapak: '',
     ozet: 'Hayri İrdal\'ın anıları üzerinden ilerleyen roman, geleneksel yaşam biçimi ile hızlı modernleşme arasında sıkışıp kalan toplumun bürokratik yapısını ince bir ironiyle hicveder. Hiçbir somut üretime dayanmayan kurmaca bir kurumun giderek devleşmesi, dönemin zihniyet çatışmalarını görünür kılar. Tanpınar, zaman kavramı etrafında kurduğu bu özgün anlatıda hem güldüren hem de düşündüren bir kültür eleştirisi ortaya koyar.'
   },
   {
@@ -96,7 +97,7 @@ const YEDEK_KITAPLAR = [
     yil: 1965,
     sayfa: 712,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/11481354-M.jpg',
+    kapak: '',
     ozet: 'Evrendeki en değerli madde olan baharatın tek kaynağı çöl gezegeni Arrakis\'in yönetimi Atreides Hanedanı\'na devredildiğinde, genç Paul Atreides kendini amansız bir siyasi komplonun ortasında bulur. Gezegenin zorlu ekolojisi ve yerli halkı Fremenlerin kadim kültürü, Paul\'ün kaderini kökten değiştirir. Herbert; ekoloji, din, güç dengeleri ve insan evrimini ustalıkla harmanlayarak modern bilim kurgunun temel taşlarından birini yaratır.'
   },
   {
@@ -107,7 +108,7 @@ const YEDEK_KITAPLAR = [
     yil: 1951,
     sayfa: 255,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/14612610-M.jpg',
+    kapak: '',
     ozet: 'Matematikçi Hari Seldon, geliştirdiği psikotarih bilimi sayesinde Galaktik İmparatorluk\'un kaçınılmaz çöküşünü ve ardından gelecek otuz bin yıllık karanlık çağı önceden hesaplar. Bu yıkım sürecini kısaltmak ve insanlığın bilgi birikimini korumak amacıyla galaksinin ucunda bir Vakıf kurulur. Asimov, kaba kuvvet yerine bilimsel öngörünün, ticaretin ve diplomasinin tarihin akışını nasıl yönlendirebileceğini sürükleyici bir kurguyla işler.'
   },
   {
@@ -118,7 +119,7 @@ const YEDEK_KITAPLAR = [
     yil: 1954,
     sayfa: 492,
     puan: 5.0,
-    kapak: 'https://covers.openlibrary.org/b/id/14627060-M.jpg',
+    kapak: '',
     ozet: 'Shire\'ın huzurlu topraklarında yaşayan hobbit Frodo Baggins, Orta Dünya\'nın kaderini belirleyecek Tek Yüzük\'ü yok etme görevini üstlenmek zorunda kalır. Farklı ırklardan dokuz yol arkadaşının oluşturduğu Kardeşlik, Karanlık Lord Sauron\'un güçlerine karşı tehlikelerle dolu bir yolculuğa çıkar. Tolkien, kendi mitolojisi ve dilleriyle inşa ettiği bu evrende dostluk, fedakârlık ve umut temalarını görkemli bir biçimde işler.'
   },
   {
@@ -129,7 +130,7 @@ const YEDEK_KITAPLAR = [
     yil: 1927,
     sayfa: 589,
     puan: 5.0,
-    kapak: 'https://covers.openlibrary.org/b/id/12205042-M.jpg',
+    kapak: '',
     ozet: 'Mustafa Kemal Atatürk, 1919\'da Samsun\'a çıkışından Cumhuriyet\'in ilanına ve sonrasındaki inkılaplara uzanan kritik dönemi resmi belgeler eşliğinde birinci ağızdan anlatır. Millî Mücadele\'nin askerî, siyasi ve diplomatik safhalarını tüm ayrıntılarıyla aktaran eser, yeni bir devletin kuruluş felsefesini ortaya koyar. Tarihî bir birinci el kaynak niteliği taşıyan bu hitabe, bağımsızlık iradesinin ve çağdaşlaşma hedefinin temel belgesidir.'
   },
   {
@@ -140,7 +141,7 @@ const YEDEK_KITAPLAR = [
     yil: 2011,
     sayfa: 456,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/8634250-M.jpg',
+    kapak: '',
     ozet: 'Homo sapiens\'in sıradan bir canlı türünden gezegenin egemen gücüne dönüşme serüveni Bilişsel, Tarım ve Bilimsel Devrimler ekseninde incelenir. Ortak kurgular etrafında büyük kitleler hâlinde iş birliği yapabilme becerisinin para, imparatorluk ve din gibi kavramları nasıl doğurduğu anlatılır. Harari, insanlık tarihine alışılmışın dışında sorular yönelterek bugünkü uygarlığımızı eleştirel bir mercekle değerlendirir.'
   },
   {
@@ -151,7 +152,7 @@ const YEDEK_KITAPLAR = [
     yil: 1997,
     sayfa: 528,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/7884018-M.jpg',
+    kapak: '',
     ozet: 'Farklı kıtalardaki insan topluluklarının tarih boyunca neden birbirinden çok farklı hızlarda geliştiği sorusuna coğrafi ve çevresel etkenler üzerinden yanıt aranır. Evcilleştirilebilir bitki ve hayvan türlerinin dağılımı ile kıta eksenlerinin yönelimi, tarımın yayılmasını ve teknolojik birikimi doğrudan belirlemiştir. Diamond, biyoloji ve antropolojiden yararlanarak dünya tarihindeki güç eşitsizliklerinin biyolojik değil ekolojik kökenli olduğunu savunur.'
   },
   {
@@ -162,7 +163,7 @@ const YEDEK_KITAPLAR = [
     yil: 1946,
     sayfa: 165,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/8516506-M.jpg',
+    kapak: '',
     ozet: 'İkinci Dünya Savaşı sırasında toplama kamplarında hayatta kalmayı başaran psikiyatr Viktor Frankl, yaşadığı ağır koşullardaki gözlemlerini geliştirmiş olduğu logoterapi kuramıyla birleştirir. En umutsuz anlarda bile insanın acısına bir anlam yükleyebildiği ölçüde ayakta kalabileceğini çarpıcı örneklerle gösterir. Eser, özgür irade, sorumluluk ve içsel direnç üzerine yazılmış en ilham verici psikoloji metinlerinden biridir.'
   },
   {
@@ -173,7 +174,7 @@ const YEDEK_KITAPLAR = [
     yil: 1883,
     sayfa: 354,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/1017466-M.jpg',
+    kapak: '',
     ozet: 'Uzun yıllar dağlarda inzivaya çekilen bilge Zerdüşt, edindiği yeni değerleri insanlarla paylaşmak üzere kente iner ve alışılmış kalıpları sarsan konuşmalar yapar. Nietzsche; üstinsan, bengi dönüş ve güç istenci gibi temel kavramlarını alegorik ve şiirsel bir üslupla okuyucuya sunar. Kitap, bireyin kendi değerlerini yaratma cesaretini ve geleneksel ahlak anlayışına yönelik köklü sorgulamayı merkeze alır.'
   },
   {
@@ -184,7 +185,7 @@ const YEDEK_KITAPLAR = [
     yil: 2011,
     sayfa: 528,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/13290711-M.jpg',
+    kapak: '',
     ozet: 'Nobel ödüllü psikolog Daniel Kahneman, insan zihninin karar alma süreçlerini hızlı ve sezgisel çalışan Sistem 1 ile yavaş ve analitik çalışan Sistem 2 üzerinden açıklar. Günlük yaşamda mantıklı davrandığımızı sanırken bilişsel önyargıların ve zihinsel kestirmelerin yargılarımızı nasıl yanılttığını deneylerle kanıtlar. Eser, hem bireysel kararlarımızı hem de davranışsal ekonominin temellerini anlamak için kapsamlı bir rehber sunar.'
   },
   {
@@ -195,7 +196,7 @@ const YEDEK_KITAPLAR = [
     yil: 1980,
     sayfa: 354,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/8283901-M.jpg',
+    kapak: '',
     ozet: 'Carl Sagan, yıldızların doğuşundan Dünya\'daki yaşamın evrimine, Antik İskenderiye Kütüphanesi\'nden uzay sondalarına kadar bilimin büyük yolculuğunu büyüleyici bir dille anlatır. Evrendeki yerimizi sorgularken astronomi, fizik, biyoloji ve tarih arasında güçlü köprüler kurar. Bilimsel merakı herkes için erişilebilir ve heyecan verici kılan kitap, evrene duyulan hayranlığı derinleştirir.'
   },
   {
@@ -206,7 +207,7 @@ const YEDEK_KITAPLAR = [
     yil: 1988,
     sayfa: 241,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/10432365-M.jpg',
+    kapak: '',
     ozet: 'Evrenin başlangıcı, genişlemesi, kara delikler ve zamanın doğası gibi karmaşık fizik konuları teknik denklemlere boğulmadan sade bir dille ele alınır. Hawking, görelilik kuramı ile kuantum mekaniğini birleştirme çabasının modern kozmolojiyi nasıl şekillendirdiğini adım adım açıklar. Uzay ve zamanın sınırlarına dair temel soruları merak eden okurlar için ufuk açıcı bir popüler bilim klasiğidir.'
   },
   {
@@ -217,7 +218,7 @@ const YEDEK_KITAPLAR = [
     yil: 1976,
     sayfa: 352,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/133936-M.jpg',
+    kapak: '',
     ozet: 'Richard Dawkins, doğal seçilimin temel biriminin bireyler veya türler değil, kendini kopyalamaya çalışan genler olduğu tezini çarpıcı doğa gözlemleriyle savunur. Canlılar dünyasındaki fedakârlık, iş birliği ve rekabet davranışlarının evrimsel mekanizmalarını gen merkezli bir bakış açısıyla açıklar. Biyoloji literatüründe mem kavramını da ilk kez ortaya atan eser, evrim düşüncesine yepyeni bir perspektif kazandırır.'
   },
   {
@@ -228,7 +229,7 @@ const YEDEK_KITAPLAR = [
     yil: 2018,
     sayfa: 322,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/12539702-M.jpg',
+    kapak: '',
     ozet: 'Büyük dönüşümlerin anlık kararlar yerine her gün yapılan yüzde birlik küçük iyileştirmelerin birikimiyle gerçekleştiği bilimsel bulgular ışığında gösterilir. İyi alışkanlıkları görünür, çekici, kolay ve tatmin edici hâle getiren pratik dört aşamalı bir sistem sunulur. Clear, hedeflerden ziyade sürdürülebilir sistemler kurmanın uzun vadeli başarıda neden belirleyici olduğunu somut örneklerle açıklar.'
   },
   {
@@ -239,7 +240,7 @@ const YEDEK_KITAPLAR = [
     yil: 1989,
     sayfa: 374,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/10079937-M.jpg',
+    kapak: '',
     ozet: 'Kısa vadeli teknikler yerine dürüstlük, sorumluluk ve empati gibi kalıcı ilkelere dayanan karakter etiğini merkeze alan bütünsel bir yaklaşım sunulur. Bireyin bağımlılıktan bağımsızlığa ve oradan da sağlıklı karşılıklı bağımlılığa uzanan gelişim süreci yedi temel ilke üzerinden ele alınır. Hem kişisel yaşamda hem de ekip çalışmasında etki alanını büyütmek isteyenler için zamansız bir başucu kaynağıdır.'
   },
   {
@@ -250,7 +251,7 @@ const YEDEK_KITAPLAR = [
     yil: 1990,
     sayfa: 317,
     puan: 4.5,
-    kapak: 'https://covers.openlibrary.org/b/id/11041932-M.jpg',
+    kapak: '',
     ozet: 'Pozitif psikolojinin öncülerinden Mihaly Csikszentmihalyi, insanın yaptığı işe tamamen odaklanıp zaman duygusunu yitirdiği en verimli ve doyurucu zihin hâlini akış kavramıyla tanımlar. Beceri düzeyi ile zorluk derecesi arasındaki dengenin günlük yaşamda ve çalışma hayatında nasıl kurulabileceği uzun yıllara dayanan araştırmalarla açıklanır. Kitap, gerçek tatminin dışsal ödüllerden değil anlamlı bir uğraş içinde kurulan içsel düzenden doğduğunu gösterir.'
   },
   {
@@ -261,7 +262,7 @@ const YEDEK_KITAPLAR = [
     yil: 1869,
     sayfa: 1225,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/12621906-M.jpg',
+    kapak: '',
     ozet: 'Napolyon\'un Rusya seferi sırasında Rus aristokrasisinin kaderlerini izleyen destansı roman, cephedeki kaosu ve salonlardaki entrikaları aynı ustalıkla dokur. Pierre Bezuhov, Andrey Bolkonskiy ve Nataşa Rostova\'nın yaşamları üzerinden tarihin akışında bireyin yerini sorgular. Tolstoy, savaşın yıkıcılığı ile günlük hayatın sade anlamı arasındaki derin gerilimi unutulmaz bir panoramada sunar.'
   },
   {
@@ -272,7 +273,7 @@ const YEDEK_KITAPLAR = [
     yil: 1915,
     sayfa: 88,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/12820198-M.jpg',
+    kapak: '',
     ozet: 'Sabah uyandığında kendini dev bir böceğe dönüşmüş bulan gezgin satıcı Gregor Samsa, yeni bedeninden çok işine geç kalmanın telaşına düşer. Ailesinin zamanla yabancılaşan bakışları altında küçük odasına hapsedilen Gregor, modern insanın yalnızlığını ve ekonomik fayda üzerine kurulu ilişkileri görünür kılar. Kafka, gerçeküstü bir başlangıcı soğukkanlı ve çarpıcı bir psikolojik gözleme dönüştürür.'
   },
   {
@@ -283,7 +284,7 @@ const YEDEK_KITAPLAR = [
     yil: 1857,
     sayfa: 368,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/12993424-M.jpg',
+    kapak: '',
     ozet: 'Taşra kasabasındaki tekdüze evliliğinden sıkılan Emma Bovary, romantik romanlarda okuduğu görkemli tutkuları gerçek hayatta yakalamaya çalışır. Hayalleri ile çevresinin sığ gerçekliği arasındaki uçurum derinleştikçe hem duygusal hem de maddi bir yıkıma sürüklenir. Flaubert, kusursuz gözlem gücü ve nesnel üslubuyla gerçekçi roman geleneğinin dönüm noktalarından birini kurar.'
   },
   {
@@ -294,7 +295,7 @@ const YEDEK_KITAPLAR = [
     yil: 1844,
     sayfa: 1152,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/14566393-M.jpg',
+    kapak: '',
     ozet: 'Haksız bir komployla zindana atılan genç denizci Edmond Dantes, on dört yıllık esaretin ardından bilge bir mahkûmun yardımıyla özgürlüğüne ve büyük bir hazineye kavuşur. Gizemli bir soylu kimliğiyle Paris sosyetesine dönerek hayatından çalanlardan sabırla hesap sorar. Dumas, macera, adalet ve bağışlama temalarını soluk kesici bir kurgu içinde birleştirir.'
   },
   {
@@ -305,7 +306,7 @@ const YEDEK_KITAPLAR = [
     yil: 1945,
     sayfa: 152,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/11261770-M.jpg',
+    kapak: '',
     ozet: 'İnsan sahiplerine karşı ayaklanıp eşitlikçi bir düzen kuran çiftlik hayvanları, zamanla yeni yöneticilerin güç tutkusuna yenik düşer. Masalsı bir fabl biçiminde ilerleyen anlatı, devrimci ideallerin nasıl yeni baskı mekanizmalarına dönüşebileceğini keskin bir yergiyle gösterir. Orwell, propaganda dilinin hakikati çarpıtma gücünü her dönem için geçerli bir uyarıyla ortaya koyar.'
   },
   {
@@ -349,7 +350,7 @@ const YEDEK_KITAPLAR = [
     yil: 1932,
     sayfa: 214,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/6954272-M.jpg',
+    kapak: '',
     ozet: 'Birinci Dünya Savaşı\'nda kolunu kaybeden eski subay Ahmet Celal, Millî Mücadele yıllarında emir erinin Orta Anadolu\'daki köyüne sığınır. Aydın ile köylü arasındaki derin kültürel ve tarihsel kopukluğu kendi yalnızlığı üzerinden acı bir gerçekçilikle deneyimler. Anı defteri kurgusuyla yazılan eser, dönemin toplumsal yapısına yönelik en cesur sorgulamalardan biridir.'
   },
   {
@@ -360,7 +361,7 @@ const YEDEK_KITAPLAR = [
     yil: 1995,
     sayfa: 238,
     puan: 4.9,
-    kapak: 'https://covers.openlibrary.org/b/id/12319859-M.jpg',
+    kapak: '',
     ozet: 'On yedinci yüzyıl İstanbul\'unun esrarengiz sokaklarında geçen anlatı, rüyalarla gerçeğin sınırlarını silen Uzun İhsan Efendi ve oğlu Bünyamin\'in serüvenlerini izler. Düşünce tarihi, Osmanlı gündelik yaşamı ve masalsı efsaneler benzersiz bir dil işçiliğiyle harmanlanır. Anar, varoluşun anlamını ve dünyanın bir düş olup olmadığını eğlenceli olduğu kadar felsefi bir kurguyla sorgular.'
   },
   {
@@ -371,7 +372,7 @@ const YEDEK_KITAPLAR = [
     yil: 1953,
     sayfa: 208,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/12993656-M.jpg',
+    kapak: '',
     ozet: 'Kitapların yasaklandığı ve itfaiyecilerin yangın söndürmek yerine evlerde bulunan eserleri yaktığı bir gelecekte itfaiyeci Guy Montag görevini sorgulamaya başlar. Ekranların düşünceyi uyuşturduğu toplumda yasaklı bir kitabı kurtarmasıyla birlikte hayatı geri dönülmez biçimde değişir. Bradbury, sansüre ve kültürel yüzeyselleşmeye karşı hafızayı ve okuma tutkusunu savunan şiirsel bir distopya kurar.'
   },
   {
@@ -382,7 +383,7 @@ const YEDEK_KITAPLAR = [
     yil: 1932,
     sayfa: 272,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/8231823-M.jpg',
+    kapak: '',
     ozet: 'İnsanların kuluçka merkezlerinde genetik olarak sınıflara ayrıldığı ve mutluluk haplarıyla duygusal acıdan arındırıldığı gelecek toplumunda bireysellik ortadan kalkmıştır. Doğal dünyanın kurallarıyla büyümüş Vahşi John\'un bu yapay cennetle karşılaşması, istikrar ile özgürlük arasındaki bedeli gözler önüne serer. Huxley, teknolojinin insan doğasını şekillendirme gücünü çarpıcı bir toplumsal öngörüyle tartışır.'
   },
   {
@@ -393,7 +394,7 @@ const YEDEK_KITAPLAR = [
     yil: 1968,
     sayfa: 216,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/13617691-M.jpg',
+    kapak: '',
     ozet: 'Adalarla bezeli Yerdeniz dünyasında olağanüstü büyü yeteneğine sahip genç Ged, kibrinin yol açtığı bir hatayla karanlık bir gölgeyi serbest bırakır. Kendisini kovalayan bu gölgeyle yüzleşmek için uçsuz bucaksız denizlerde tehlikeli bir olgunlaşma yolculuğuna çıkar. Le Guin, gerçek gücün doğaya hükmetmekte değil kendi gölgeni kabullenip dengeyi korumakta yattığını anlatır.'
   },
   {
@@ -415,7 +416,7 @@ const YEDEK_KITAPLAR = [
     yil: 2011,
     sayfa: 656,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/12374726-M.jpg',
+    kapak: '',
     ozet: 'Kırkı aşkın görüşme ve yüzlerce tanıklıkla hazırlanan kapsamlı biyografi, kişisel bilgisayar ve mobil tasarım devrimine yön veren Steve Jobs\'un inişli çıkışlı yaşamını aktarır. Mükemmeliyetçilik tutkusu, tasarım ile mühendisliği buluşturma vizyonu ve zorlu kişiliği tüm yönleriyle dengeli biçimde ele alınır. Isaacson, teknoloji tarihini değiştiren ürünlerin arkasındaki yaratıcı gerilimi canlı bir dille anlatır.'
   },
   {
@@ -437,7 +438,7 @@ const YEDEK_KITAPLAR = [
     yil: 1936,
     sayfa: 360,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/6757946-M.jpg',
+    kapak: '',
     ozet: 'Taş Devri\'nden yirminci yüzyıla uzanan insanlık serüveni, tarih bilgisini kuru tarih ezberinden kurtarıp canlı bir hikâye anlatımına dönüştürür. Farklı uygarlıkların, inançların, sanatların ve buluşların birbirini nasıl etkilediği her yaştan okurun keyifle izleyebileceği bir akıcılıkla aktarılır. Gombrich, geçmişi anlamaya çalışırken empati ve eleştirel bakış açısının önemini vurgular.'
   },
   {
@@ -448,7 +449,7 @@ const YEDEK_KITAPLAR = [
     yil: 2015,
     sayfa: 672,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/8963642-M.jpg',
+    kapak: '',
     ozet: 'Dünya tarihini yalnızca Batı merkezli okumak yerine Akdeniz\'den Çin\'e uzanan kadim ticaret ve kültür koridorunu anlatının odağına yerleştirir. İpek, baharat, dinler, salgınlar ve fikirlerin bu yollar boyunca nasıl taşınıp imparatorlukların kaderini değiştirdiğini gösterir. Frankopan, antik çağlardan günümüz jeopolitiğine uzanan geniş bir tarihsel çerçeve sunar.'
   },
   {
@@ -470,7 +471,7 @@ const YEDEK_KITAPLAR = [
     yil: 1991,
     sayfa: 528,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/223463-M.jpg',
+    kapak: '',
     ozet: 'On dört yaşındaki Sofie\'nin posta kutusunda bulduğu gizemli mektuplar, Antik Yunan\'dan modern çağa uzanan heyecan verici bir felsefe yolculuğunu başlatır. Merak duygusunu merkeze alan gizemli anlatı, Sokrates\'ten Kant\'a kadar büyük düşünürlerin temel sorularını roman kurgusu içinde anlaşılır kılar. Gaarder, felsefeyi akademik duvarların dışına çıkarıp herkes için merak uyandırıcı bir serüvene dönüştürür.'
   },
   {
@@ -481,7 +482,7 @@ const YEDEK_KITAPLAR = [
     yil: 1762,
     sayfa: 168,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/6581958-M.jpg',
+    kapak: '',
     ozet: 'Meşru siyasi otoritenin kaba kuvvete değil yurttaşların özgür iradeyle kurduğu ortak uzlaşıya dayanması gerektiğini savunan klasik siyaset felsefesi eseri. Genel irade, halk egemenliği ve yurttaşlık hakları gibi kavramları berrak bir akıl yürütmeyle temellendirir. Aydınlanma düşüncesine ve modern demokrasi kuramlarına yön veren temel metinler arasında yer alır.'
   },
   {
@@ -492,7 +493,7 @@ const YEDEK_KITAPLAR = [
     yil: 1956,
     sayfa: 160,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/4741809-M.jpg',
+    kapak: '',
     ozet: 'Psikanalist Erich Fromm, sevginin yalnızca rastlantısal bir duygu değil özen, sorumluluk, saygı ve bilgi gerektiren öğrenilebilir bir sanat olduğunu savunur. Tüketim toplumunun insan ilişkilerini nesneleştiren yapısına karşı gerçek yakınlığın ve olgunlaşmanın koşullarını inceler. Kendini tanımayı ve başkalarına içtenlikle bağlanmayı derinlemesine düşündüren yalın bir psikoloji klasiğidir.'
   },
   {
@@ -503,7 +504,7 @@ const YEDEK_KITAPLAR = [
     yil: 1859,
     sayfa: 502,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/7153600-M.jpg',
+    kapak: '',
     ozet: 'Charles Darwin, yıllar süren doğa gözlemleri ve Beagle yolculuğundaki bulgularına dayanarak canlı çeşitliliğinin doğal seçilim yoluyla nasıl evrildiğini açıklar. Ortak ata fikrini ve çevresel uyum mekanizmalarını sabırlı örneklerle kanıtlayarak modern biyolojinin temellerini atar. Bilimsel düşünce tarihinde doğaya bakışımızı kökten dönüştüren kurucu başyapıtlardan biridir.'
   },
   {
@@ -514,7 +515,7 @@ const YEDEK_KITAPLAR = [
     yil: 1979,
     sayfa: 777,
     puan: 4.8,
-    kapak: 'https://covers.openlibrary.org/b/id/14368453-M.jpg',
+    kapak: '',
     ozet: 'Matematikçi Kurt Gödel\'in eksiklik teoremi, ressam M.C. Escher\'in imkânsız çizimleri ve besteci J.S. Bach\'ın fügleri üzerinden insan bilincinin ve yapay zekânın doğası incelenir. Öz-gönderimli sistemlerin ve garip döngülerin anlamsız sembollerden nasıl zihin üretebileceği yaratıcı diyaloglarla anlatılır. Bilgisayar bilimi, mantık ve sanatı buluşturan eşsiz bir entelektüel keşif kitabıdır.'
   },
   {
@@ -525,7 +526,7 @@ const YEDEK_KITAPLAR = [
     yil: 2008,
     sayfa: 464,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/8065615-M.jpg',
+    kapak: '',
     ozet: 'Yazılım geliştirmenin yalnızca çalışan kod yazmaktan ibaret olmadığını, başka geliştiricilerin kolayca okuyup sürdürebileceği yalın tasarım ilkeleri gerektirdiğini anlatır. Anlamlı isimlendirme, küçük tek amaçlı fonksiyonlar ve düzenli yeniden yapılandırma pratikleri gerçek vaka örnekleriyle gösterilir. Mesleki zanaat bilincini pekiştirmek isteyen her yazılımcı için temel bir mühendislik rehberidir.'
   },
   {
@@ -536,7 +537,7 @@ const YEDEK_KITAPLAR = [
     yil: 2015,
     sayfa: 432,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/10225939-M.jpg',
+    kapak: '',
     ozet: 'Teorik fizikçi Christophe Galfard, okuyucuyu bir düşünce yolculuğuna çıkararak Ay yüzeyinden kara deliklerin ufkuna ve atom altı parçacıkların tuhaf dünyasına götürür. Görelilik, kuantum mekaniği ve kozmoloji kavramları tek bir matematiksel formül kullanılmadan görsel bir hayal gücüyle açıklanır. Modern fiziğin büyük sorularını herkesin anlayabileceği sürükleyici bir anlatıya dönüştürür.'
   },
   {
@@ -547,7 +548,7 @@ const YEDEK_KITAPLAR = [
     yil: 2016,
     sayfa: 296,
     puan: 4.7,
-    kapak: 'https://covers.openlibrary.org/b/id/7988607-M.jpg',
+    kapak: '',
     ozet: 'Sürekli bildirimlerle bölünen dijital çalışma ortamında dikkati dağıtmadan derinleşebilme becerisinin neden giderek daha değerli hâle geldiğini inceler. Yüzeysel işlerle derin çalışmayı birbirinden ayırarak zihinsel kapasiteyi koruyan uygulanabilir rutinler önerir. Üretkenliği hızlanmakta değil odaklanmış zaman blokları inşa etmekte arayanlar için pratik bir yol haritası sunar.'
   },
   {
@@ -558,7 +559,7 @@ const YEDEK_KITAPLAR = [
     yil: 2006,
     sayfa: 320,
     puan: 4.6,
-    kapak: 'https://covers.openlibrary.org/b/id/746414-M.jpg',
+    kapak: '',
     ozet: 'Psikolog Carol Dweck, zekâ ve yeteneğin doğuştan sabit kaldığına inanan sabit zihin yapısı ile çaba ve öğrenmeyle gelişebileceğini gören gelişim odaklı zihin yapısını karşılaştırır. Eğitimden spora, iş hayatından ikili ilişkilere kadar başarısızlık karşısındaki tutumlarımızın sonuçları nasıl belirlediğini araştırmalarla gösterir. Hataları bir tehdit değil öğrenme fırsatı olarak görmeyi sağlayan kalıcı bir perspektif kazandırır.'
   },
   {
@@ -569,10 +570,635 @@ const YEDEK_KITAPLAR = [
     yil: 1997,
     sayfa: 160,
     puan: 4.5,
-    kapak: 'https://covers.openlibrary.org/b/id/924521-M.jpg',
+    kapak: '',
     ozet: 'Kadim Toltek bilgeliğinden ilham alan eser, insanın zihninde taşıdığı sınırlayıcı inançları geride bırakması için dört sade yaşam ilkesi önerir. Sözüne sadık kalmak, hiçbir şeyi kişisel algılamamak, varsayımda bulunmamak ve her zaman elinden gelenin en iyisini yapmak günlük ilişkileri dönüştürür. Yalın anlatımıyla içsel özgürlüğü ve zihinsel berraklığı destekleyen pratik bir kılavuzdur.'
   }
 ];
+
+/* Dil Desteği: TR / EN sözlüğü ve çeviri yardımcıları */
+const CEVIRILER = {
+  tr: {
+    // Sayfa başlıkları
+    'sayfa.ana': 'KitapRotası | Ana Sayfa',
+    'sayfa.katalog': 'KitapRotası | Kitap Kataloğu',
+    'sayfa.oner': 'KitapRotası | Kitap Öner',
+    'sayfa.test': 'KitapRotası | Karakter Testi',
+    // Ortak menü ve alt bilgi
+    'menu.etiket': 'Ana menü',
+    'menu.dugme': 'Menüyü aç veya kapat',
+    'menu.ana': 'Ana Sayfa',
+    'menu.katalog': 'Katalog',
+    'menu.oner': 'Kitap Öner',
+    'menu.test': 'Karakter Testi',
+    'menu.dil': 'TR / EN: İngilizce görünüm',
+    'menu.temaKaranlik': 'Karanlık temaya geç',
+    'menu.temaAcik': 'Açık temaya geç',
+    'altBilgi.metin': '© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi',
+    // Kategoriler ve okuma durumları
+    'kategori.tumu': 'Tümü',
+    'kategori.klasikler': 'Dünya Klasikleri',
+    'kategori.turk-edebiyati': 'Türk Edebiyatı',
+    'kategori.fantastik': 'Bilim Kurgu & Fantastik',
+    'kategori.tarih': 'Tarih & Biyografi',
+    'kategori.felsefe': 'Felsefe & Psikoloji',
+    'kategori.bilim': 'Bilim & Teknoloji',
+    'kategori.kisisel-gelisim': 'Kişisel Gelişim',
+    'durum.okuyacagim': 'Okuyacağım',
+    'durum.okuyorum': 'Okuyorum',
+    'durum.okudum': 'Okudum',
+    'genel.metin': '{metin}',
+    // Ana sayfa
+    'ana.vitrinEtiket': 'Öne çıkan vitrin',
+    'ana.gorselAlt': 'Dolunayın altında, denizin ortasında ışıkları yanan Kız Kulesi ve kuleye uzanan aydınlık yol',
+    'ana.siginak': 'Kişisel Okuma Sığınağınız',
+    'ana.aciklama': 'Satırların arasında zamana meydan okuyan hikâyelerle buluşun; klasiklerden yıldızlara uzanan kişisel okuma yolculuğunuz burada başlar.',
+    'ana.kesfet': 'Kataloğu Keşfet',
+    'ana.kisayollar': 'Hızlı kategori kısayolları',
+    'ana.klasikAlt': 'Edebiyatın zamansız başyapıtları',
+    'ana.bilimKurgu': 'Bilim Kurgu',
+    'ana.bilimKurguAlt': 'Uzak galaksiler ve yeni evrenler',
+    'ana.felsefeAlt': 'İnsan zihni ve anlam arayışı',
+    'ana.posta': 'Haftanın Okuma Postası',
+    'ana.postaAlt': 'Posta kutumuzdan sizin için özenle seçilen yüksek puanlı eserler zarflarından çıkıyor.',
+    'ana.yukleniyor': 'Haftanın seçkisi yükleniyor...',
+    'ana.secki': 'Katalogdaki en yüksek puanlı {sayi} eser listeleniyor.',
+    'ana.hata': 'Kitaplar yüklenirken bir sorun oluştu. Lütfen sayfayı bir yerel sunucu üzerinden açtığınızdan emin olun.',
+    // Okuma rutini
+    'rutin.etiket': 'Okuma Rutinim ve Kütüphane İstatistikleri',
+    'rutin.baslik': 'Okuma Rutinim',
+    'rutin.aciklama': 'Kişisel arşivinizdeki okuma durumları, yıllık hedefiniz ve favori seçimleriniz.',
+    'rutin.toplam': 'Toplam Kitap',
+    'rutin.kategori': 'Farklı Kategori',
+    'rutin.favori': 'Favori Kitaplarım',
+    'rutin.sayaclar': 'Okuma durumu sayaçları',
+    'rutin.hedef': 'Yıllık Okuma Hedefim',
+    'rutin.hedefAzalt': 'Yıllık hedefi azalt',
+    'rutin.hedefArtir': 'Yıllık hedefi artır',
+    'rutin.hedefYuzde': '{okunan} / {hedef} kitap (%{yuzde})',
+    'rutin.favoriTur': 'Favori Türün:',
+    'rutin.belirsiz': 'Henüz belirlenmedi',
+    // Alıntı defteri ve pano
+    'alinti.defter': 'Alıntı Defterim',
+    'alinti.bos': 'Henüz kayıtlı alıntınız yok. Katalogdaki bir kitabın detayından beğendiğiniz cümleleri kaydedebilirsiniz.',
+    'alinti.toplam': 'Defterinizde toplam {sayi} alıntı kayıtlı.',
+    'alinti.kaynak': '{kitap} • s. {sayfa}',
+    'alinti.kopya': '"{alinti}" — {kitap} (s. {sayfa})',
+    'alinti.kopyala': 'Kopyala',
+    'alinti.sil': 'Sil',
+    'pano.kopyalandi': 'Kopyalandı ✓',
+    'pano.desteklenmiyor': 'Pano Desteklenmiyor',
+    'pano.hata': 'Kopyalanamadı',
+    // Kitap kartı
+    'kart.oneriEtiketi': '{kategori} • Öneri',
+    'kart.puanin': 'Senin Puanın: ★ {puan}/5',
+    'kart.sayfa': '{yil} • {sayfa} sayfa',
+    'kart.topluluk': '{yil} • Topluluk Önerisi',
+    'kart.detaylar': 'Detaylar',
+    'kart.favoride': '♥ Favoride',
+    'kart.favoriEkle': '♡ Favorilere Ekle',
+    'kart.kapakAlt': '{baslik} - {yazar} kitap kapağı',
+    'veri.yerelMod': 'Yerel mod: yedek kitap listesi gösteriliyor.',
+    // Katalog
+    'katalog.baslik': 'Kitap Kataloğu',
+    'katalog.aciklama': 'Kategorilere göre filtreleyin, kitap veya yazar arayın ve beğendiğiniz eserleri favorilerinize ekleyin.',
+    'katalog.filtreEtiket': 'Arama ve Filtreleme',
+    'katalog.ara': 'Kitap veya Yazar Ara',
+    'katalog.araOrnek': 'Kitap adı veya yazar yazın...',
+    'katalog.kategoriler': 'Kategori filtreleri',
+    'katalog.favorilerim': 'Favorilerim',
+    'katalog.durum': 'Okuma Durumu:',
+    'katalog.durumEtiket': 'Okuma durumuna göre filtrele',
+    'katalog.atanmamis': 'Durum Atanmamış',
+    'katalog.sirala': 'Sırala:',
+    'katalog.varsayilan': 'Varsayılan',
+    'katalog.siraBaslik': 'Başlığa Göre (A-Z)',
+    'katalog.siraPuan': 'Puana Göre (Azalan)',
+    'katalog.siraYil': 'Yıla Göre (Azalan)',
+    'katalog.yukleniyor': 'Kitap kataloğu yükleniyor...',
+    'katalog.bulunamadi': 'Aramanızla eşleşen kitap bulunamadı.',
+    'katalog.toplam': 'Toplam {sayi} kitap listeleniyor.',
+    'katalog.hata': 'Katalog verisi yüklenirken bir hata oluştu. Lütfen sayfayı bir yerel sunucu üzerinden çalıştırın.',
+    // Kitap detay penceresi
+    'modal.kapat': 'Pencereyi kapat',
+    'modal.meta': '{kategori} • {yil} • {sayfa} sayfa • ★ {puan}',
+    'modal.metaTopluluk': '{kategori} • {yil} • Topluluk Önerisi • ★ {puan}',
+    'modal.kisisel': 'Kişisel okuma takibi ve notlar',
+    'modal.durum': 'Okuma Durumu',
+    'modal.durumSecimi': 'Okuma durumu seçimi',
+    'modal.puan': 'Kişisel Puanım',
+    'modal.puansiz': 'Henüz puanlanmadı',
+    'modal.yildizlar': 'Kişisel yıldız puanı',
+    'modal.yildiz1': '1 yıldız ver',
+    'modal.yildiz2': '2 yıldız ver',
+    'modal.yildiz3': '3 yıldız ver',
+    'modal.yildiz4': '4 yıldız ver',
+    'modal.yildiz5': '5 yıldız ver',
+    'modal.not': 'Kişisel Okuma Notum',
+    'modal.notOrnek': 'Bu kitap hakkındaki kişisel notunuzu yazın...',
+    'modal.notKaydet': 'Notu Kaydet',
+    'modal.notKaydedildi': 'Kişisel notunuz kaydedildi.',
+    'modal.notTemizlendi': 'Kişisel not temizlendi.',
+    'modal.notHata': 'Not kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+    'modal.alinti': 'Bu Kitaptan Alıntı Kaydet',
+    'modal.alintiOrnek': 'Beğendiğiniz alıntı cümlesini yazın...',
+    'modal.sayfa': 'Sayfa',
+    'modal.istegeBagli': 'İsteğe bağlı',
+    'modal.alintiKaydet': 'Alıntıyı Kaydet',
+    'modal.alintiKaydedildi': 'Alıntınız Alıntı Defterine kaydedildi.',
+    'modal.alintiBos': 'Lütfen boş olmayan bir alıntı yazınız.',
+    'modal.alintiHata': 'Alıntı kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+    'modal.benzerEtiket': 'Benzer kitap önerileri',
+    'modal.benzer': 'Bunu Okuduysan Bunları da Sevebilirsin',
+    // Topluluk önerisini silme
+    'sil.dugme': 'Öneriyi Sil',
+    'sil.onay': 'Emin misin?',
+    'sil.dugmeEtiket': '{baslik} önerisini sil',
+    'sil.onayEtiket': 'Emin misin? {baslik} önerisini silmek için tekrar bas',
+    'sil.tamam': 'Öneri silindi',
+    'sil.hata': 'Öneri silinemedi. Tarayıcı depolamasına erişilemiyor.',
+    // Kitap öner
+    'oner.baslik': 'Yeni Kitap Öner',
+    'oner.aciklama': 'Kataloğa eklenmesini istediğiniz kitapları aşağıdaki formu kullanarak paylaşabilirsiniz.',
+    'oner.kitap': 'Kitap Adı',
+    'oner.kitapOrnek': 'Örn. Beyaz Geceler',
+    'oner.kitapHata': 'Kitap adı en az 2 karakter olmalıdır.',
+    'oner.yazar': 'Yazar Adı',
+    'oner.yazarOrnek': 'Örn. Fyodor Dostoyevski',
+    'oner.yazarHata': 'Yazar adı en az 2 karakter olmalıdır.',
+    'oner.kategori': 'Kategori',
+    'oner.kategoriSec': 'Kategori seçiniz...',
+    'oner.kategoriHata': 'Lütfen bir kategori seçiniz.',
+    'oner.oneren': 'Öneren Kişi (Ad veya Rumuz)',
+    'oner.onerenOrnek': 'Örn. Ayşe Yılmaz',
+    'oner.onerenHata': 'Öneren kişi adı en az 2 karakter olmalıdır.',
+    'oner.not': 'Öneri Notu',
+    'oner.notOrnek': 'Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)...',
+    'oner.notHata': 'Öneri notu 10 ile 300 karakter arasında olmalıdır.',
+    'oner.gonder': 'Öneriyi Gönder',
+    'oner.formHata': 'Lütfen formdaki hatalı alanları düzeltiniz.',
+    'oner.kayitHata': 'Öneri kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+    'oner.basarili': 'Teşekkürler! Kitap öneriniz kaydedildi ve listeye eklendi.',
+    'oner.topluluk': 'Topluluktan Gelen Öneriler',
+    'oner.bos': 'Henüz topluluk önerisi bulunmuyor. İlk kitabı siz önerin!',
+    'oner.toplam': 'Topluluk tarafından paylaşılan {sayi} kitap önerisi listeleniyor.',
+    'oner.gonderen': 'Öneren: {isim}',
+    'oner.anonim': 'Anonim',
+    // Karakter testi arayüzü
+    'test.etiket': '10 Soruluk Kişilik Testi',
+    'test.baslik': 'Hangi Kitap Karakterisin?',
+    'test.aciklama': 'Okuma alışkanlıklarından hayallerine kadar 10 eğlenceli soruyu yanıtla, sana en çok benzeyen kitap karakterini keşfet.',
+    'test.girisEtiket': 'Teste başlangıç',
+    'test.giris': 'Her soruda sana en yakın gelen şıkkı seç. Doğru ya da yanlış cevap yok; istediğin zaman geri dönüp cevabını değiştirebilirsin.',
+    'test.basla': 'Teste Başla',
+    'test.sorularEtiket': 'Test soruları',
+    'test.ilerlemeEtiket': 'Test ilerlemesi',
+    'test.ilerleme': 'Soru {no} / {toplam}',
+    'test.ilerlemeDeger': '{toplam} sorudan {sayi} tanesi cevaplandı',
+    'test.geri': '← Geri',
+    'test.geriEtiket': 'Geri: Önceki soruya dön',
+    'test.sonucEtiket': 'Test sonucu',
+    'test.senin': 'Senin karakterin',
+    'test.incele': 'Kitabı Katalogda İncele',
+    'test.kopyala': 'Sonucu Kopyala',
+    'test.tekrar': 'Testi Tekrar Çöz',
+    'test.sonSonuc': 'Son sonucun: {ad} — {unvan}',
+    'test.sonSonucTarih': 'Son sonucun: {ad} — {unvan} ({tarih})',
+    'test.kitabi': 'Kitabı: {baslik} — {yazar}',
+    'test.kitapYok': 'Bu karakterin kitabı katalogda yer alıyor.',
+    'test.kitapAdiYok': 'Katalogdaki kitabı',
+    'test.paylasim': 'KitapRotası Karakter Testi sonucum: {ad} — {unvan} ({kitap}). Sen hangi kitap karakterisin?',
+    // Karakterler
+    'test.bilge.unvan': 'Bilge Yol Gösterici',
+    'test.bilge.aciklama': 'Sabırlı, meraklı ve sakinsin. İnsanlar zor anlarında sana gelir; çünkü sen yalnızca cevap vermez, doğru soruyu da sordurursun. Acele etmezsin ama her zaman tam zamanında ortaya çıkarsın.',
+    'test.stratejist.unvan': 'Sabırlı Stratejist',
+    'test.stratejist.aciklama': 'Planlı, dikkatli ve kararlısın. Hedefini bir kez belirlediğinde adım adım ilerler, kimsenin fark etmediği ayrıntıları görürsün. En büyük gücün sabrın ve soğukkanlılığın.',
+    'test.ozgur.unvan': 'Özgür Ruhlu Maceracı',
+    'test.ozgur.aciklama': 'Cesur, içten ve kıpır kıpırsın. Kalıplara sığmaz, yeni yerleri ve insanları keşfetmeyi seversin. Düştüğünde bile gülümseyerek ayağa kalkmayı bilirsin.',
+    'test.vizyoner.unvan': 'Geleceği Gören Vizyoner',
+    'test.vizyoner.aciklama': 'Büyük resmi görür, yarını bugünden düşünürsün. Sorumluluk almaktan çekinmez, çevrendekilere yön verirsin. Hayallerin büyük ama ayakların yere basıyor.',
+    // Karakter testi soruları ve şıkları
+    'test.s1': 'Plansız bir cumartesi sabahı uyandın. İlk ne yaparsın?',
+    'test.s1.a': 'Çayımı demleyip yarım kalan kitabıma dönerim.',
+    'test.s1.b': 'Haftanın yapılacaklar listesini çıkarıp sırayla bitiririm.',
+    'test.s1.c': 'Çantamı kapıp hiç gitmediğim bir semte giderim.',
+    'test.s1.d': 'Yıllardır kafamda olan projeye ilk adımı atarım.',
+    'test.s2': 'Arkadaş grubunda genelde hangi roldesin?',
+    'test.s2.a': 'Planı yapan, rezervasyonu ayarlayan kişi.',
+    'test.s2.b': '"Beş yıl sonra ne yapıyor olacağız?" diye soran kişi.',
+    'test.s2.c': 'Herkesin dertleştiği, akıl danışılan kişi.',
+    'test.s2.d': 'Ortamı neşelendiren, ani fikirler atan kişi.',
+    'test.s3': 'Bir kitapçıda kaybolsan hangi rafın önünde bulunursun?',
+    'test.s3.a': 'Gezi yazıları ve macera romanları.',
+    'test.s3.b': 'Felsefe kitapları ve eski efsaneler.',
+    'test.s3.c': 'Bilim kurgu ve geleceğin bilimi.',
+    'test.s3.d': 'Polisiye ve gerilim.',
+    'test.s4': 'Biri sana haksızlık etti. Tepkin ne olur?',
+    'test.s4.a': 'Unutmam; doğru zamanı bekler, hesabını sakince sorarım.',
+    'test.s4.b': 'Anında söylerim, içimde tutamam.',
+    'test.s4.c': 'Büyük resimde bunu bir ders olarak görür, yoluma bakarım.',
+    'test.s4.d': 'Önce sakinleşir, neden böyle davrandığını anlamaya çalışırım.',
+    'test.s5': 'Bir günlüğüne süper gücün olsa hangisini seçerdin?',
+    'test.s5.a': 'Geleceği görebilmek.',
+    'test.s5.b': 'Bir anda istediğim şehre ışınlanmak.',
+    'test.s5.c': 'Herkesin bir sonraki hamlesini önceden bilmek.',
+    'test.s5.d': 'Geçmişte yazılmış her kitabı okumuş olmak.',
+    'test.s6': 'Zor bir sınav haftası geldi. Nasıl çalışırsın?',
+    'test.s6.a': 'Konuyu gerçekten anlayana kadar derinlemesine okurum.',
+    'test.s6.b': 'Son gece kahve ve müzikle çalışma maratonuna girerim.',
+    'test.s6.c': 'Dakika dakika plan yapar, takvime sadık kalırım.',
+    'test.s6.d': 'Hangi konuların önemli olduğunu sezip onlara odaklanırım.',
+    'test.s7': 'Hayalindeki ev nerede?',
+    'test.s7.a': 'Denize bakan, gizli geçitleri olan eski bir köşkte.',
+    'test.s7.b': 'Çölün ortasında, yıldızları izleyen bir gözlemevinde.',
+    'test.s7.c': 'Ormanın kenarında, kütüphanesi olan taş bir kulübede.',
+    'test.s7.d': 'Her yıl başka bir ülkede, küçük bir çatı katında.',
+    'test.s8': 'Hangi söz sana en çok yakışır?',
+    'test.s8.a': '"Kalbinin sesi en iyi pusulandır."',
+    'test.s8.b': '"Yarını bugünden kuran kazanır."',
+    'test.s8.c': '"Acele eden yolda kalır."',
+    'test.s8.d': '"Sabır, en keskin kılıçtır."',
+    'test.s9': 'Bir grup projesinde işler ters gitti. Ne yaparsın?',
+    'test.s9.a': 'Projenin asıl amacını hatırlatıp ekibe yeniden yön veririm.',
+    'test.s9.b': 'Herkesi toplayıp sakince ne öğrendiğimizi konuşuruz.',
+    'test.s9.c': 'Hemen B planını devreye sokarım; zaten hazırdı.',
+    'test.s9.d': 'Moralimi bozmadan yaratıcı bir çıkış yolu ararım.',
+    'test.s10': 'Bir kitabın son sayfasını kapattığında ne hissedersin?',
+    'test.s10.a': 'Karakterlerle vedalaşmanın burukluğunu.',
+    'test.s10.b': 'Olay örgüsünü kafamda yeniden çözme isteğini.',
+    'test.s10.c': '"Ya devamı böyle olsaydı?" diye yeni kurgular kurmayı.',
+    'test.s10.d': 'Yeni bir şey öğrenmiş olmanın huzurunu.'
+  },
+  en: {
+    // Sayfa başlıkları
+    'sayfa.ana': 'KitapRotası | Home',
+    'sayfa.katalog': 'KitapRotası | Book Catalog',
+    'sayfa.oner': 'KitapRotası | Suggest a Book',
+    'sayfa.test': 'KitapRotası | Character Quiz',
+    // Ortak menü ve alt bilgi
+    'menu.etiket': 'Main menu',
+    'menu.dugme': 'Open or close the menu',
+    'menu.ana': 'Home',
+    'menu.katalog': 'Catalog',
+    'menu.oner': 'Suggest a Book',
+    'menu.test': 'Character Quiz',
+    'menu.dil': 'TR / EN: English view',
+    'menu.temaKaranlik': 'Switch to dark theme',
+    'menu.temaAcik': 'Switch to light theme',
+    'altBilgi.metin': '© 2026 KitapRotası — CEN303 Web and Mobile Programming Final Project',
+    // Kategoriler ve okuma durumları
+    'kategori.tumu': 'All',
+    'kategori.klasikler': 'World Classics',
+    'kategori.turk-edebiyati': 'Turkish Literature',
+    'kategori.fantastik': 'Sci-Fi & Fantasy',
+    'kategori.tarih': 'History & Biography',
+    'kategori.felsefe': 'Philosophy & Psychology',
+    'kategori.bilim': 'Science & Technology',
+    'kategori.kisisel-gelisim': 'Personal Growth',
+    'durum.okuyacagim': 'To Read',
+    'durum.okuyorum': 'Reading',
+    'durum.okudum': 'Finished',
+    'genel.metin': '{metin}',
+    // Ana sayfa
+    'ana.vitrinEtiket': 'Featured showcase',
+    'ana.gorselAlt': 'The Maiden\'s Tower with its lights on in the middle of the sea under a full moon, and a bright path leading to it',
+    'ana.siginak': 'Your Personal Reading Haven',
+    'ana.aciklama': 'Meet stories that stand the test of time; your personal reading journey, from the classics to the stars, begins here.',
+    'ana.kesfet': 'Explore the Catalog',
+    'ana.kisayollar': 'Quick category shortcuts',
+    'ana.klasikAlt': 'Timeless masterpieces of literature',
+    'ana.bilimKurgu': 'Science Fiction',
+    'ana.bilimKurguAlt': 'Distant galaxies and new universes',
+    'ana.felsefeAlt': 'The human mind and the search for meaning',
+    'ana.posta': 'Reading Mail of the Week',
+    'ana.postaAlt': 'Highly rated books, carefully picked for you, are coming out of their envelopes.',
+    'ana.yukleniyor': 'Loading this week\'s selection...',
+    'ana.secki': 'Showing the top {sayi} highest-rated books in the catalog.',
+    'ana.hata': 'Something went wrong while loading the books. Please make sure you open the page through a local server.',
+    // Okuma rutini
+    'rutin.etiket': 'My Reading Routine and Library Statistics',
+    'rutin.baslik': 'My Reading Routine',
+    'rutin.aciklama': 'Reading statuses, yearly goal and favorite picks from your personal archive.',
+    'rutin.toplam': 'Total Books',
+    'rutin.kategori': 'Categories',
+    'rutin.favori': 'My Favorite Books',
+    'rutin.sayaclar': 'Reading status counters',
+    'rutin.hedef': 'My Yearly Reading Goal',
+    'rutin.hedefAzalt': 'Decrease yearly goal',
+    'rutin.hedefArtir': 'Increase yearly goal',
+    'rutin.hedefYuzde': '{okunan} / {hedef} books ({yuzde}%)',
+    'rutin.favoriTur': 'Your Favorite Genre:',
+    'rutin.belirsiz': 'Not determined yet',
+    // Alıntı defteri ve pano
+    'alinti.defter': 'My Quote Notebook',
+    'alinti.bos': 'You have no saved quotes yet. You can save sentences you like from a book\'s details in the catalog.',
+    'alinti.toplam': 'Quotes saved in your notebook: {sayi}',
+    'alinti.kaynak': '{kitap} • p. {sayfa}',
+    'alinti.kopya': '"{alinti}" — {kitap} (p. {sayfa})',
+    'alinti.kopyala': 'Copy',
+    'alinti.sil': 'Delete',
+    'pano.kopyalandi': 'Copied ✓',
+    'pano.desteklenmiyor': 'Clipboard Not Supported',
+    'pano.hata': 'Could Not Copy',
+    // Kitap kartı
+    'kart.oneriEtiketi': '{kategori} • Suggestion',
+    'kart.puanin': 'Your Rating: ★ {puan}/5',
+    'kart.sayfa': '{yil} • {sayfa} pages',
+    'kart.topluluk': '{yil} • Community Suggestion',
+    'kart.detaylar': 'Details',
+    'kart.favoride': '♥ In Favorites',
+    'kart.favoriEkle': '♡ Add to Favorites',
+    'kart.kapakAlt': '{baslik} - {yazar} book cover',
+    'veri.yerelMod': 'Local mode: showing fallback book list.',
+    // Katalog
+    'katalog.baslik': 'Book Catalog',
+    'katalog.aciklama': 'Filter by category, search for a book or author, and add the works you like to your favorites.',
+    'katalog.filtreEtiket': 'Search and Filters',
+    'katalog.ara': 'Search for a Book or Author',
+    'katalog.araOrnek': 'Type a book title or author...',
+    'katalog.kategoriler': 'Category filters',
+    'katalog.favorilerim': 'My Favorites',
+    'katalog.durum': 'Reading Status:',
+    'katalog.durumEtiket': 'Filter by reading status',
+    'katalog.atanmamis': 'No Status',
+    'katalog.sirala': 'Sort:',
+    'katalog.varsayilan': 'Default',
+    'katalog.siraBaslik': 'By Title (A-Z)',
+    'katalog.siraPuan': 'By Rating (High to Low)',
+    'katalog.siraYil': 'By Year (Newest First)',
+    'katalog.yukleniyor': 'Loading the book catalog...',
+    'katalog.bulunamadi': 'No books match your search.',
+    'katalog.toplam': 'Books listed: {sayi}',
+    'katalog.hata': 'An error occurred while loading the catalog data. Please run the page through a local server.',
+    // Kitap detay penceresi
+    'modal.kapat': 'Close the window',
+    'modal.meta': '{kategori} • {yil} • {sayfa} pages • ★ {puan}',
+    'modal.metaTopluluk': '{kategori} • {yil} • Community Suggestion • ★ {puan}',
+    'modal.kisisel': 'Personal reading tracker and notes',
+    'modal.durum': 'Reading Status',
+    'modal.durumSecimi': 'Reading status selection',
+    'modal.puan': 'My Rating',
+    'modal.puansiz': 'Not rated yet',
+    'modal.yildizlar': 'Personal star rating',
+    'modal.yildiz1': 'Give 1 star',
+    'modal.yildiz2': 'Give 2 stars',
+    'modal.yildiz3': 'Give 3 stars',
+    'modal.yildiz4': 'Give 4 stars',
+    'modal.yildiz5': 'Give 5 stars',
+    'modal.not': 'My Reading Note',
+    'modal.notOrnek': 'Write your personal note about this book...',
+    'modal.notKaydet': 'Save Note',
+    'modal.notKaydedildi': 'Your personal note has been saved.',
+    'modal.notTemizlendi': 'Personal note cleared.',
+    'modal.notHata': 'The note could not be saved. Check your browser storage and try again.',
+    'modal.alinti': 'Save a Quote from This Book',
+    'modal.alintiOrnek': 'Write the quote you liked...',
+    'modal.sayfa': 'Page',
+    'modal.istegeBagli': 'Optional',
+    'modal.alintiKaydet': 'Save Quote',
+    'modal.alintiKaydedildi': 'Your quote has been saved to the Quote Notebook.',
+    'modal.alintiBos': 'Please write a quote first.',
+    'modal.alintiHata': 'The quote could not be saved. Check your browser storage and try again.',
+    'modal.benzerEtiket': 'Similar book recommendations',
+    'modal.benzer': 'If You Read This, You May Also Like',
+    // Topluluk önerisini silme
+    'sil.dugme': 'Delete Suggestion',
+    'sil.onay': 'Are you sure?',
+    'sil.dugmeEtiket': 'Delete Suggestion: {baslik}',
+    'sil.onayEtiket': 'Are you sure? Press again to delete the suggestion {baslik}',
+    'sil.tamam': 'Suggestion deleted',
+    'sil.hata': 'The suggestion could not be deleted. Browser storage is not accessible.',
+    // Kitap öner
+    'oner.baslik': 'Suggest a New Book',
+    'oner.aciklama': 'Use the form below to share books you would like to see in the catalog.',
+    'oner.kitap': 'Book Title',
+    'oner.kitapOrnek': 'E.g. White Nights',
+    'oner.kitapHata': 'The book title must be at least 2 characters long.',
+    'oner.yazar': 'Author Name',
+    'oner.yazarOrnek': 'E.g. Fyodor Dostoevsky',
+    'oner.yazarHata': 'The author name must be at least 2 characters long.',
+    'oner.kategori': 'Category',
+    'oner.kategoriSec': 'Select a category...',
+    'oner.kategoriHata': 'Please select a category.',
+    'oner.oneren': 'Suggested By (Name or Nickname)',
+    'oner.onerenOrnek': 'E.g. Jane Smith',
+    'oner.onerenHata': 'The name must be at least 2 characters long.',
+    'oner.not': 'Suggestion Note',
+    'oner.notOrnek': 'Briefly explain why you suggest this book (10-300 characters)...',
+    'oner.notHata': 'The suggestion note must be between 10 and 300 characters.',
+    'oner.gonder': 'Submit Suggestion',
+    'oner.formHata': 'Please correct the invalid fields in the form.',
+    'oner.kayitHata': 'The suggestion could not be saved. Check your browser storage and try again.',
+    'oner.basarili': 'Thank you! Your book suggestion has been saved and added to the list.',
+    'oner.topluluk': 'Suggestions from the Community',
+    'oner.bos': 'There are no community suggestions yet. Be the first to suggest a book!',
+    'oner.toplam': 'Community suggestions listed: {sayi}',
+    'oner.gonderen': 'Suggested by: {isim}',
+    'oner.anonim': 'Anonymous',
+    // Karakter testi arayüzü
+    'test.etiket': '10-Question Personality Quiz',
+    'test.baslik': 'Which Book Character Are You?',
+    'test.aciklama': 'Answer 10 fun questions, from your reading habits to your dreams, and discover the book character most like you.',
+    'test.girisEtiket': 'Quiz introduction',
+    'test.giris': 'Pick the option closest to you in each question. There are no right or wrong answers; you can go back and change your answer at any time.',
+    'test.basla': 'Start the Quiz',
+    'test.sorularEtiket': 'Quiz questions',
+    'test.ilerlemeEtiket': 'Quiz progress',
+    'test.ilerleme': 'Question {no} / {toplam}',
+    'test.ilerlemeDeger': '{sayi} of {toplam} questions answered',
+    'test.geri': '← Back',
+    'test.geriEtiket': 'Back: Return to the previous question',
+    'test.sonucEtiket': 'Quiz result',
+    'test.senin': 'Your character',
+    'test.incele': 'View the Book in the Catalog',
+    'test.kopyala': 'Copy the Result',
+    'test.tekrar': 'Take the Quiz Again',
+    'test.sonSonuc': 'Your last result: {ad} — {unvan}',
+    'test.sonSonucTarih': 'Your last result: {ad} — {unvan} ({tarih})',
+    'test.kitabi': 'Book: {baslik} — {yazar}',
+    'test.kitapYok': 'This character\'s book is in the catalog.',
+    'test.kitapAdiYok': 'book in the catalog',
+    'test.paylasim': 'My KitapRotası Character Quiz result: {ad} — {unvan} ({kitap}). Which book character are you?',
+    // Karakterler
+    'test.bilge.unvan': 'The Wise Guide',
+    'test.bilge.aciklama': 'You are patient, curious and calm. People come to you in hard times, because you don\'t just give answers, you help them ask the right question. You never rush, yet you always turn up right on time.',
+    'test.stratejist.unvan': 'The Patient Strategist',
+    'test.stratejist.aciklama': 'You are organized, careful and determined. Once you set a goal, you move step by step and notice details nobody else sees. Your greatest strengths are your patience and composure.',
+    'test.ozgur.unvan': 'The Free-Spirited Adventurer',
+    'test.ozgur.aciklama': 'You are brave, sincere and full of energy. You don\'t fit into molds and love discovering new places and people. Even when you fall, you know how to get up with a smile.',
+    'test.vizyoner.unvan': 'The Visionary Who Sees the Future',
+    'test.vizyoner.aciklama': 'You see the big picture and think about tomorrow today. You don\'t shy away from responsibility and give direction to those around you. Your dreams are big, but your feet are on the ground.',
+    // Karakter testi soruları ve şıkları
+    'test.s1': 'You wake up on a Saturday morning with no plans. What do you do first?',
+    'test.s1.a': 'I make some tea and go back to my half-finished book.',
+    'test.s1.b': 'I write the week\'s to-do list and work through it in order.',
+    'test.s1.c': 'I grab my bag and head to a neighborhood I have never visited.',
+    'test.s1.d': 'I take the first step on a project I have had in mind for years.',
+    'test.s2': 'What is your usual role in your group of friends?',
+    'test.s2.a': 'The one who makes the plan and books the table.',
+    'test.s2.b': 'The one who asks, "What will we be doing five years from now?"',
+    'test.s2.c': 'The one everybody confides in and asks for advice.',
+    'test.s2.d': 'The one who cheers everyone up and throws out sudden ideas.',
+    'test.s3': 'If you got lost in a bookstore, which shelf would you be found at?',
+    'test.s3.a': 'Travel writing and adventure novels.',
+    'test.s3.b': 'Philosophy books and old legends.',
+    'test.s3.c': 'Science fiction and the science of the future.',
+    'test.s3.d': 'Detective stories and thrillers.',
+    'test.s4': 'Someone treated you unfairly. How do you react?',
+    'test.s4.a': 'I don\'t forget; I wait for the right moment and calmly settle it.',
+    'test.s4.b': 'I say it right away, I can\'t keep it inside.',
+    'test.s4.c': 'I see it as a lesson in the bigger picture and move on.',
+    'test.s4.d': 'I calm down first and try to understand why they acted that way.',
+    'test.s5': 'If you had a superpower for one day, which would you choose?',
+    'test.s5.a': 'Being able to see the future.',
+    'test.s5.b': 'Teleporting to any city I want in an instant.',
+    'test.s5.c': 'Knowing everyone\'s next move in advance.',
+    'test.s5.d': 'Having read every book ever written.',
+    'test.s6': 'A tough exam week has arrived. How do you study?',
+    'test.s6.a': 'I read in depth until I truly understand the topic.',
+    'test.s6.b': 'I pull an all-nighter with coffee and music on the last night.',
+    'test.s6.c': 'I plan minute by minute and stick to the schedule.',
+    'test.s6.d': 'I sense which topics matter and focus on them.',
+    'test.s7': 'Where is the house of your dreams?',
+    'test.s7.a': 'In an old mansion overlooking the sea, with secret passages.',
+    'test.s7.b': 'In an observatory in the middle of the desert, watching the stars.',
+    'test.s7.c': 'In a stone cottage with a library at the edge of the forest.',
+    'test.s7.d': 'In a small attic, in a different country every year.',
+    'test.s8': 'Which saying suits you best?',
+    'test.s8.a': '"The voice of your heart is your best compass."',
+    'test.s8.b': '"Those who build tomorrow today will win."',
+    'test.s8.c': '"Those who rush are left on the road."',
+    'test.s8.d': '"Patience is the sharpest sword."',
+    'test.s9': 'Things went wrong in a group project. What do you do?',
+    'test.s9.a': 'I remind the team of the real purpose of the project and give it a new direction.',
+    'test.s9.b': 'I gather everyone and calmly talk about what we have learned.',
+    'test.s9.c': 'I put plan B into action right away; it was ready anyway.',
+    'test.s9.d': 'I keep my spirits up and look for a creative way out.',
+    'test.s10': 'How do you feel when you close the last page of a book?',
+    'test.s10.a': 'The bittersweet feeling of saying goodbye to the characters.',
+    'test.s10.b': 'The urge to work out the plot again in my head.',
+    'test.s10.c': 'Like imagining new storylines: "What if it had continued this way?"',
+    'test.s10.d': 'The peace of having learned something new.'
+  }
+};
+
+const OKUMA_DURUMU_ANAHTARLARI = {
+  'Okuyacağım': 'durum.okuyacagim',
+  'Okuyorum': 'durum.okuyorum',
+  'Okudum': 'durum.okudum'
+};
+
+const CEVIRI_HEDEFLERI = {
+  metin: 'data-i18n',
+  'aria-label': 'data-i18n-aria',
+  placeholder: 'data-i18n-placeholder',
+  alt: 'data-i18n-alt',
+  'aria-valuetext': 'data-i18n-deger-metni'
+};
+
+let aktifDil = dilOku();
+
+function dilOku() {
+  try {
+    return localStorage.getItem(DIL_ANAHTARI) === 'en' ? 'en' : 'tr';
+  } catch (hata) {
+    return 'tr';
+  }
+}
+
+function dilYaz(dil) {
+  try {
+    localStorage.setItem(DIL_ANAHTARI, dil);
+  } catch (hata) {
+    // Depolama erişilemez ise seçim yalnızca açık sayfada geçerli olur
+  }
+}
+
+// Nesne olan değerler ({ anahtar: '...' }) de çevrilir; düz metinler olduğu gibi yazılır.
+function cevir(anahtar, degerler = {}) {
+  const kalip = CEVIRILER[aktifDil][anahtar] ?? CEVIRILER.tr[anahtar] ?? anahtar;
+  return kalip.replace(/\{(\w+)\}/g, (eslesme, ad) => {
+    const deger = degerler[ad];
+    if (deger && typeof deger === 'object') {
+      return cevir(deger.anahtar);
+    }
+    return deger === undefined ? eslesme : String(deger);
+  });
+}
+
+function hedefeYaz(eleman, hedef, metin) {
+  if (hedef === 'metin') {
+    eleman.textContent = metin;
+  } else {
+    eleman.setAttribute(hedef, metin);
+  }
+}
+
+// Çeviri anahtarını öğe üzerinde saklar; dil değişince metin yeniden üretilebilir.
+function ceviriBagla(eleman, anahtar, degerler = {}, hedef = 'metin') {
+  const nitelik = CEVIRI_HEDEFLERI[hedef];
+  if (!anahtar) {
+    eleman.removeAttribute(nitelik);
+    eleman.removeAttribute(`${nitelik}-degerler`);
+    hedefeYaz(eleman, hedef, '');
+    return;
+  }
+
+  eleman.setAttribute(nitelik, anahtar);
+  if (Object.keys(degerler).length > 0) {
+    eleman.setAttribute(`${nitelik}-degerler`, JSON.stringify(degerler));
+  } else {
+    eleman.removeAttribute(`${nitelik}-degerler`);
+  }
+  hedefeYaz(eleman, hedef, cevir(anahtar, degerler));
+}
+
+function kategoriDegeri(kategori) {
+  const tema = KATEGORI_TEMALARI[kategori];
+  return tema ? { anahtar: `kategori.${tema}` } : kategori;
+}
+
+function dilButonunuGuncelle() {
+  const dilBtn = document.getElementById('dil-btn');
+  if (!dilBtn) {
+    return;
+  }
+  dilBtn.setAttribute('aria-pressed', String(aktifDil === 'en'));
+  dilBtn.querySelectorAll('[data-dil]').forEach((secenek) => {
+    secenek.classList.toggle('aktif', secenek.getAttribute('data-dil') === aktifDil);
+  });
+}
+
+function diliUygula() {
+  document.documentElement.lang = aktifDil;
+  Object.entries(CEVIRI_HEDEFLERI).forEach(([hedef, nitelik]) => {
+    document.querySelectorAll(`[${nitelik}]`).forEach((eleman) => {
+      const degerler = JSON.parse(eleman.getAttribute(`${nitelik}-degerler`) || '{}');
+      hedefeYaz(eleman, hedef, cevir(eleman.getAttribute(nitelik), degerler));
+    });
+  });
+  dilButonunuGuncelle();
+}
+
+function diliBaslat() {
+  const dilBtn = document.getElementById('dil-btn');
+  diliUygula();
+
+  if (dilBtn) {
+    dilBtn.addEventListener('click', () => {
+      aktifDil = aktifDil === 'tr' ? 'en' : 'tr';
+      dilYaz(aktifDil);
+      diliUygula();
+    });
+  }
+
+  // Geri tuşuyla önbellekten dönen sayfa, başka sayfada değiştirilen dili de alır.
+  window.addEventListener('pageshow', (olay) => {
+    if (olay.persisted && dilOku() !== aktifDil) {
+      aktifDil = dilOku();
+      diliUygula();
+    }
+  });
+}
 
 const durum = {
   tumKitaplar: [],
@@ -638,18 +1264,12 @@ function temayiBaslat() {
 
   if (temaBtn) {
     temaBtn.textContent = karanlikBasla ? '☀️' : '🌙';
-    temaBtn.setAttribute(
-      'aria-label',
-      karanlikBasla ? 'Açık temaya geç' : 'Karanlık temaya geç'
-    );
+    ceviriBagla(temaBtn, karanlikBasla ? 'menu.temaAcik' : 'menu.temaKaranlik', {}, 'aria-label');
 
     temaBtn.addEventListener('click', () => {
       const karanlikAktif = document.body.classList.toggle('karanlik-mod');
       temaBtn.textContent = karanlikAktif ? '☀️' : '🌙';
-      temaBtn.setAttribute(
-        'aria-label',
-        karanlikAktif ? 'Açık temaya geç' : 'Karanlık temaya geç'
-      );
+      ceviriBagla(temaBtn, karanlikAktif ? 'menu.temaAcik' : 'menu.temaKaranlik', {}, 'aria-label');
       temaMetinYaz(karanlikAktif ? 'karanlik' : 'acik');
     });
   }
@@ -812,7 +1432,7 @@ function favoriSayaclariniGuncelle() {
 function favoriButonGorunumunuGuncelle(buton, aktifMi) {
   buton.classList.toggle('favoride', aktifMi);
   buton.setAttribute('aria-pressed', String(aktifMi));
-  buton.textContent = aktifMi ? '♥ Favoride' : '♡ Favorilere Ekle';
+  ceviriBagla(buton, aktifMi ? 'kart.favoride' : 'kart.favoriEkle');
 }
 
 function favoriDegistir(kitapId) {
@@ -902,8 +1522,8 @@ function yedekVeriUyarisiniGuncelle(durumEl) {
   const uyari = document.createElement('p');
   uyari.id = 'yedek-veri-uyarisi';
   uyari.className = 'yedek-veri-uyarisi';
-  uyari.setAttribute('role', 'alert');
-  uyari.textContent = 'Canlı veri yüklenemedi; yedek kitap listesi gösteriliyor.';
+  uyari.setAttribute('role', 'status');
+  ceviriBagla(uyari, 'veri.yerelMod');
   durumEl.before(uyari);
 }
 
@@ -913,7 +1533,7 @@ function yedekKapakOlustur(kitap) {
 
   const kategoriEl = document.createElement('span');
   kategoriEl.className = 'kapak-yedek-kategori';
-  kategoriEl.textContent = kitap.kategori;
+  ceviriBagla(kategoriEl, 'genel.metin', { metin: kategoriDegeri(kitap.kategori) });
 
   const baslikEl = document.createElement('strong');
   baslikEl.className = 'kapak-yedek-baslik';
@@ -934,7 +1554,7 @@ function kapakAlaniOlustur(kitap) {
   if (kitap.kapak && kitap.kapak.trim() !== '') {
     const gorsel = document.createElement('img');
     gorsel.src = kitap.kapak;
-    gorsel.alt = `${kitap.baslik} - ${kitap.yazar} kitap kapağı`;
+    ceviriBagla(gorsel, 'kart.kapakAlt', { baslik: kitap.baslik, yazar: kitap.yazar }, 'alt');
     gorsel.loading = 'lazy';
 
     gorsel.addEventListener('error', () => {
@@ -963,16 +1583,16 @@ function kitapKartiOlustur(kitap) {
 
   const kategoriEtiketi = document.createElement('span');
   kategoriEtiketi.className = 'kategori-etiketi';
-  kategoriEtiketi.textContent = kitap.toplulukOnerisi
-    ? `${kitap.kategori} • Öneri`
-    : kitap.kategori;
+  ceviriBagla(kategoriEtiketi, kitap.toplulukOnerisi ? 'kart.oneriEtiketi' : 'genel.metin', {
+    [kitap.toplulukOnerisi ? 'kategori' : 'metin']: kategoriDegeri(kitap.kategori)
+  });
   etiketSatiri.appendChild(kategoriEtiketi);
 
   const okumaDurumu = kitapDurumuGetir(kitap.id);
   if (okumaDurumu) {
     const durumRozeti = document.createElement('span');
     durumRozeti.className = `durum-rozeti ${durumRozetSinifiGetir(okumaDurumu)}`;
-    durumRozeti.textContent = okumaDurumu;
+    ceviriBagla(durumRozeti, OKUMA_DURUMU_ANAHTARLARI[okumaDurumu]);
     etiketSatiri.appendChild(durumRozeti);
   }
 
@@ -990,7 +1610,7 @@ function kitapKartiOlustur(kitap) {
   if (kisiselKayit.puan > 0) {
     const kisiselPuanEl = document.createElement('p');
     kisiselPuanEl.className = 'kisisel-puan-etiketi';
-    kisiselPuanEl.textContent = `Senin Puanın: ★ ${kisiselKayit.puan}/5`;
+    ceviriBagla(kisiselPuanEl, 'kart.puanin', { puan: kisiselKayit.puan });
     govde.appendChild(kisiselPuanEl);
   }
 
@@ -998,10 +1618,10 @@ function kitapKartiOlustur(kitap) {
   meta.className = 'kart-meta kitap-meta';
 
   const yilSayfa = document.createElement('span');
-  yilSayfa.textContent =
-    kitap.sayfa > 0
-      ? `${kitap.yil} • ${kitap.sayfa} sayfa`
-      : `${kitap.yil} • Topluluk Önerisi`;
+  ceviriBagla(yilSayfa, kitap.sayfa > 0 ? 'kart.sayfa' : 'kart.topluluk', {
+    yil: kitap.yil,
+    sayfa: kitap.sayfa
+  });
 
   const puan = document.createElement('span');
   puan.className = 'kart-puan';
@@ -1016,7 +1636,7 @@ function kitapKartiOlustur(kitap) {
   const detayBtn = document.createElement('button');
   detayBtn.type = 'button';
   detayBtn.className = 'detay-btn';
-  detayBtn.textContent = 'Detaylar';
+  ceviriBagla(detayBtn, 'kart.detaylar');
   detayBtn.addEventListener('click', () => {
     const modal = document.getElementById('detay-modal');
     if (modal) {
@@ -1043,18 +1663,18 @@ function kitapKartiOlustur(kitap) {
   return kart;
 }
 
-function durumMesajiGoster(eleman, metin, hataMi = false) {
+function durumMesajiGoster(eleman, anahtar, degerler = {}, hataMi = false) {
   if (!eleman) {
     return;
   }
-  eleman.textContent = metin;
+  ceviriBagla(eleman, anahtar, degerler);
   eleman.classList.toggle('durum-hata', hataMi);
 }
 
 /* Ana Sayfa: Canlı Okuma Hedefi, İstatistikler ve Alıntı Defteri */
 function favoriTurHesapla() {
   if (durum.tumKitaplar.length === 0) {
-    return 'Henüz belirlenmedi';
+    return '';
   }
 
   const kategoriSayaclari = {};
@@ -1067,7 +1687,7 @@ function favoriTurHesapla() {
   });
 
   const siraliTurler = Object.entries(kategoriSayaclari).sort((a, b) => b[1] - a[1]);
-  return siraliTurler.length > 0 ? siraliTurler[0][0] : 'Henüz belirlenmedi';
+  return siraliTurler.length > 0 ? siraliTurler[0][0] : '';
 }
 
 function rutinIstatistikleriniGuncelle() {
@@ -1105,31 +1725,34 @@ function rutinIstatistikleriniGuncelle() {
     hedefDegerEl.textContent = String(hedef);
   }
   if (hedefYuzdeEl) {
-    hedefYuzdeEl.textContent = `${okudumSayisi} / ${hedef} kitap (%${yuzde})`;
+    ceviriBagla(hedefYuzdeEl, 'rutin.hedefYuzde', { okunan: okudumSayisi, hedef, yuzde });
   }
   if (hedefDolguEl) {
     hedefDolguEl.style.setProperty('--hedef-yuzde', `${yuzde}%`);
   }
   if (favoriTurEl) {
-    favoriTurEl.textContent = favoriTurHesapla();
+    const favoriTur = favoriTurHesapla();
+    ceviriBagla(favoriTurEl, 'genel.metin', {
+      metin: favoriTur ? kategoriDegeri(favoriTur) : { anahtar: 'rutin.belirsiz' }
+    });
   }
 }
 
 async function metniPanoyaKopyala(metin, buton) {
-  const oncekiMetin = buton.textContent;
+  const oncekiAnahtar = buton.getAttribute('data-i18n');
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       await navigator.clipboard.writeText(metin);
-      buton.textContent = 'Kopyalandı ✓';
+      ceviriBagla(buton, 'pano.kopyalandi');
     } else {
-      buton.textContent = 'Pano Desteklenmiyor';
+      ceviriBagla(buton, 'pano.desteklenmiyor');
     }
   } catch (hata) {
-    buton.textContent = 'Kopyalanamadı';
+    ceviriBagla(buton, 'pano.hata');
   }
 
   window.setTimeout(() => {
-    buton.textContent = oncekiMetin;
+    ceviriBagla(buton, oncekiAnahtar);
   }, 1600);
 }
 
@@ -1149,9 +1772,11 @@ function alintiOgesiOlustur(kayit) {
 
   const kaynak = document.createElement('p');
   kaynak.className = 'alinti-kaynak';
-  kaynak.textContent = kayit.sayfa
-    ? `${kayit.kitapBaslik} • s. ${kayit.sayfa}`
-    : kayit.kitapBaslik;
+  if (kayit.sayfa) {
+    ceviriBagla(kaynak, 'alinti.kaynak', { kitap: kayit.kitapBaslik, sayfa: kayit.sayfa });
+  } else {
+    kaynak.textContent = kayit.kitapBaslik;
+  }
 
   const eylemler = document.createElement('div');
   eylemler.className = 'alinti-eylemler';
@@ -1159,18 +1784,22 @@ function alintiOgesiOlustur(kayit) {
   const kopyalaBtn = document.createElement('button');
   kopyalaBtn.type = 'button';
   kopyalaBtn.className = 'alinti-islem-btn';
-  kopyalaBtn.textContent = 'Kopyala';
-  const panoyaMetin = kayit.sayfa
-    ? `"${kayit.alinti}" — ${kayit.kitapBaslik} (s. ${kayit.sayfa})`
-    : `"${kayit.alinti}" — ${kayit.kitapBaslik}`;
+  ceviriBagla(kopyalaBtn, 'alinti.kopyala');
   kopyalaBtn.addEventListener('click', () => {
+    const panoyaMetin = kayit.sayfa
+      ? cevir('alinti.kopya', {
+          alinti: kayit.alinti,
+          kitap: kayit.kitapBaslik,
+          sayfa: kayit.sayfa
+        })
+      : `"${kayit.alinti}" — ${kayit.kitapBaslik}`;
     metniPanoyaKopyala(panoyaMetin, kopyalaBtn);
   });
 
   const silBtn = document.createElement('button');
   silBtn.type = 'button';
   silBtn.className = 'alinti-islem-btn alinti-sil-btn';
-  silBtn.textContent = 'Sil';
+  ceviriBagla(silBtn, 'alinti.sil');
   silBtn.addEventListener('click', () => alintiSil(kayit.id));
 
   eylemler.append(kopyalaBtn, silBtn);
@@ -1188,10 +1817,7 @@ function alintiDefteriniListele() {
 
   if (durum.alintilar.length === 0) {
     listeEl.replaceChildren();
-    durumMesajiGoster(
-      durumEl,
-      'Henüz kayıtlı alıntınız yok. Katalogdaki bir kitabın detayından beğendiğiniz cümleleri kaydedebilirsiniz.'
-    );
+    durumMesajiGoster(durumEl, 'alinti.bos');
     return;
   }
 
@@ -1201,10 +1827,7 @@ function alintiDefteriniListele() {
   });
 
   listeEl.replaceChildren(parca);
-  durumMesajiGoster(
-    durumEl,
-    `Defterinizde toplam ${durum.alintilar.length} alıntı kayıtlı.`
-  );
+  durumMesajiGoster(durumEl, 'alinti.toplam', { sayi: durum.alintilar.length });
 }
 
 function hedefKontrolleriniBaslat() {
@@ -1239,7 +1862,7 @@ async function anaSayfayiBaslat() {
   }
 
   const durumEl = document.getElementById('anasayfa-durum');
-  durumMesajiGoster(durumEl, 'Haftanın seçkisi yükleniyor...');
+  durumMesajiGoster(durumEl, 'ana.yukleniyor');
   favoriSayaclariniGuncelle();
   hedefKontrolleriniBaslat();
   rutinIstatistikleriniGuncelle();
@@ -1261,16 +1884,9 @@ async function anaSayfayiBaslat() {
     });
 
     listeEl.replaceChildren(parca);
-    durumMesajiGoster(
-      durumEl,
-      `Katalogdaki en yüksek puanlı ${secki.length} eser listeleniyor.`
-    );
+    durumMesajiGoster(durumEl, 'ana.secki', { sayi: secki.length });
   } catch (hata) {
-    durumMesajiGoster(
-      durumEl,
-      'Kitaplar yüklenirken bir sorun oluştu. Lütfen sayfayı bir yerel sunucu üzerinden açtığınızdan emin olun.',
-      true
-    );
+    durumMesajiGoster(durumEl, 'ana.hata', {}, true);
   }
 }
 
@@ -1297,18 +1913,17 @@ function modalYildizlariGuncelle(puan) {
   });
 
   if (puanMetniEl) {
-    puanMetniEl.textContent =
-      puan > 0 ? `Senin Puanın: ★ ${puan}/5` : 'Henüz puanlanmadı';
+    ceviriBagla(puanMetniEl, puan > 0 ? 'kart.puanin' : 'modal.puansiz', puan > 0 ? { puan } : {});
   }
 }
 
-function modalBildirimGoster(eleman, metin, hataMi = false) {
+function modalBildirimGoster(eleman, anahtar, hataMi = false) {
   if (!eleman) {
     return;
   }
-  eleman.textContent = metin;
-  eleman.classList.toggle('basarili', !hataMi && metin !== '');
-  eleman.classList.toggle('hatali', hataMi && metin !== '');
+  ceviriBagla(eleman, anahtar);
+  eleman.classList.toggle('basarili', !hataMi && anahtar !== '');
+  eleman.classList.toggle('hatali', hataMi && anahtar !== '');
 }
 
 function benzerKitaplariSec(kitap) {
@@ -1342,7 +1957,7 @@ function benzerKitaplariCiz(kitap) {
 
     const kategoriEl = document.createElement('span');
     kategoriEl.className = 'benzer-kategori';
-    kategoriEl.textContent = aday.kategori;
+    ceviriBagla(kategoriEl, 'genel.metin', { metin: kategoriDegeri(aday.kategori) });
 
     const baslikEl = document.createElement('strong');
     baslikEl.className = 'benzer-baslik';
@@ -1401,7 +2016,7 @@ function modalAc(kitap) {
   if (kitap.kapak && kitap.kapak.trim() !== '') {
     const gorsel = document.createElement('img');
     gorsel.src = kitap.kapak;
-    gorsel.alt = `${kitap.baslik} kapak görseli`;
+    ceviriBagla(gorsel, 'kart.kapakAlt', { baslik: kitap.baslik, yazar: kitap.yazar }, 'alt');
     gorsel.addEventListener('error', () => {
       kapakAlani.replaceChildren(yedekKapakOlustur(kitap));
     });
@@ -1412,9 +2027,15 @@ function modalAc(kitap) {
 
   baslik.textContent = kitap.baslik;
   yazar.textContent = kitap.yazar;
-  const sayfaBilgisi = kitap.sayfa > 0 ? `${kitap.sayfa} sayfa` : 'Topluluk Önerisi';
-  meta.textContent = `${kitap.kategori} • ${kitap.yil} • ${sayfaBilgisi} • ★ ${Number(kitap.puan).toFixed(1)}`;
+  ceviriBagla(meta, kitap.sayfa > 0 ? 'modal.meta' : 'modal.metaTopluluk', {
+    kategori: kategoriDegeri(kitap.kategori),
+    yil: kitap.yil,
+    sayfa: kitap.sayfa,
+    puan: Number(kitap.puan).toFixed(1)
+  });
   ozet.textContent = kitap.ozet;
+  // Özetler Türkçe yazılmıştır; İngilizce arayüzde ekran okuyucu doğru dili kullansın.
+  ozet.lang = kitap.toplulukOnerisi ? '' : 'tr';
 
   const mevcutDurum = kitapDurumuGetir(kitap.id);
   modalDurumButonlariniGuncelle(mevcutDurum);
@@ -1554,7 +2175,7 @@ function modaliBaslat() {
       if (!kisiselNotKaydet(durum.aktifModalKitap.id, notGirdisi.value)) {
         modalBildirimGoster(
           notBildirim,
-          'Not kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+          'modal.notHata',
           true
         );
         return;
@@ -1562,7 +2183,7 @@ function modaliBaslat() {
       const temiz = notGirdisi.value.trim();
       modalBildirimGoster(
         notBildirim,
-        temiz === '' ? 'Kişisel not temizlendi.' : 'Kişisel notunuz kaydedildi.'
+        temiz === '' ? 'modal.notTemizlendi' : 'modal.notKaydedildi'
       );
     });
   }
@@ -1576,7 +2197,7 @@ function modaliBaslat() {
 
       const metin = alintiMetni.value.trim();
       if (metin === '') {
-        modalBildirimGoster(alintiBildirim, 'Lütfen boş olmayan bir alıntı yazınız.', true);
+        modalBildirimGoster(alintiBildirim, 'modal.alintiBos', true);
         alintiMetni.focus();
         return;
       }
@@ -1599,7 +2220,7 @@ function modaliBaslat() {
       if (!depoyaYaz(ALINTI_ANAHTARI, guncelAlintilar)) {
         modalBildirimGoster(
           alintiBildirim,
-          'Alıntı kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.',
+          'modal.alintiHata',
           true
         );
         return;
@@ -1612,7 +2233,7 @@ function modaliBaslat() {
       }
       modalBildirimGoster(
         alintiBildirim,
-        'Alıntınız Alıntı Defterine kaydedildi.'
+        'modal.alintiKaydedildi'
       );
     });
   }
@@ -1666,7 +2287,7 @@ function kataloguFiltreleVeListele() {
 
   if (sirali.length === 0) {
     listeEl.replaceChildren();
-    durumMesajiGoster(durumEl, 'Aramanızla eşleşen kitap bulunamadı.');
+    durumMesajiGoster(durumEl, 'katalog.bulunamadi');
     return;
   }
 
@@ -1676,7 +2297,7 @@ function kataloguFiltreleVeListele() {
   });
 
   listeEl.replaceChildren(parca);
-  durumMesajiGoster(durumEl, `Toplam ${sirali.length} kitap listeleniyor.`);
+  durumMesajiGoster(durumEl, 'katalog.toplam', { sayi: sirali.length });
 }
 
 function kategoriTemasiniUygula(kategori) {
@@ -1698,7 +2319,7 @@ async function katalogSayfasiniBaslat() {
   const siralaSecici = document.getElementById('sirala-secici');
 
   modaliBaslat();
-  durumMesajiGoster(durumEl, 'Kitap kataloğu yükleniyor...');
+  durumMesajiGoster(durumEl, 'katalog.yukleniyor');
 
   if (aramaKutusu) {
     aramaKutusu.addEventListener('input', (olay) => {
@@ -1779,11 +2400,7 @@ async function katalogSayfasiniBaslat() {
       }
     }
   } catch (hata) {
-    durumMesajiGoster(
-      durumEl,
-      'Katalog verisi yüklenirken bir hata oluştu. Lütfen sayfayı bir yerel sunucu üzerinden çalıştırın.',
-      true
-    );
+    durumMesajiGoster(durumEl, 'katalog.hata', {}, true);
   }
 }
 
@@ -1804,10 +2421,10 @@ function oneriSilBildirimAlaniGetir() {
   return alan;
 }
 
-function oneriSilBildirimiGoster(metin, hataMi = false) {
+function oneriSilBildirimiGoster(anahtar, hataMi = false) {
   const alan = oneriSilBildirimAlaniGetir();
   window.clearTimeout(oneriSilBildirimZamanlayici);
-  modalBildirimGoster(alan, metin, hataMi);
+  modalBildirimGoster(alan, anahtar, hataMi);
   oneriSilBildirimZamanlayici = window.setTimeout(() => {
     modalBildirimGoster(alan, '');
   }, 4000);
@@ -1856,7 +2473,7 @@ function oneriyiSil(kitap) {
     return;
   }
   if (!oneriyiDepodanSil(kitap.id)) {
-    oneriSilBildirimiGoster('Öneri silinemedi. Tarayıcı depolamasına erişilemiyor.', true);
+    oneriSilBildirimiGoster('sil.hata', true);
     return;
   }
 
@@ -1880,7 +2497,7 @@ function oneriyiSil(kitap) {
     odakHedefi.focus();
   }
 
-  oneriSilBildirimiGoster('Öneri silindi');
+  oneriSilBildirimiGoster('sil.tamam');
 }
 
 function oneriSilButonuOlustur(kitap) {
@@ -1893,12 +2510,12 @@ function oneriSilButonuOlustur(kitap) {
 
   const onayDurumunuAyarla = (onayBekliyor) => {
     buton.classList.toggle('oneri-sil-onay', onayBekliyor);
-    buton.textContent = onayBekliyor ? 'Emin misin?' : 'Öneriyi Sil';
-    buton.setAttribute(
-      'aria-label',
-      onayBekliyor
-        ? `Emin misin? ${kitap.baslik} önerisini silmek için tekrar bas`
-        : `${kitap.baslik} önerisini sil`
+    ceviriBagla(buton, onayBekliyor ? 'sil.onay' : 'sil.dugme');
+    ceviriBagla(
+      buton,
+      onayBekliyor ? 'sil.onayEtiket' : 'sil.dugmeEtiket',
+      { baslik: kitap.baslik },
+      'aria-label'
     );
   };
 
@@ -1944,15 +2561,15 @@ function modalOneriSilAlaniniGuncelle(modal, kitap) {
 }
 
 /* Kitap Öner Sayfası Mantığı */
-function alanHatasiAyarla(alan, hataMesaji) {
+function alanHatasiAyarla(alan, hataAnahtari) {
   const grup = alan.closest('.form-grubu');
   const hataAlani = grup ? grup.querySelector('.hata-metni') : null;
 
-  if (hataMesaji) {
+  if (hataAnahtari) {
     alan.classList.add('hatali');
     alan.setAttribute('aria-invalid', 'true');
     if (hataAlani) {
-      hataAlani.textContent = hataMesaji;
+      ceviriBagla(hataAlani, hataAnahtari);
     }
     return false;
   }
@@ -1960,7 +2577,7 @@ function alanHatasiAyarla(alan, hataMesaji) {
   alan.classList.remove('hatali');
   alan.removeAttribute('aria-invalid');
   if (hataAlani) {
-    hataAlani.textContent = '';
+    ceviriBagla(hataAlani, '');
   }
   return true;
 }
@@ -1970,21 +2587,21 @@ function alaniDogrula(alan) {
 
   if (alan.id === 'kitap-adi') {
     if (deger.length < 2) {
-      return alanHatasiAyarla(alan, 'Kitap adı en az 2 karakter olmalıdır.');
+      return alanHatasiAyarla(alan, 'oner.kitapHata');
     }
     return alanHatasiAyarla(alan, '');
   }
 
   if (alan.id === 'yazar-adi') {
     if (deger.length < 2) {
-      return alanHatasiAyarla(alan, 'Yazar adı en az 2 karakter olmalıdır.');
+      return alanHatasiAyarla(alan, 'oner.yazarHata');
     }
     return alanHatasiAyarla(alan, '');
   }
 
   if (alan.id === 'oneri-kategori') {
     if (deger === '') {
-      return alanHatasiAyarla(alan, 'Lütfen bir kategori seçiniz.');
+      return alanHatasiAyarla(alan, 'oner.kategoriHata');
     }
     return alanHatasiAyarla(alan, '');
   }
@@ -1993,7 +2610,7 @@ function alaniDogrula(alan) {
     if (deger.length < 2) {
       return alanHatasiAyarla(
         alan,
-        'Öneren kişi adı en az 2 karakter olmalıdır.'
+        'oner.onerenHata'
       );
     }
     return alanHatasiAyarla(alan, '');
@@ -2003,7 +2620,7 @@ function alaniDogrula(alan) {
     if (deger.length < 10 || deger.length > 300) {
       return alanHatasiAyarla(
         alan,
-        'Öneri notu 10 ile 300 karakter arasında olmalıdır.'
+        'oner.notHata'
       );
     }
     return alanHatasiAyarla(alan, '');
@@ -2018,7 +2635,7 @@ function oneriKartiOlustur(oneri) {
 
   const kategoriEtiketi = document.createElement('span');
   kategoriEtiketi.className = 'kategori-etiketi';
-  kategoriEtiketi.textContent = oneri.kategori;
+  ceviriBagla(kategoriEtiketi, 'genel.metin', { metin: kategoriDegeri(oneri.kategori) });
 
   const baslik = document.createElement('h3');
   baslik.textContent = oneri.baslik;
@@ -2035,8 +2652,8 @@ function oneriKartiOlustur(oneri) {
   altBilgi.className = 'oneri-alt';
 
   const gonderen = document.createElement('span');
-  const onerenIsim = oneri.oneren || oneri.eposta || 'Anonim';
-  gonderen.textContent = `Öneren: ${onerenIsim}`;
+  const onerenIsim = oneri.oneren || oneri.eposta || { anahtar: 'oner.anonim' };
+  ceviriBagla(gonderen, 'oner.gonderen', { isim: onerenIsim });
 
   const tarih = document.createElement('span');
   tarih.textContent = oneri.tarih || '';
@@ -2057,10 +2674,7 @@ function onerileriListele() {
   const oneriler = onerileriOku();
   if (oneriler.length === 0) {
     listeEl.replaceChildren();
-    durumMesajiGoster(
-      durumEl,
-      'Henüz topluluk önerisi bulunmuyor. İlk kitabı siz önerin!'
-    );
+    durumMesajiGoster(durumEl, 'oner.bos');
     return;
   }
 
@@ -2070,10 +2684,7 @@ function onerileriListele() {
   });
 
   listeEl.replaceChildren(parca);
-  durumMesajiGoster(
-    durumEl,
-    `Topluluk tarafından paylaşılan ${oneriler.length} kitap önerisi listeleniyor.`
-  );
+  durumMesajiGoster(durumEl, 'oner.toplam', { sayi: oneriler.length });
 }
 
 function oneriSayfasiniBaslat() {
@@ -2127,7 +2738,7 @@ function oneriSayfasiniBaslat() {
     if (!formGecerli) {
       if (bildirimAlani) {
         bildirimAlani.className = 'hatali';
-        bildirimAlani.textContent = 'Lütfen formdaki hatalı alanları düzeltiniz.';
+        ceviriBagla(bildirimAlani, 'oner.formHata');
       }
       if (ilkHataliAlan) {
         ilkHataliAlan.focus();
@@ -2155,8 +2766,7 @@ function oneriSayfasiniBaslat() {
     if (!depoyaYaz(ONERI_ANAHTARI, mevcutOneriler)) {
       if (bildirimAlani) {
         bildirimAlani.className = 'hatali';
-        bildirimAlani.textContent =
-          'Öneri kaydedilemedi. Tarayıcı depolama alanını kontrol edip tekrar deneyin.';
+        ceviriBagla(bildirimAlani, 'oner.kayitHata');
       }
       return;
     }
@@ -2166,8 +2776,7 @@ function oneriSayfasiniBaslat() {
 
     if (bildirimAlani) {
       bildirimAlani.className = 'basarili';
-      bildirimAlani.textContent =
-        'Teşekkürler! Kitap öneriniz kaydedildi ve listeye eklendi.';
+      ceviriBagla(bildirimAlani, 'oner.basarili');
     }
 
     onerileriListele();
@@ -2175,6 +2784,7 @@ function oneriSayfasiniBaslat() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  diliBaslat();
   temayiBaslat();
   mobilMenuyuBaslat();
   kisiselVerileriYukle();
@@ -2191,123 +2801,119 @@ if (document.getElementById('karakter-testi')) {
   const TEST_KARAKTERLERI = {
     bilge: {
       ad: 'Gandalf',
-      unvan: 'Bilge Yol Gösterici',
+      unvan: 'test.bilge.unvan',
       kitapId: 9,
-      aciklama:
-        'Sabırlı, meraklı ve sakinsin. İnsanlar zor anlarında sana gelir; çünkü sen yalnızca cevap vermez, doğru soruyu da sordurursun. Acele etmezsin ama her zaman tam zamanında ortaya çıkarsın.'
+      aciklama: 'test.bilge.aciklama'
     },
     stratejist: {
       ad: 'Edmond Dantès',
-      unvan: 'Sabırlı Stratejist',
+      unvan: 'test.stratejist.unvan',
       kitapId: 25,
-      aciklama:
-        'Planlı, dikkatli ve kararlısın. Hedefini bir kez belirlediğinde adım adım ilerler, kimsenin fark etmediği ayrıntıları görürsün. En büyük gücün sabrın ve soğukkanlılığın.'
+      aciklama: 'test.stratejist.aciklama'
     },
     ozgur: {
       ad: 'Feride',
-      unvan: 'Özgür Ruhlu Maceracı',
+      unvan: 'test.ozgur.unvan',
       kitapId: 28,
-      aciklama:
-        'Cesur, içten ve kıpır kıpırsın. Kalıplara sığmaz, yeni yerleri ve insanları keşfetmeyi seversin. Düştüğünde bile gülümseyerek ayağa kalkmayı bilirsin.'
+      aciklama: 'test.ozgur.aciklama'
     },
     vizyoner: {
       ad: 'Paul Atreides',
-      unvan: 'Geleceği Gören Vizyoner',
+      unvan: 'test.vizyoner.unvan',
       kitapId: 7,
-      aciklama:
-        'Büyük resmi görür, yarını bugünden düşünürsün. Sorumluluk almaktan çekinmez, çevrendekilere yön verirsin. Hayallerin büyük ama ayakların yere basıyor.'
+      aciklama: 'test.vizyoner.aciklama'
     }
   };
 
   const TEST_SORULARI = [
     {
-      soru: 'Plansız bir cumartesi sabahı uyandın. İlk ne yaparsın?',
+      soru: 'test.s1',
       secenekler: [
-        { metin: 'Çayımı demleyip yarım kalan kitabıma dönerim.', karakter: 'bilge' },
-        { metin: 'Haftanın yapılacaklar listesini çıkarıp sırayla bitiririm.', karakter: 'stratejist' },
-        { metin: 'Çantamı kapıp hiç gitmediğim bir semte giderim.', karakter: 'ozgur' },
-        { metin: 'Yıllardır kafamda olan projeye ilk adımı atarım.', karakter: 'vizyoner' }
+        { metin: 'test.s1.a', karakter: 'bilge' },
+        { metin: 'test.s1.b', karakter: 'stratejist' },
+        { metin: 'test.s1.c', karakter: 'ozgur' },
+        { metin: 'test.s1.d', karakter: 'vizyoner' }
       ]
     },
     {
-      soru: 'Arkadaş grubunda genelde hangi roldesin?',
+      soru: 'test.s2',
       secenekler: [
-        { metin: 'Planı yapan, rezervasyonu ayarlayan kişi.', karakter: 'stratejist' },
-        { metin: '"Beş yıl sonra ne yapıyor olacağız?" diye soran kişi.', karakter: 'vizyoner' },
-        { metin: 'Herkesin dertleştiği, akıl danışılan kişi.', karakter: 'bilge' },
-        { metin: 'Ortamı neşelendiren, ani fikirler atan kişi.', karakter: 'ozgur' }
+        { metin: 'test.s2.a', karakter: 'stratejist' },
+        { metin: 'test.s2.b', karakter: 'vizyoner' },
+        { metin: 'test.s2.c', karakter: 'bilge' },
+        { metin: 'test.s2.d', karakter: 'ozgur' }
       ]
     },
     {
-      soru: 'Bir kitapçıda kaybolsan hangi rafın önünde bulunursun?',
+      soru: 'test.s3',
       secenekler: [
-        { metin: 'Gezi yazıları ve macera romanları.', karakter: 'ozgur' },
-        { metin: 'Felsefe kitapları ve eski efsaneler.', karakter: 'bilge' },
-        { metin: 'Bilim kurgu ve geleceğin bilimi.', karakter: 'vizyoner' },
-        { metin: 'Polisiye ve gerilim.', karakter: 'stratejist' }
+        { metin: 'test.s3.a', karakter: 'ozgur' },
+        { metin: 'test.s3.b', karakter: 'bilge' },
+        { metin: 'test.s3.c', karakter: 'vizyoner' },
+        { metin: 'test.s3.d', karakter: 'stratejist' }
       ]
     },
     {
-      soru: 'Biri sana haksızlık etti. Tepkin ne olur?',
+      soru: 'test.s4',
       secenekler: [
-        { metin: 'Unutmam; doğru zamanı bekler, hesabını sakince sorarım.', karakter: 'stratejist' },
-        { metin: 'Anında söylerim, içimde tutamam.', karakter: 'ozgur' },
-        { metin: 'Büyük resimde bunu bir ders olarak görür, yoluma bakarım.', karakter: 'vizyoner' },
-        { metin: 'Önce sakinleşir, neden böyle davrandığını anlamaya çalışırım.', karakter: 'bilge' }
+        { metin: 'test.s4.a', karakter: 'stratejist' },
+        { metin: 'test.s4.b', karakter: 'ozgur' },
+        { metin: 'test.s4.c', karakter: 'vizyoner' },
+        { metin: 'test.s4.d', karakter: 'bilge' }
       ]
     },
     {
-      soru: 'Bir günlüğüne süper gücün olsa hangisini seçerdin?',
+      soru: 'test.s5',
       secenekler: [
-        { metin: 'Geleceği görebilmek.', karakter: 'vizyoner' },
-        { metin: 'Bir anda istediğim şehre ışınlanmak.', karakter: 'ozgur' },
-        { metin: 'Herkesin bir sonraki hamlesini önceden bilmek.', karakter: 'stratejist' },
-        { metin: 'Geçmişte yazılmış her kitabı okumuş olmak.', karakter: 'bilge' }
+        { metin: 'test.s5.a', karakter: 'vizyoner' },
+        { metin: 'test.s5.b', karakter: 'ozgur' },
+        { metin: 'test.s5.c', karakter: 'stratejist' },
+        { metin: 'test.s5.d', karakter: 'bilge' }
       ]
     },
     {
-      soru: 'Zor bir sınav haftası geldi. Nasıl çalışırsın?',
+      soru: 'test.s6',
       secenekler: [
-        { metin: 'Konuyu gerçekten anlayana kadar derinlemesine okurum.', karakter: 'bilge' },
-        { metin: 'Son gece kahve ve müzikle çalışma maratonuna girerim.', karakter: 'ozgur' },
-        { metin: 'Dakika dakika plan yapar, takvime sadık kalırım.', karakter: 'stratejist' },
-        { metin: 'Hangi konuların önemli olduğunu sezip onlara odaklanırım.', karakter: 'vizyoner' }
+        { metin: 'test.s6.a', karakter: 'bilge' },
+        { metin: 'test.s6.b', karakter: 'ozgur' },
+        { metin: 'test.s6.c', karakter: 'stratejist' },
+        { metin: 'test.s6.d', karakter: 'vizyoner' }
       ]
     },
     {
-      soru: 'Hayalindeki ev nerede?',
+      soru: 'test.s7',
       secenekler: [
-        { metin: 'Denize bakan, gizli geçitleri olan eski bir köşkte.', karakter: 'stratejist' },
-        { metin: 'Çölün ortasında, yıldızları izleyen bir gözlemevinde.', karakter: 'vizyoner' },
-        { metin: 'Ormanın kenarında, kütüphanesi olan taş bir kulübede.', karakter: 'bilge' },
-        { metin: 'Her yıl başka bir ülkede, küçük bir çatı katında.', karakter: 'ozgur' }
+        { metin: 'test.s7.a', karakter: 'stratejist' },
+        { metin: 'test.s7.b', karakter: 'vizyoner' },
+        { metin: 'test.s7.c', karakter: 'bilge' },
+        { metin: 'test.s7.d', karakter: 'ozgur' }
       ]
     },
     {
-      soru: 'Hangi söz sana en çok yakışır?',
+      soru: 'test.s8',
       secenekler: [
-        { metin: '"Kalbinin sesi en iyi pusulandır."', karakter: 'ozgur' },
-        { metin: '"Yarını bugünden kuran kazanır."', karakter: 'vizyoner' },
-        { metin: '"Acele eden yolda kalır."', karakter: 'bilge' },
-        { metin: '"Sabır, en keskin kılıçtır."', karakter: 'stratejist' }
+        { metin: 'test.s8.a', karakter: 'ozgur' },
+        { metin: 'test.s8.b', karakter: 'vizyoner' },
+        { metin: 'test.s8.c', karakter: 'bilge' },
+        { metin: 'test.s8.d', karakter: 'stratejist' }
       ]
     },
     {
-      soru: 'Bir grup projesinde işler ters gitti. Ne yaparsın?',
+      soru: 'test.s9',
       secenekler: [
-        { metin: 'Projenin asıl amacını hatırlatıp ekibe yeniden yön veririm.', karakter: 'vizyoner' },
-        { metin: 'Herkesi toplayıp sakince ne öğrendiğimizi konuşuruz.', karakter: 'bilge' },
-        { metin: 'Hemen B planını devreye sokarım; zaten hazırdı.', karakter: 'stratejist' },
-        { metin: 'Moralimi bozmadan yaratıcı bir çıkış yolu ararım.', karakter: 'ozgur' }
+        { metin: 'test.s9.a', karakter: 'vizyoner' },
+        { metin: 'test.s9.b', karakter: 'bilge' },
+        { metin: 'test.s9.c', karakter: 'stratejist' },
+        { metin: 'test.s9.d', karakter: 'ozgur' }
       ]
     },
     {
-      soru: 'Bir kitabın son sayfasını kapattığında ne hissedersin?',
+      soru: 'test.s10',
       secenekler: [
-        { metin: 'Karakterlerle vedalaşmanın burukluğunu.', karakter: 'ozgur' },
-        { metin: 'Olay örgüsünü kafamda yeniden çözme isteğini.', karakter: 'stratejist' },
-        { metin: '"Ya devamı böyle olsaydı?" diye yeni kurgular kurmayı.', karakter: 'vizyoner' },
-        { metin: 'Yeni bir şey öğrenmiş olmanın huzurunu.', karakter: 'bilge' }
+        { metin: 'test.s10.a', karakter: 'ozgur' },
+        { metin: 'test.s10.b', karakter: 'stratejist' },
+        { metin: 'test.s10.c', karakter: 'vizyoner' },
+        { metin: 'test.s10.d', karakter: 'bilge' }
       ]
     }
   ];
@@ -2335,7 +2941,7 @@ if (document.getElementById('karakter-testi')) {
   const testDurumu = {
     soruIndeksi: 0,
     cevaplar: [],
-    sonucMetni: ''
+    sonucAnahtari: ''
   };
 
   const testKitabiBul = (kitapId) =>
@@ -2371,13 +2977,15 @@ if (document.getElementById('karakter-testi')) {
     const kayit = testSonucunuOku();
     if (!kayit) {
       testSonSonuc.classList.add('gizli');
-      testSonSonuc.textContent = '';
+      ceviriBagla(testSonSonuc, '');
       return;
     }
     const karakter = TEST_KARAKTERLERI[kayit.karakter];
-    testSonSonuc.textContent = `Son sonucun: ${karakter.ad} — ${karakter.unvan}${
-      kayit.tarih ? ` (${kayit.tarih})` : ''
-    }`;
+    ceviriBagla(testSonSonuc, kayit.tarih ? 'test.sonSonucTarih' : 'test.sonSonuc', {
+      ad: karakter.ad,
+      unvan: { anahtar: karakter.unvan },
+      tarih: kayit.tarih || ''
+    });
     testSonSonuc.classList.remove('gizli');
   };
 
@@ -2393,9 +3001,14 @@ if (document.getElementById('karakter-testi')) {
     const cevaplanan = testDurumu.cevaplar.filter(Boolean).length;
     const yuzde = Math.round((cevaplanan / toplam) * 100);
 
-    testIlerlemeMetni.textContent = `Soru ${soruNo} / ${toplam}`;
+    ceviriBagla(testIlerlemeMetni, 'test.ilerleme', { no: soruNo, toplam });
     testIlerlemeCubugu.setAttribute('aria-valuenow', String(cevaplanan));
-    testIlerlemeCubugu.setAttribute('aria-valuetext', `${toplam} sorudan ${cevaplanan} tanesi cevaplandı`);
+    ceviriBagla(
+      testIlerlemeCubugu,
+      'test.ilerlemeDeger',
+      { toplam, sayi: cevaplanan },
+      'aria-valuetext'
+    );
     testIlerlemeDolgu.style.setProperty('--test-yuzde', `${yuzde}%`);
   };
 
@@ -2422,13 +3035,13 @@ if (document.getElementById('karakter-testi')) {
 
       const metin = document.createElement('span');
       metin.className = 'test-secenek-metin';
-      metin.textContent = secenek.metin;
+      ceviriBagla(metin, secenek.metin);
 
       buton.append(harf, metin);
       parca.appendChild(buton);
     });
 
-    testSoruMetni.textContent = soru.soru;
+    ceviriBagla(testSoruMetni, soru.soru);
     testSecenekler.replaceChildren(parca);
     testGeriBtn.disabled = testDurumu.soruIndeksi === 0;
     testIlerlemesiniGuncelle();
@@ -2460,18 +3073,19 @@ if (document.getElementById('karakter-testi')) {
     const anahtar = testSonucunuHesapla();
     const karakter = TEST_KARAKTERLERI[anahtar];
     const kitap = testKitabiBul(karakter.kitapId);
-    const kitapAdi = kitap ? kitap.baslik : 'Katalogdaki kitabı';
 
     testSonucKarti.setAttribute('data-karakter', anahtar);
     testSonucAd.textContent = karakter.ad;
-    testSonucUnvan.textContent = karakter.unvan;
-    testSonucAciklama.textContent = karakter.aciklama;
-    testSonucKitap.textContent = kitap
-      ? `Kitabı: ${kitap.baslik} — ${kitap.yazar}`
-      : 'Bu karakterin kitabı katalogda yer alıyor.';
+    ceviriBagla(testSonucUnvan, karakter.unvan);
+    ceviriBagla(testSonucAciklama, karakter.aciklama);
+    ceviriBagla(
+      testSonucKitap,
+      kitap ? 'test.kitabi' : 'test.kitapYok',
+      kitap ? { baslik: kitap.baslik, yazar: kitap.yazar } : {}
+    );
     testKatalogLink.href = `katalog.html?kitap=${encodeURIComponent(karakter.kitapId)}`;
 
-    testDurumu.sonucMetni = `KitapRotası Karakter Testi sonucum: ${karakter.ad} — ${karakter.unvan} (${kitapAdi}). Sen hangi kitap karakterisin?`;
+    testDurumu.sonucAnahtari = anahtar;
 
     testSonucunuKaydet(anahtar);
     testBolumunuGoster(testSonucAlani);
@@ -2481,7 +3095,7 @@ if (document.getElementById('karakter-testi')) {
   const testiBaslat = () => {
     testDurumu.soruIndeksi = 0;
     testDurumu.cevaplar = [];
-    testDurumu.sonucMetni = '';
+    testDurumu.sonucAnahtari = '';
     testBolumunuGoster(testSoruAlani);
     testSorusunuGoster();
   };
@@ -2520,9 +3134,17 @@ if (document.getElementById('karakter-testi')) {
   testTekrarBtn.addEventListener('click', testiBaslat);
 
   testKopyalaBtn.addEventListener('click', () => {
-    if (testDurumu.sonucMetni) {
-      metniPanoyaKopyala(testDurumu.sonucMetni, testKopyalaBtn);
+    const karakter = TEST_KARAKTERLERI[testDurumu.sonucAnahtari];
+    if (!karakter) {
+      return;
     }
+    const kitap = testKitabiBul(karakter.kitapId);
+    const paylasimMetni = cevir('test.paylasim', {
+      ad: karakter.ad,
+      unvan: { anahtar: karakter.unvan },
+      kitap: kitap ? kitap.baslik : { anahtar: 'test.kitapAdiYok' }
+    });
+    metniPanoyaKopyala(paylasimMetni, testKopyalaBtn);
   });
 
   testSonSonucuGoster();

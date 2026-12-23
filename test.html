@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KitapRotası | Karakter Testi</title>
+  <title data-i18n="sayfa.test">KitapRotası | Karakter Testi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
@@ -12,37 +12,42 @@
 </head>
 <body>
   <header class="ust-bilgi">
-    <nav class="navigasyon" aria-label="Ana menü">
+    <nav class="navigasyon" aria-label="Ana menü" data-i18n-aria="menu.etiket">
       <a href="index.html" class="logo">KitapRotası</a>
-      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu" data-i18n-aria="menu.dugme">☰</button>
       <ul id="ana-menu">
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="katalog.html">Katalog</a></li>
-        <li><a href="oner.html">Kitap Öner</a></li>
-        <li><a href="test.html" class="aktif" aria-current="page">Karakter Testi</a></li>
+        <li><a href="index.html" data-i18n="menu.ana">Ana Sayfa</a></li>
+        <li><a href="katalog.html" data-i18n="menu.katalog">Katalog</a></li>
+        <li><a href="oner.html" data-i18n="menu.oner">Kitap Öner</a></li>
+        <li><a href="test.html" class="aktif" aria-current="page" data-i18n="menu.test">Karakter Testi</a></li>
       </ul>
-      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+      <button type="button" id="dil-btn" class="dil-btn" aria-pressed="false" aria-label="TR / EN: İngilizce görünüm" data-i18n-aria="menu.dil">
+        <span class="dil-secenek aktif" data-dil="tr" lang="tr">TR</span>
+        <span class="dil-ayrac">/</span>
+        <span class="dil-secenek" data-dil="en" lang="en">EN</span>
+      </button>
+      <button type="button" id="tema-btn" aria-label="Karanlık temaya geç" data-i18n-aria="menu.temaKaranlik">🌙</button>
     </nav>
   </header>
 
   <main>
     <section id="karakter-testi" class="test-alani" aria-labelledby="test-baslik">
       <header class="test-ust">
-        <span class="test-etiket">10 Soruluk Kişilik Testi</span>
-        <h1 id="test-baslik">Hangi Kitap Karakterisin?</h1>
-        <p class="test-aciklama">Okuma alışkanlıklarından hayallerine kadar 10 eğlenceli soruyu yanıtla, sana en çok benzeyen kitap karakterini keşfet.</p>
+        <span class="test-etiket" data-i18n="test.etiket">10 Soruluk Kişilik Testi</span>
+        <h1 id="test-baslik" data-i18n="test.baslik">Hangi Kitap Karakterisin?</h1>
+        <p class="test-aciklama" data-i18n="test.aciklama">Okuma alışkanlıklarından hayallerine kadar 10 eğlenceli soruyu yanıtla, sana en çok benzeyen kitap karakterini keşfet.</p>
       </header>
 
-      <section id="test-giris" class="test-kart test-giris" aria-label="Teste başlangıç">
-        <p class="test-giris-metni">Her soruda sana en yakın gelen şıkkı seç. Doğru ya da yanlış cevap yok; istediğin zaman geri dönüp cevabını değiştirebilirsin.</p>
+      <section id="test-giris" class="test-kart test-giris" aria-label="Teste başlangıç" data-i18n-aria="test.girisEtiket">
+        <p class="test-giris-metni" data-i18n="test.giris">Her soruda sana en yakın gelen şıkkı seç. Doğru ya da yanlış cevap yok; istediğin zaman geri dönüp cevabını değiştirebilirsin.</p>
         <p id="test-son-sonuc" class="test-son-sonuc gizli" role="status"></p>
-        <button type="button" id="test-basla-btn" class="btn btn-birincil test-basla-btn">Teste Başla</button>
+        <button type="button" id="test-basla-btn" class="btn btn-birincil test-basla-btn" data-i18n="test.basla">Teste Başla</button>
       </section>
 
-      <section id="test-soru-alani" class="test-kart test-soru-alani gizli" aria-label="Test soruları">
+      <section id="test-soru-alani" class="test-kart test-soru-alani gizli" aria-label="Test soruları" data-i18n-aria="test.sorularEtiket">
         <div class="test-ilerleme">
           <p id="test-ilerleme-metni" class="test-ilerleme-metni" aria-live="polite">Soru 1 / 10</p>
-          <div id="test-ilerleme-cubugu" class="test-ilerleme-cubugu" role="progressbar" aria-label="Test ilerlemesi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div id="test-ilerleme-cubugu" class="test-ilerleme-cubugu" role="progressbar" aria-label="Test ilerlemesi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" data-i18n-aria="test.ilerlemeEtiket">
             <span id="test-ilerleme-dolgu" class="test-ilerleme-dolgu"></span>
           </div>
         </div>
@@ -51,21 +56,21 @@
         <div id="test-secenekler" class="test-secenekler" role="group" aria-labelledby="test-soru-metni"></div>
 
         <div class="test-gezinme">
-          <button type="button" id="test-geri-btn" class="btn btn-cam test-geri-btn" aria-label="Önceki soruya dön">← Geri</button>
+          <button type="button" id="test-geri-btn" class="btn btn-cam test-geri-btn" aria-label="Geri: Önceki soruya dön" data-i18n-aria="test.geriEtiket" data-i18n="test.geri">← Geri</button>
         </div>
       </section>
 
-      <section id="test-sonuc-alani" class="test-sonuc-alani gizli" aria-label="Test sonucu" aria-live="polite">
+      <section id="test-sonuc-alani" class="test-sonuc-alani gizli" aria-label="Test sonucu" aria-live="polite" data-i18n-aria="test.sonucEtiket">
         <article id="test-sonuc-karti" class="test-kart test-sonuc-karti">
-          <span class="test-etiket">Senin karakterin</span>
+          <span class="test-etiket" data-i18n="test.senin">Senin karakterin</span>
           <h2 id="test-sonuc-ad" class="test-sonuc-ad" tabindex="-1"></h2>
           <p id="test-sonuc-unvan" class="test-sonuc-unvan"></p>
           <p id="test-sonuc-aciklama" class="test-sonuc-aciklama"></p>
           <p id="test-sonuc-kitap" class="test-sonuc-kitap"></p>
           <div class="test-sonuc-eylemler">
-            <a id="test-katalog-link" class="btn btn-birincil test-sonuc-btn" href="katalog.html">Kitabı Katalogda İncele</a>
-            <button type="button" id="test-kopyala-btn" class="btn btn-cam test-sonuc-btn">Sonucu Kopyala</button>
-            <button type="button" id="test-tekrar-btn" class="btn btn-cam test-sonuc-btn">Testi Tekrar Çöz</button>
+            <a id="test-katalog-link" class="btn btn-birincil test-sonuc-btn" href="katalog.html" data-i18n="test.incele">Kitabı Katalogda İncele</a>
+            <button type="button" id="test-kopyala-btn" class="btn btn-cam test-sonuc-btn" data-i18n="test.kopyala">Sonucu Kopyala</button>
+            <button type="button" id="test-tekrar-btn" class="btn btn-cam test-sonuc-btn" data-i18n="test.tekrar">Testi Tekrar Çöz</button>
           </div>
         </article>
       </section>
@@ -73,7 +78,7 @@
   </main>
 
   <footer class="alt-bilgi">
-    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+    <p data-i18n="altBilgi.metin">© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
   </footer>
 </body>
 </html>

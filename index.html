@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KitapRotası | Ana Sayfa</title>
+  <title data-i18n="sayfa.ana">KitapRotası | Ana Sayfa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
@@ -11,58 +11,71 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-kure aurora-kure-1"></span>
+    <span class="aurora-kure aurora-kure-2"></span>
+    <span class="aurora-kure aurora-kure-3"></span>
+    <span class="aurora-kure aurora-kure-4"></span>
+  </div>
+
   <header class="ust-bilgi">
-    <nav class="navigasyon" aria-label="Ana menü">
+    <nav class="navigasyon" aria-label="Ana menü" data-i18n-aria="menu.etiket">
       <a href="index.html" class="logo">KitapRotası</a>
-      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu" data-i18n-aria="menu.dugme">☰</button>
       <ul id="ana-menu">
-        <li><a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
-        <li><a href="katalog.html">Katalog</a></li>
-        <li><a href="oner.html">Kitap Öner</a></li>
-        <li><a href="test.html">Karakter Testi</a></li>
+        <li><a href="index.html" class="aktif" aria-current="page" data-i18n="menu.ana">Ana Sayfa</a></li>
+        <li><a href="katalog.html" data-i18n="menu.katalog">Katalog</a></li>
+        <li><a href="oner.html" data-i18n="menu.oner">Kitap Öner</a></li>
+        <li><a href="test.html" data-i18n="menu.test">Karakter Testi</a></li>
       </ul>
-      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+      <button type="button" id="dil-btn" class="dil-btn" aria-pressed="false" aria-label="TR / EN: İngilizce görünüm" data-i18n-aria="menu.dil">
+        <span class="dil-secenek aktif" data-dil="tr" lang="tr">TR</span>
+        <span class="dil-ayrac">/</span>
+        <span class="dil-secenek" data-dil="en" lang="en">EN</span>
+      </button>
+      <button type="button" id="tema-btn" aria-label="Karanlık temaya geç" data-i18n-aria="menu.temaKaranlik">🌙</button>
     </nav>
   </header>
 
   <main>
-    <section class="hero-vitrin" aria-label="Öne çıkan vitrin">
+    <section class="hero-vitrin" aria-label="Öne çıkan vitrin" data-i18n-aria="ana.vitrinEtiket">
       <div class="hero-cam-panel">
-        <span class="vitrin-etiket">Kişisel Okuma Sığınağınız</span>
+        <img src="img/sahneler/turk-edebiyati.svg" class="hero-gorsel" width="1600" height="900" alt="Dolunayın altında, denizin ortasında ışıkları yanan Kız Kulesi ve kuleye uzanan aydınlık yol" data-i18n-alt="ana.gorselAlt">
+        <span class="vitrin-etiket" data-i18n="ana.siginak">Kişisel Okuma Sığınağınız</span>
         <h1>KitapRotası</h1>
-        <p>Satırların arasında zamana meydan okuyan hikâyelerle buluşun; klasiklerden yıldızlara uzanan kişisel okuma yolculuğunuz burada başlar.</p>
+        <p data-i18n="ana.aciklama">Satırların arasında zamana meydan okuyan hikâyelerle buluşun; klasiklerden yıldızlara uzanan kişisel okuma yolculuğunuz burada başlar.</p>
         <div class="hero-eylemler">
-          <a href="katalog.html" class="btn btn-birincil btn-parlayan">Kataloğu Keşfet</a>
-          <a href="oner.html" class="btn btn-cam">Kitap Öner</a>
+          <a href="katalog.html" class="btn btn-birincil btn-parlayan" data-i18n="ana.kesfet">Kataloğu Keşfet</a>
+          <a href="oner.html" class="btn btn-cam" data-i18n="menu.oner">Kitap Öner</a>
         </div>
       </div>
 
-      <nav class="hizli-hap-listesi" aria-label="Hızlı kategori kısayolları">
+      <nav class="hizli-hap-listesi" aria-label="Hızlı kategori kısayolları" data-i18n-aria="ana.kisayollar">
         <a href="katalog.html?kategori=D%C3%BCnya%20Klasikleri" class="hizli-hap">
           <span class="hap-rozet" aria-hidden="true">📖</span>
           <span class="hap-icerik">
-            <strong class="hap-baslik">Dünya Klasikleri</strong>
-            <span class="hap-alt">Edebiyatın zamansız başyapıtları</span>
+            <strong class="hap-baslik" data-i18n="kategori.klasikler">Dünya Klasikleri</strong>
+            <span class="hap-alt" data-i18n="ana.klasikAlt">Edebiyatın zamansız başyapıtları</span>
           </span>
         </a>
         <a href="katalog.html?kategori=Bilim%20Kurgu%20%26%20Fantastik" class="hizli-hap">
           <span class="hap-rozet" aria-hidden="true">🚀</span>
           <span class="hap-icerik">
-            <strong class="hap-baslik">Bilim Kurgu</strong>
-            <span class="hap-alt">Uzak galaksiler ve yeni evrenler</span>
+            <strong class="hap-baslik" data-i18n="ana.bilimKurgu">Bilim Kurgu</strong>
+            <span class="hap-alt" data-i18n="ana.bilimKurguAlt">Uzak galaksiler ve yeni evrenler</span>
           </span>
         </a>
         <a href="katalog.html?kategori=Felsefe%20%26%20Psikoloji" class="hizli-hap">
           <span class="hap-rozet" aria-hidden="true">🧠</span>
           <span class="hap-icerik">
-            <strong class="hap-baslik">Felsefe &amp; Psikoloji</strong>
-            <span class="hap-alt">İnsan zihni ve anlam arayışı</span>
+            <strong class="hap-baslik" data-i18n="kategori.felsefe">Felsefe &amp; Psikoloji</strong>
+            <span class="hap-alt" data-i18n="ana.felsefeAlt">İnsan zihni ve anlam arayışı</span>
           </span>
         </a>
       </nav>
     </section>
 
-    <section class="one-cikanlar" aria-label="Haftanın Okuma Postası">
+    <section class="one-cikanlar" aria-label="Haftanın Okuma Postası" data-i18n-aria="ana.posta">
       <div class="posta-vitrin-baslik">
         <div class="posta-kutusu-sahnesi" aria-hidden="true">
           <span class="suzen-zarf suzen-zarf-1">✉</span>
@@ -84,8 +97,8 @@
         </div>
 
         <div class="posta-baslik-metni">
-          <h2>Haftanın Okuma Postası</h2>
-          <p class="posta-alt-yazi">Posta kutumuzdan sizin için özenle seçilen yüksek puanlı eserler zarflarından çıkıyor.</p>
+          <h2 data-i18n="ana.posta">Haftanın Okuma Postası</h2>
+          <p class="posta-alt-yazi" data-i18n="ana.postaAlt">Posta kutumuzdan sizin için özenle seçilen yüksek puanlı eserler zarflarından çıkıyor.</p>
         </div>
       </div>
 
@@ -96,14 +109,14 @@
         </div>
 
         <div class="sag-sutun-paneller">
-          <aside class="rutin-paneli" aria-label="Okuma Rutinim ve Kütüphane İstatistikleri">
-            <h2>Okuma Rutinim</h2>
-            <p class="rutin-aciklama">Kişisel arşivinizdeki okuma durumları, yıllık hedefiniz ve favori seçimleriniz.</p>
+          <aside class="rutin-paneli" aria-label="Okuma Rutinim ve Kütüphane İstatistikleri" data-i18n-aria="rutin.etiket">
+            <h2 data-i18n="rutin.baslik">Okuma Rutinim</h2>
+            <p class="rutin-aciklama" data-i18n="rutin.aciklama">Kişisel arşivinizdeki okuma durumları, yıllık hedefiniz ve favori seçimleriniz.</p>
 
             <div class="rutin-kartlari">
               <article class="istatistik-karti">
                 <div class="istatistik-ust">
-                  <p class="istatistik-etiket">Toplam Kitap</p>
+                  <p class="istatistik-etiket" data-i18n="rutin.toplam">Toplam Kitap</p>
                   <span id="toplam-kitap-sayisi" class="istatistik-sayi">50</span>
                 </div>
                 <div class="ilerleme-cubugu" aria-hidden="true">
@@ -113,7 +126,7 @@
 
               <article class="istatistik-karti">
                 <div class="istatistik-ust">
-                  <p class="istatistik-etiket">Farklı Kategori</p>
+                  <p class="istatistik-etiket" data-i18n="rutin.kategori">Farklı Kategori</p>
                   <span class="istatistik-sayi">7</span>
                 </div>
                 <div class="ilerleme-cubugu" aria-hidden="true">
@@ -123,7 +136,7 @@
 
               <article class="istatistik-karti">
                 <div class="istatistik-ust">
-                  <p class="istatistik-etiket">Favori Kitaplarım</p>
+                  <p class="istatistik-etiket" data-i18n="rutin.favori">Favori Kitaplarım</p>
                   <span id="favori-kitap-sayisi" class="istatistik-sayi">0</span>
                 </div>
                 <div class="ilerleme-cubugu" aria-hidden="true">
@@ -132,40 +145,40 @@
               </article>
             </div>
 
-            <div class="okuma-durum-ozeti" aria-label="Okuma durumu sayaçları">
+            <div class="okuma-durum-ozeti" aria-label="Okuma durumu sayaçları" data-i18n-aria="rutin.sayaclar">
               <div class="durum-sayac-kutu">
                 <span id="okudum-sayisi" class="durum-sayac-deger">0</span>
-                <span class="durum-sayac-etiket">Okudum</span>
+                <span class="durum-sayac-etiket" data-i18n="durum.okudum">Okudum</span>
               </div>
               <div class="durum-sayac-kutu">
                 <span id="okuyorum-sayisi" class="durum-sayac-deger">0</span>
-                <span class="durum-sayac-etiket">Okuyorum</span>
+                <span class="durum-sayac-etiket" data-i18n="durum.okuyorum">Okuyorum</span>
               </div>
               <div class="durum-sayac-kutu">
                 <span id="okuyacagim-sayisi" class="durum-sayac-deger">0</span>
-                <span class="durum-sayac-etiket">Okuyacağım</span>
+                <span class="durum-sayac-etiket" data-i18n="durum.okuyacagim">Okuyacağım</span>
               </div>
             </div>
 
             <div class="hedef-kutusu">
               <div class="hedef-ust">
-                <span class="hedef-baslik">Yıllık Okuma Hedefim</span>
+                <span class="hedef-baslik" data-i18n="rutin.hedef">Yıllık Okuma Hedefim</span>
                 <div class="hedef-kontroller">
-                  <button type="button" id="hedef-azalt-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi azalt">−</button>
+                  <button type="button" id="hedef-azalt-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi azalt" data-i18n-aria="rutin.hedefAzalt">−</button>
                   <span id="hedef-deger" class="hedef-sayi">12</span>
-                  <button type="button" id="hedef-artir-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi artır">+</button>
+                  <button type="button" id="hedef-artir-btn" class="hedef-adim-btn" aria-label="Yıllık hedefi artır" data-i18n-aria="rutin.hedefArtir">+</button>
                 </div>
               </div>
               <p id="hedef-yuzde-metni" class="hedef-yuzde-metni">0 / 12 kitap (%0)</p>
               <div class="hedef-cubuk" aria-hidden="true">
                 <div id="hedef-cubuk-dolgu" class="hedef-cubuk-dolgu"></div>
               </div>
-              <p class="favori-tur-satir">Favori Türün: <strong id="favori-tur-degeri">Henüz belirlenmedi</strong></p>
+              <p class="favori-tur-satir"><span data-i18n="rutin.favoriTur">Favori Türün:</span> <strong id="favori-tur-degeri" data-i18n="rutin.belirsiz">Henüz belirlenmedi</strong></p>
             </div>
           </aside>
 
-          <section class="alinti-defteri-karti" aria-label="Alıntı Defterim">
-            <h3>Alıntı Defterim</h3>
+          <section class="alinti-defteri-karti" aria-label="Alıntı Defterim" data-i18n-aria="alinti.defter">
+            <h3 data-i18n="alinti.defter">Alıntı Defterim</h3>
             <p id="alinti-durum" class="rutin-aciklama" role="status"></p>
             <div id="alinti-defteri-listesi" class="alinti-listesi"></div>
           </section>
@@ -175,7 +188,7 @@
   </main>
 
   <footer class="alt-bilgi">
-    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+    <p data-i18n="altBilgi.metin">© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
   </footer>
 </body>
 </html>

@@ -19,7 +19,7 @@
   --gul-vurgu: #be185d;
   --favori-renk: #be123c;
   --favori-metin: #ffffff;
-  --altin: #b45309;
+  --altin: #92400e;
   --sinir: rgba(255, 255, 255, 0.45);
   --cam-sinir: rgba(255, 255, 255, 0.45);
   --girdi-sinir: rgba(91, 33, 182, 0.18);
@@ -992,6 +992,7 @@ body.karanlik-mod .filtre-paneli {
 
 .modal-icerik {
   background-color: var(--yuzey);
+  background-image: linear-gradient(var(--yuzey), var(--yuzey));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   color: var(--metin);
@@ -2367,7 +2368,7 @@ body[data-kategori-tema="kisisel-gelisim"] {
   --vurgu-hover: #173a2a;
   --vurgu-metin: #ffffff;
   --gul-vurgu: #c2410c;
-  --altin: #b45309;
+  --altin: #92400e;
   --cam-sinir: rgba(255, 255, 255, 0.55);
   --girdi-sinir: rgba(34, 84, 61, 0.25);
 }
@@ -2385,6 +2386,7 @@ body.karanlik-mod[data-kategori-tema="kisisel-gelisim"] {
   --vurgu: #4ade80;
   --vurgu-hover: #86efac;
   --vurgu-metin: #072012;
+  --altin: #fbbf24;
   --cam-sinir: rgba(134, 239, 172, 0.24);
   --girdi-sinir: rgba(74, 222, 128, 0.36);
 }
@@ -2899,14 +2901,29 @@ body.karanlik-mod .btn-ikincil {
   box-shadow: inset 0 1px 0 var(--cam-sinir);
 }
 
-/* Yedek Veri Uyarısı */
+/* Yedek Veri Bilgi Rozeti */
 .yedek-veri-uyarisi {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--hata);
-  border-radius: 10px;
-  background-color: var(--hata-arkaplan);
-  color: var(--hata);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--altin);
+  border-radius: 999px;
+  background-color: var(--ikincil-yuzey);
+  color: var(--metin);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.yedek-veri-uyarisi::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--altin);
 }
 
 /* Kategori Sahnelerinde Degrade Üzerindeki Yazı Kontrastı (en az 4.5:1) */
@@ -2920,4 +2937,255 @@ body[data-kategori-tema="klasikler"] .kapak-yedek,
 body.karanlik-mod[data-kategori-tema="kisisel-gelisim"] .btn-birincil,
 body.karanlik-mod[data-kategori-tema="kisisel-gelisim"] .kapak-yedek {
   background: linear-gradient(135deg, var(--vurgu), var(--vurgu-hover));
+}
+
+/* Ana Sayfa Vitrin Görseli */
+.hero-gorsel {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 14px;
+  background-color: #071326;
+}
+
+/* Dil Düğmesi (TR / EN) */
+#dil-btn {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--cam-sinir);
+  border-radius: 10px;
+  background-color: var(--ikincil-yuzey);
+  color: var(--ikincil-metin);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.05rem;
+  white-space: nowrap;
+}
+
+#dil-btn:hover {
+  border-color: var(--vurgu);
+  transform: translateY(-1px);
+}
+
+.dil-secenek.aktif {
+  color: var(--vurgu);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 599px) {
+  .navigasyon {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .navigasyon {
+    gap: 0.3rem;
+    padding-inline: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  #dil-btn,
+  #tema-btn,
+  #menu-btn {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (min-width: 600px) {
+  #dil-btn {
+    order: 3;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 719px) {
+  .navigasyon {
+    gap: 0.4rem;
+    padding-inline: 0.9rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  #ana-menu {
+    gap: 0.1rem;
+  }
+
+  #ana-menu a {
+    padding: 0.5rem 0.45rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  #dil-btn,
+  #tema-btn {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 639px) {
+  .navigasyon {
+    padding-inline: 0.7rem;
+  }
+
+  #ana-menu a {
+    padding-inline: 0.36rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 899px) {
+  .navigasyon {
+    gap: 0.6rem;
+  }
+
+  #ana-menu {
+    gap: 0.2rem;
+  }
+
+  #ana-menu a {
+    padding-inline: 0.6rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}
+
+/* Ana Sayfa: Süzülen Aurora Işık Küreleri
+   Filtre kullanılmaz; yalnızca transform ve opacity canlandırılır.
+   Küre renkleri, yazı kontrastını koruyacak parlaklıkta seçilmiştir. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-kure {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--kure-renk) 0%, transparent 66%);
+  animation: auroraSuzul 28s ease-in-out infinite alternate;
+}
+
+/* Aynı kürenin ikinci rengi: opaklığı değiştikçe küre renk değiştirir. */
+.aurora-kure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--kure-renk-2) 0%, transparent 66%);
+  animation: auroraRenk 14s ease-in-out infinite alternate;
+}
+
+.aurora-kure-1 {
+  --kure-renk: #ddd0fb;
+  --kure-renk-2: #fbd0e2;
+  --sapma-x: 38vw;
+  --sapma-y: 22vh;
+  top: -28vmax;
+  left: -22vmax;
+}
+
+.aurora-kure-2 {
+  --kure-renk: #fbd3dd;
+  --kure-renk-2: #d6d6fc;
+  --sapma-x: -34vw;
+  --sapma-y: 30vh;
+  top: -20vmax;
+  right: -24vmax;
+  animation-duration: 34s;
+}
+
+.aurora-kure-3 {
+  --kure-renk: #fde3c0;
+  --kure-renk-2: #e2d3fb;
+  --sapma-x: 30vw;
+  --sapma-y: -26vh;
+  bottom: -30vmax;
+  left: -6vmax;
+  animation-duration: 31s;
+}
+
+.aurora-kure-4 {
+  --kure-renk: #ead8fb;
+  --kure-renk-2: #fcdcc6;
+  --sapma-x: -28vw;
+  --sapma-y: -30vh;
+  right: -18vmax;
+  bottom: -26vmax;
+  animation-duration: 38s;
+}
+
+body.karanlik-mod .aurora-kure-1 {
+  --kure-renk: #301759;
+  --kure-renk-2: #44122f;
+}
+
+body.karanlik-mod .aurora-kure-2 {
+  --kure-renk: #44122f;
+  --kure-renk-2: #142258;
+}
+
+body.karanlik-mod .aurora-kure-3 {
+  --kure-renk: #1b1d5c;
+  --kure-renk-2: #331658;
+}
+
+body.karanlik-mod .aurora-kure-4 {
+  --kure-renk: #0b2a3a;
+  --kure-renk-2: #331658;
+}
+
+@keyframes auroraSuzul {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--sapma-x), var(--sapma-y), 0) scale(1.18);
+  }
+}
+
+@keyframes auroraRenk {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-kure,
+  .aurora-kure::after {
+    animation: none;
+  }
+
+  .aurora-kure::after {
+    opacity: 0;
+  }
+}
+
+/* Kategori Sahnelerinde Açıkta Kalan Yazılar: Sahnenin parlak bölgelerinde de
+   okunması için yazının arkasına yüzey rengi serilir (yerleşim değişmez). */
+body[data-kategori-tema]:not([data-kategori-tema="tumu"]) .sayfa-baslik p,
+body[data-kategori-tema]:not([data-kategori-tema="tumu"]) #katalog-durum {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 4px;
+  background-color: var(--yuzey);
+  box-shadow: 0 0 0 0.4rem var(--yuzey);
 }

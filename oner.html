@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KitapRotası | Kitap Öner</title>
+  <title data-i18n="sayfa.oner">KitapRotası | Kitap Öner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
@@ -12,78 +12,83 @@
 </head>
 <body>
   <header class="ust-bilgi">
-    <nav class="navigasyon" aria-label="Ana menü">
+    <nav class="navigasyon" aria-label="Ana menü" data-i18n-aria="menu.etiket">
       <a href="index.html" class="logo">KitapRotası</a>
-      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu" data-i18n-aria="menu.dugme">☰</button>
       <ul id="ana-menu">
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="katalog.html">Katalog</a></li>
-        <li><a href="oner.html" class="aktif" aria-current="page">Kitap Öner</a></li>
-        <li><a href="test.html">Karakter Testi</a></li>
+        <li><a href="index.html" data-i18n="menu.ana">Ana Sayfa</a></li>
+        <li><a href="katalog.html" data-i18n="menu.katalog">Katalog</a></li>
+        <li><a href="oner.html" class="aktif" aria-current="page" data-i18n="menu.oner">Kitap Öner</a></li>
+        <li><a href="test.html" data-i18n="menu.test">Karakter Testi</a></li>
       </ul>
-      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+      <button type="button" id="dil-btn" class="dil-btn" aria-pressed="false" aria-label="TR / EN: İngilizce görünüm" data-i18n-aria="menu.dil">
+        <span class="dil-secenek aktif" data-dil="tr" lang="tr">TR</span>
+        <span class="dil-ayrac">/</span>
+        <span class="dil-secenek" data-dil="en" lang="en">EN</span>
+      </button>
+      <button type="button" id="tema-btn" aria-label="Karanlık temaya geç" data-i18n-aria="menu.temaKaranlik">🌙</button>
     </nav>
   </header>
 
   <main>
     <section class="form-bolumu">
-      <h1>Yeni Kitap Öner</h1>
-      <p>Kataloğa eklenmesini istediğiniz kitapları aşağıdaki formu kullanarak paylaşabilirsiniz.</p>
+      <h1 data-i18n="oner.baslik">Yeni Kitap Öner</h1>
+      <p data-i18n="oner.aciklama">Kataloğa eklenmesini istediğiniz kitapları aşağıdaki formu kullanarak paylaşabilirsiniz.</p>
 
       <form id="oneri-formu" novalidate>
         <div class="form-grubu">
-          <label for="kitap-adi">Kitap Adı</label>
-          <input type="text" id="kitap-adi" name="kitapAdi" required aria-describedby="kitap-adi-hata" minlength="2" placeholder="Örn. Beyaz Geceler">
+          <label for="kitap-adi" data-i18n="oner.kitap">Kitap Adı</label>
+          <input type="text" id="kitap-adi" name="kitapAdi" required aria-describedby="kitap-adi-hata" minlength="2" placeholder="Örn. Beyaz Geceler" data-i18n-placeholder="oner.kitapOrnek">
           <span id="kitap-adi-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
-          <label for="yazar-adi">Yazar Adı</label>
-          <input type="text" id="yazar-adi" name="yazarAdi" required aria-describedby="yazar-adi-hata" minlength="2" placeholder="Örn. Fyodor Dostoyevski">
+          <label for="yazar-adi" data-i18n="oner.yazar">Yazar Adı</label>
+          <input type="text" id="yazar-adi" name="yazarAdi" required aria-describedby="yazar-adi-hata" minlength="2" placeholder="Örn. Fyodor Dostoyevski" data-i18n-placeholder="oner.yazarOrnek">
           <span id="yazar-adi-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
-          <label for="oneri-kategori">Kategori</label>
+          <label for="oneri-kategori" data-i18n="oner.kategori">Kategori</label>
           <select id="oneri-kategori" name="kategori" required aria-describedby="oneri-kategori-hata">
-            <option value="">Kategori seçiniz...</option>
-            <option value="Dünya Klasikleri">Dünya Klasikleri</option>
-            <option value="Türk Edebiyatı">Türk Edebiyatı</option>
-            <option value="Bilim Kurgu &amp; Fantastik">Bilim Kurgu &amp; Fantastik</option>
-            <option value="Tarih &amp; Biyografi">Tarih &amp; Biyografi</option>
-            <option value="Felsefe &amp; Psikoloji">Felsefe &amp; Psikoloji</option>
-            <option value="Bilim &amp; Teknoloji">Bilim &amp; Teknoloji</option>
-            <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+            <option value="" data-i18n="oner.kategoriSec">Kategori seçiniz...</option>
+            <option value="Dünya Klasikleri" data-i18n="kategori.klasikler">Dünya Klasikleri</option>
+            <option value="Türk Edebiyatı" data-i18n="kategori.turk-edebiyati">Türk Edebiyatı</option>
+            <option value="Bilim Kurgu &amp; Fantastik" data-i18n="kategori.fantastik">Bilim Kurgu &amp; Fantastik</option>
+            <option value="Tarih &amp; Biyografi" data-i18n="kategori.tarih">Tarih &amp; Biyografi</option>
+            <option value="Felsefe &amp; Psikoloji" data-i18n="kategori.felsefe">Felsefe &amp; Psikoloji</option>
+            <option value="Bilim &amp; Teknoloji" data-i18n="kategori.bilim">Bilim &amp; Teknoloji</option>
+            <option value="Kişisel Gelişim" data-i18n="kategori.kisisel-gelisim">Kişisel Gelişim</option>
           </select>
           <span id="oneri-kategori-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
-          <label for="oneren-adi">Öneren Kişi (Ad veya Rumuz)</label>
-          <input type="text" id="oneren-adi" name="onerenAdi" required minlength="2" aria-describedby="oneren-adi-hata" placeholder="Örn. Ayşe Yılmaz">
+          <label for="oneren-adi" data-i18n="oner.oneren">Öneren Kişi (Ad veya Rumuz)</label>
+          <input type="text" id="oneren-adi" name="onerenAdi" required minlength="2" aria-describedby="oneren-adi-hata" placeholder="Örn. Ayşe Yılmaz" data-i18n-placeholder="oner.onerenOrnek">
           <span id="oneren-adi-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
         <div class="form-grubu">
-          <label for="oneri-notu">Öneri Notu</label>
-          <textarea id="oneri-notu" name="not" rows="4" required aria-describedby="oneri-notu-hata" minlength="10" maxlength="300" placeholder="Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)..."></textarea>
+          <label for="oneri-notu" data-i18n="oner.not">Öneri Notu</label>
+          <textarea id="oneri-notu" name="not" rows="4" required aria-describedby="oneri-notu-hata" minlength="10" maxlength="300" placeholder="Bu kitabı neden önerdiğinizi kısaca yazın (10-300 karakter)..." data-i18n-placeholder="oner.notOrnek"></textarea>
           <span id="oneri-notu-hata" class="hata-metni" aria-live="polite"></span>
         </div>
 
-        <button type="submit" class="btn btn-birincil">Öneriyi Gönder</button>
+        <button type="submit" class="btn btn-birincil" data-i18n="oner.gonder">Öneriyi Gönder</button>
         <div id="form-bildirim" role="status" aria-live="polite"></div>
       </form>
     </section>
 
     <section class="oneriler-bolumu">
-      <h2>Topluluktan Gelen Öneriler</h2>
+      <h2 data-i18n="oner.topluluk">Topluluktan Gelen Öneriler</h2>
       <p id="oneri-durum"></p>
       <div id="oneri-listesi" class="oneri-izgarasi"></div>
     </section>
   </main>
 
   <footer class="alt-bilgi">
-    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+    <p data-i18n="altBilgi.metin">© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
   </footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KitapRotası | Kitap Kataloğu</title>
+  <title data-i18n="sayfa.katalog">KitapRotası | Kitap Kataloğu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
@@ -12,61 +12,66 @@
 </head>
 <body>
   <header class="ust-bilgi">
-    <nav class="navigasyon" aria-label="Ana menü">
+    <nav class="navigasyon" aria-label="Ana menü" data-i18n-aria="menu.etiket">
       <a href="index.html" class="logo">KitapRotası</a>
-      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu">☰</button>
+      <button type="button" id="menu-btn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="ana-menu" data-i18n-aria="menu.dugme">☰</button>
       <ul id="ana-menu">
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="katalog.html" class="aktif" aria-current="page">Katalog</a></li>
-        <li><a href="oner.html">Kitap Öner</a></li>
-        <li><a href="test.html">Karakter Testi</a></li>
+        <li><a href="index.html" data-i18n="menu.ana">Ana Sayfa</a></li>
+        <li><a href="katalog.html" class="aktif" aria-current="page" data-i18n="menu.katalog">Katalog</a></li>
+        <li><a href="oner.html" data-i18n="menu.oner">Kitap Öner</a></li>
+        <li><a href="test.html" data-i18n="menu.test">Karakter Testi</a></li>
       </ul>
-      <button type="button" id="tema-btn" aria-label="Temayı değiştir">🌙</button>
+      <button type="button" id="dil-btn" class="dil-btn" aria-pressed="false" aria-label="TR / EN: İngilizce görünüm" data-i18n-aria="menu.dil">
+        <span class="dil-secenek aktif" data-dil="tr" lang="tr">TR</span>
+        <span class="dil-ayrac">/</span>
+        <span class="dil-secenek" data-dil="en" lang="en">EN</span>
+      </button>
+      <button type="button" id="tema-btn" aria-label="Karanlık temaya geç" data-i18n-aria="menu.temaKaranlik">🌙</button>
     </nav>
   </header>
 
   <main>
     <section class="sayfa-baslik">
-      <h1>Kitap Kataloğu</h1>
-      <p>Kategorilere göre filtreleyin, kitap veya yazar arayın ve beğendiğiniz eserleri favorilerinize ekleyin.</p>
+      <h1 data-i18n="katalog.baslik">Kitap Kataloğu</h1>
+      <p data-i18n="katalog.aciklama">Kategorilere göre filtreleyin, kitap veya yazar arayın ve beğendiğiniz eserleri favorilerinize ekleyin.</p>
     </section>
 
-    <section class="filtre-paneli" aria-label="Arama ve Filtreleme">
+    <section class="filtre-paneli" aria-label="Arama ve Filtreleme" data-i18n-aria="katalog.filtreEtiket">
       <div class="arama-grubu">
-        <label for="arama-kutusu">Kitap veya Yazar Ara</label>
-        <input type="search" id="arama-kutusu" placeholder="Kitap adı veya yazar yazın...">
+        <label for="arama-kutusu" data-i18n="katalog.ara">Kitap veya Yazar Ara</label>
+        <input type="search" id="arama-kutusu" placeholder="Kitap adı veya yazar yazın..." data-i18n-placeholder="katalog.araOrnek">
       </div>
 
-      <div id="kategori-filtreleri" role="group" aria-label="Kategori filtreleri">
-        <button type="button" class="kategori-btn aktif" data-kategori="Tümü" aria-pressed="true">Tümü</button>
-        <button type="button" class="kategori-btn" data-kategori="Dünya Klasikleri" aria-pressed="false">Dünya Klasikleri</button>
-        <button type="button" class="kategori-btn" data-kategori="Türk Edebiyatı" aria-pressed="false">Türk Edebiyatı</button>
-        <button type="button" class="kategori-btn" data-kategori="Bilim Kurgu &amp; Fantastik" aria-pressed="false">Bilim Kurgu &amp; Fantastik</button>
-        <button type="button" class="kategori-btn" data-kategori="Tarih &amp; Biyografi" aria-pressed="false">Tarih &amp; Biyografi</button>
-        <button type="button" class="kategori-btn" data-kategori="Felsefe &amp; Psikoloji" aria-pressed="false">Felsefe &amp; Psikoloji</button>
-        <button type="button" class="kategori-btn" data-kategori="Bilim &amp; Teknoloji" aria-pressed="false">Bilim &amp; Teknoloji</button>
-        <button type="button" class="kategori-btn" data-kategori="Kişisel Gelişim" aria-pressed="false">Kişisel Gelişim</button>
+      <div id="kategori-filtreleri" role="group" aria-label="Kategori filtreleri" data-i18n-aria="katalog.kategoriler">
+        <button type="button" class="kategori-btn aktif" data-kategori="Tümü" aria-pressed="true" data-i18n="kategori.tumu">Tümü</button>
+        <button type="button" class="kategori-btn" data-kategori="Dünya Klasikleri" aria-pressed="false" data-i18n="kategori.klasikler">Dünya Klasikleri</button>
+        <button type="button" class="kategori-btn" data-kategori="Türk Edebiyatı" aria-pressed="false" data-i18n="kategori.turk-edebiyati">Türk Edebiyatı</button>
+        <button type="button" class="kategori-btn" data-kategori="Bilim Kurgu &amp; Fantastik" aria-pressed="false" data-i18n="kategori.fantastik">Bilim Kurgu &amp; Fantastik</button>
+        <button type="button" class="kategori-btn" data-kategori="Tarih &amp; Biyografi" aria-pressed="false" data-i18n="kategori.tarih">Tarih &amp; Biyografi</button>
+        <button type="button" class="kategori-btn" data-kategori="Felsefe &amp; Psikoloji" aria-pressed="false" data-i18n="kategori.felsefe">Felsefe &amp; Psikoloji</button>
+        <button type="button" class="kategori-btn" data-kategori="Bilim &amp; Teknoloji" aria-pressed="false" data-i18n="kategori.bilim">Bilim &amp; Teknoloji</button>
+        <button type="button" class="kategori-btn" data-kategori="Kişisel Gelişim" aria-pressed="false" data-i18n="kategori.kisisel-gelisim">Kişisel Gelişim</button>
       </div>
 
       <div class="ek-kontroller">
-        <button type="button" id="favori-filtre-btn" aria-pressed="false">Favorilerim</button>
+        <button type="button" id="favori-filtre-btn" aria-pressed="false" data-i18n="katalog.favorilerim">Favorilerim</button>
         <div class="durum-filtre-grubu">
-          <label for="durum-filtresi">Okuma Durumu:</label>
-          <select id="durum-filtresi" aria-label="Okuma durumuna göre filtrele">
-            <option value="Tümü">Tümü</option>
-            <option value="Okuyacağım">Okuyacağım</option>
-            <option value="Okuyorum">Okuyorum</option>
-            <option value="Okudum">Okudum</option>
-            <option value="Durum Atanmamış">Durum Atanmamış</option>
+          <label for="durum-filtresi" data-i18n="katalog.durum">Okuma Durumu:</label>
+          <select id="durum-filtresi" aria-label="Okuma durumuna göre filtrele" data-i18n-aria="katalog.durumEtiket">
+            <option value="Tümü" data-i18n="kategori.tumu">Tümü</option>
+            <option value="Okuyacağım" data-i18n="durum.okuyacagim">Okuyacağım</option>
+            <option value="Okuyorum" data-i18n="durum.okuyorum">Okuyorum</option>
+            <option value="Okudum" data-i18n="durum.okudum">Okudum</option>
+            <option value="Durum Atanmamış" data-i18n="katalog.atanmamis">Durum Atanmamış</option>
           </select>
         </div>
         <div class="sirala-grubu">
-          <label for="sirala-secici">Sırala:</label>
+          <label for="sirala-secici" data-i18n="katalog.sirala">Sırala:</label>
           <select id="sirala-secici">
-            <option value="varsayilan">Varsayılan</option>
-            <option value="baslik-artan">Başlığa Göre (A-Z)</option>
-            <option value="puan-azalan">Puana Göre (Azalan)</option>
-            <option value="yil-azalan">Yıla Göre (Azalan)</option>
+            <option value="varsayilan" data-i18n="katalog.varsayilan">Varsayılan</option>
+            <option value="baslik-artan" data-i18n="katalog.siraBaslik">Başlığa Göre (A-Z)</option>
+            <option value="puan-azalan" data-i18n="katalog.siraPuan">Puana Göre (Azalan)</option>
+            <option value="yil-azalan" data-i18n="katalog.siraYil">Yıla Göre (Azalan)</option>
           </select>
         </div>
       </div>
@@ -79,7 +84,7 @@
 
   <div id="detay-modal" class="modal gizli" role="dialog" aria-modal="true" aria-labelledby="modal-baslik">
     <div class="modal-icerik">
-      <button type="button" id="modal-kapat" aria-label="Pencereyi kapat">✕</button>
+      <button type="button" id="modal-kapat" aria-label="Pencereyi kapat" data-i18n-aria="modal.kapat">✕</button>
       <div id="modal-kapak-alani"></div>
       <div class="modal-bilgi">
         <h2 id="modal-baslik"></h2>
@@ -87,63 +92,63 @@
         <p id="modal-meta"></p>
         <p id="modal-ozet"></p>
 
-        <section class="modal-kisisel-panel" aria-label="Kişisel okuma takibi ve notlar">
+        <section class="modal-kisisel-panel" aria-label="Kişisel okuma takibi ve notlar" data-i18n-aria="modal.kisisel">
           <div class="modal-bolum">
-            <span class="modal-alt-baslik">Okuma Durumu</span>
-            <div id="modal-durum-butonlari" class="modal-durum-grubu" role="group" aria-label="Okuma durumu seçimi">
-              <button type="button" class="modal-durum-btn" data-durum="Okuyacağım" aria-pressed="false">Okuyacağım</button>
-              <button type="button" class="modal-durum-btn" data-durum="Okuyorum" aria-pressed="false">Okuyorum</button>
-              <button type="button" class="modal-durum-btn" data-durum="Okudum" aria-pressed="false">Okudum</button>
+            <span class="modal-alt-baslik" data-i18n="modal.durum">Okuma Durumu</span>
+            <div id="modal-durum-butonlari" class="modal-durum-grubu" role="group" aria-label="Okuma durumu seçimi" data-i18n-aria="modal.durumSecimi">
+              <button type="button" class="modal-durum-btn" data-durum="Okuyacağım" aria-pressed="false" data-i18n="durum.okuyacagim">Okuyacağım</button>
+              <button type="button" class="modal-durum-btn" data-durum="Okuyorum" aria-pressed="false" data-i18n="durum.okuyorum">Okuyorum</button>
+              <button type="button" class="modal-durum-btn" data-durum="Okudum" aria-pressed="false" data-i18n="durum.okudum">Okudum</button>
             </div>
           </div>
 
           <div class="modal-bolum">
             <div class="modal-puan-ust">
-              <span class="modal-alt-baslik">Kişisel Puanım</span>
-              <span id="modal-puan-metni" class="modal-puan-metni">Henüz puanlanmadı</span>
+              <span class="modal-alt-baslik" data-i18n="modal.puan">Kişisel Puanım</span>
+              <span id="modal-puan-metni" class="modal-puan-metni" data-i18n="modal.puansiz">Henüz puanlanmadı</span>
             </div>
-            <div id="modal-yildizlar" class="yildiz-grubu" role="group" aria-label="Kişisel yıldız puanı">
-              <button type="button" class="yildiz-btn" data-yildiz="1" aria-label="1 yıldız ver" aria-pressed="false">★</button>
-              <button type="button" class="yildiz-btn" data-yildiz="2" aria-label="2 yıldız ver" aria-pressed="false">★</button>
-              <button type="button" class="yildiz-btn" data-yildiz="3" aria-label="3 yıldız ver" aria-pressed="false">★</button>
-              <button type="button" class="yildiz-btn" data-yildiz="4" aria-label="4 yıldız ver" aria-pressed="false">★</button>
-              <button type="button" class="yildiz-btn" data-yildiz="5" aria-label="5 yıldız ver" aria-pressed="false">★</button>
+            <div id="modal-yildizlar" class="yildiz-grubu" role="group" aria-label="Kişisel yıldız puanı" data-i18n-aria="modal.yildizlar">
+              <button type="button" class="yildiz-btn" data-yildiz="1" aria-label="1 yıldız ver" aria-pressed="false" data-i18n-aria="modal.yildiz1">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="2" aria-label="2 yıldız ver" aria-pressed="false" data-i18n-aria="modal.yildiz2">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="3" aria-label="3 yıldız ver" aria-pressed="false" data-i18n-aria="modal.yildiz3">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="4" aria-label="4 yıldız ver" aria-pressed="false" data-i18n-aria="modal.yildiz4">★</button>
+              <button type="button" class="yildiz-btn" data-yildiz="5" aria-label="5 yıldız ver" aria-pressed="false" data-i18n-aria="modal.yildiz5">★</button>
             </div>
           </div>
 
           <div class="modal-bolum">
-            <label for="kisisel-not-girdisi" class="modal-alt-baslik">Kişisel Okuma Notum</label>
-            <textarea id="kisisel-not-girdisi" rows="3" maxlength="400" placeholder="Bu kitap hakkındaki kişisel notunuzu yazın..."></textarea>
+            <label for="kisisel-not-girdisi" class="modal-alt-baslik" data-i18n="modal.not">Kişisel Okuma Notum</label>
+            <textarea id="kisisel-not-girdisi" rows="3" maxlength="400" placeholder="Bu kitap hakkındaki kişisel notunuzu yazın..." data-i18n-placeholder="modal.notOrnek"></textarea>
             <div class="modal-satir-eylem">
-              <button type="button" id="kisisel-not-kaydet" class="btn btn-ikincil">Notu Kaydet</button>
+              <button type="button" id="kisisel-not-kaydet" class="btn btn-ikincil" data-i18n="modal.notKaydet">Notu Kaydet</button>
               <span id="modal-not-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
             </div>
           </div>
 
           <form id="modal-alinti-formu" class="modal-bolum" novalidate>
-            <label for="alinti-metni" class="modal-alt-baslik">Bu Kitaptan Alıntı Kaydet</label>
-            <textarea id="alinti-metni" rows="2" maxlength="400" placeholder="Beğendiğiniz alıntı cümlesini yazın..."></textarea>
+            <label for="alinti-metni" class="modal-alt-baslik" data-i18n="modal.alinti">Bu Kitaptan Alıntı Kaydet</label>
+            <textarea id="alinti-metni" rows="2" maxlength="400" placeholder="Beğendiğiniz alıntı cümlesini yazın..." data-i18n-placeholder="modal.alintiOrnek"></textarea>
             <div class="alinti-form-alt">
               <div class="alinti-sayfa-kutu">
-                <label for="alinti-sayfa">Sayfa</label>
-                <input type="number" id="alinti-sayfa" min="1" max="5000" placeholder="İsteğe bağlı">
+                <label for="alinti-sayfa" data-i18n="modal.sayfa">Sayfa</label>
+                <input type="number" id="alinti-sayfa" min="1" max="5000" placeholder="İsteğe bağlı" data-i18n-placeholder="modal.istegeBagli">
               </div>
-              <button type="submit" id="alinti-kaydet-btn" class="btn btn-birincil">Alıntıyı Kaydet</button>
+              <button type="submit" id="alinti-kaydet-btn" class="btn btn-birincil" data-i18n="modal.alintiKaydet">Alıntıyı Kaydet</button>
             </div>
             <span id="modal-alinti-bildirim" class="modal-bildirim" role="status" aria-live="polite"></span>
           </form>
         </section>
       </div>
 
-      <section id="benzer-kitaplar-alani" class="benzer-kitaplar-alani" aria-label="Benzer kitap önerileri">
-        <h3>Bunu Okuduysan Bunları da Sevebilirsin</h3>
+      <section id="benzer-kitaplar-alani" class="benzer-kitaplar-alani" aria-label="Benzer kitap önerileri" data-i18n-aria="modal.benzerEtiket">
+        <h3 data-i18n="modal.benzer">Bunu Okuduysan Bunları da Sevebilirsin</h3>
         <div id="benzer-kitaplar-listesi" class="benzer-kitaplar-izgara"></div>
       </section>
     </div>
   </div>
 
   <footer class="alt-bilgi">
-    <p>© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
+    <p data-i18n="altBilgi.metin">© 2026 KitapRotası — CEN303 Web Mobil Programlama Final Projesi</p>
   </footer>
 </body>
 </html>
